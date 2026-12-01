@@ -36,7 +36,20 @@ jobs:
             cp "www/logo-mahad.png" "assets/icon-only.png"
             cp "www/logo-mahad.png" "assets/splash.png"
           fi
-          npx capacitor-assets generate --android
+          npx capacitor-assets generate --android --iconBackgroundColor '#03140C' --iconBackgroundColorDark '#03140C'
+          if [ -f "assets/icon-only.png" ]; then
+            for d in android/app/src/main/res/mipmap-*; do
+              [ -d "$d" ] || continue
+              cp "assets/icon-only.png" "$d/ic_launcher.png"
+              cp "assets/icon-only.png" "$d/ic_launcher_round.png"
+              if [ -f "$d/ic_launcher_foreground.png" ]; then
+                cp "assets/icon-only.png" "$d/ic_launcher_foreground.png"
+              fi
+              if [ -f "$d/ic_launcher_background.png" ]; then
+                cp "assets/icon-only.png" "$d/ic_launcher_background.png"
+              fi
+            done
+          fi
           npx cap sync android
 
       - name: Beri Izin Eksekusi Gradlew
