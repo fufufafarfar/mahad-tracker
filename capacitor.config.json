@@ -2,10 +2,14 @@
   "appId": "com.mahadaly.tracker",
   "appName": "Mahad Tracker",
   "webDir": "www",
+  "server": {
+    "url": "https://fufufafarfar.github.io/mahad-tracker/www/",
+    "cleartext": true
+  },
   "plugins": {
     "SplashScreen": {
       "launchShowDuration": 1200,
-      "backgroundColor": "#0F172A",
+      "backgroundColor": "#03120B",
       "showSpinner": false,
       "androidSplashResourceName": "splash",
       "splashFullScreen": true,
@@ -13,7 +17,7 @@
     },
     "StatusBar": {
       "style": "DARK",
-      "backgroundColor": "#0F172A"
+      "backgroundColor": "#03120B"
     },
     "LocalNotifications": {
       "smallIcon": "ic_stat_icon_config_sample",
