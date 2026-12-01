@@ -1,4 +1,4 @@
-name: Build Mahad Tracker APK
+name: Build Mahad Tracker IPA
 
 on:
   push:
@@ -6,39 +6,44 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-android:
-    runs-on: ubuntu-latest
+  build-ios:
+    runs-on: macos-latest
 
     steps:
       - name: Checkout Kode
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js 24
         uses: actions/setup-node@v4
         with:
           node-version: '24'
 
-      - name: Setup Java JDK 21
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '21'
-
-      - name: Install Dependencies & Sync Capacitor
+      - name: Install Capacitor iOS & Sync
         run: |
           npm install
-          npx cap sync android
+          npm install @capacitor/ios
+          npx cap add ios
+          npx cap sync ios
 
-      - name: Beri Izin Eksekusi Gradlew
-        run: chmod +x android/gradlew
-
-      - name: Build Debug APK
+      - name: Build Unsigned iOS App
         run: |
-          cd android
-          ./gradlew assembleDebug
+          xcodebuild -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
 
-      - name: Upload File APK
+      - name: Bungkus Jadi File .ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -r Mahad-Tracker.ipa Payload
+
+      - name: Upload File IPA
         uses: actions/upload-artifact@v4
         with:
-          name: Mahad-Tracker-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Mahad-Tracker-IPA
+          path: Mahad-Tracker.ipa
