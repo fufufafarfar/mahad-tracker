@@ -1,19 +1,14 @@
 <!DOCTYPE html>
-<html lang="id" class="">
+<html lang="id" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#0F172A" />
-  <title>Ma'had Tracker v3 — Ma'had Aly Al-Iman Bulus</title>
+  <meta name="theme-color" content="#040806" />
+  <title>Ma'had Tracker — Ma'had Aly Al-Iman Bulus</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
@@ -22,13 +17,15 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            condensed: ['"Barlow Condensed"', 'sans-serif'],
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"SF Pro Display"', 'system-ui', 'sans-serif'],
           },
-          boxShadow: {
-            'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.06)',
-            'glow': '0 0 25px -5px rgba(16, 185, 129, 0.28)',
-            'violet-glow': '0 10px 25px -5px rgba(124, 58, 237, 0.25)',
+          colors: {
+            mahad: {
+              bg: '#040806',
+              surface: '#0C1410',
+              emerald: '#16A34A',
+              accent: '#22C55E',
+            }
           }
         }
       }
@@ -36,18 +33,82 @@
   </script>
 
   <style>
-    body {
-      background-color: #0F172A;
+    :root {
+      --bg-obsidian: #040806;
+      --tg-glass: rgba(18, 28, 23, 0.64);
+      --tg-glass-elevated: rgba(24, 36, 30, 0.82);
+      --tg-border: rgba(255, 255, 255, 0.09);
+      --tg-specular: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
+
+    body {
+      background-color: #020403;
+      color: #F4F4F5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #app {
+      background-color: var(--bg-obsidian);
+    }
+
+    /* Telegram iOS Liquid Glass Surfaces */
+    .tg-glass {
+      background: var(--tg-glass);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid var(--tg-border);
+      box-shadow: var(--tg-specular), 0 8px 24px rgba(0, 0, 0, 0.42);
+    }
+
+    .tg-glass-strong {
+      background: var(--tg-glass-elevated);
+      backdrop-filter: blur(32px) saturate(200%);
+      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 16px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .tg-pill {
+      background: rgba(24, 36, 30, 0.72);
+      backdrop-filter: blur(22px) saturate(190%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .tg-dock {
+      background: rgba(16, 24, 20, 0.80);
+      backdrop-filter: blur(30px) saturate(210%);
+      -webkit-backdrop-filter: blur(30px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 14px 36px rgba(0, 0, 0, 0.72);
+    }
+
+    .tg-active-tab {
+      background: rgba(255, 255, 255, 0.10);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    /* Telegram Bot Inline Button Style */
+    .tg-inline-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .tg-inline-btn:active {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
     .safe-top {
-      padding-top: max(1.5rem, env(safe-area-inset-top));
+      padding-top: max(1.25rem, env(safe-area-inset-top));
     }
     .safe-bottom {
       padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
-    }
-    .nav-safe-bottom {
-      padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -56,504 +117,477 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
     @keyframes slideUp {
       from { transform: translateY(100%); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
     .animate-slide-up {
-      animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @keyframes shimmer {
       0% { background-position: -400px 0; }
       100% { background-position: 400px 0; }
     }
     .skeleton {
-      background: linear-gradient(90deg, rgba(148,163,184,0.14) 25%, rgba(148,163,184,0.28) 50%, rgba(148,163,184,0.14) 75%);
+      background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.04) 75%);
       background-size: 800px 100%;
       animation: shimmer 1.4s infinite linear;
     }
     .checkerboard-bg {
-      background-color: #18181B;
+      background-color: #121714;
       background-image:
-        linear-gradient(45deg, #27272A 25%, transparent 25%),
-        linear-gradient(-45deg, #27272A 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #27272A 75%),
-        linear-gradient(-45deg, transparent 75%, #27272A 75%);
+        linear-gradient(45deg, #1C2420 25%, transparent 25%),
+        linear-gradient(-45deg, #1C2420 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1C2420 75%),
+        linear-gradient(-45deg, transparent 75%, #1C2420 75%);
       background-size: 20px 20px;
       background-position: 0 0, 0 10px, 10px -10px, -10px 0;
     }
     .strava-shadow {
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
     }
   </style>
 </head>
-<body class="font-sans text-slate-800 dark:text-slate-100 antialiased selection:bg-emerald-500 selection:text-white">
+<body class="antialiased selection:bg-emerald-600 selection:text-white">
 
-  <div id="app" class="max-w-[480px] mx-auto min-h-screen bg-slate-50 dark:bg-slate-950 relative overflow-x-hidden shadow-2xl flex flex-col justify-between pb-28 transition-colors duration-300">
+  <div id="app" class="max-w-[480px] mx-auto min-h-screen relative overflow-x-hidden shadow-2xl flex flex-col justify-between pb-28">
     
-    <!-- Top Dark Gradient Mesh -->
-    <div class="absolute top-0 inset-x-0 h-56 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-50 dark:to-slate-950 pointer-events-none transition-colors duration-300"></div>
+    <!-- Ambient Emerald Mesh Glow (Mengikuti Background Logo APK) -->
+    <div class="fixed inset-0 max-w-[480px] mx-auto pointer-events-none overflow-hidden z-0">
+      <div class="absolute -top-28 -left-24 w-96 h-96 rounded-full bg-[#0A6836]/30 blur-[95px]"></div>
+      <div class="absolute top-1/3 -right-28 w-80 h-80 rounded-full bg-[#15803D]/22 blur-[100px]"></div>
+      <div class="absolute -bottom-24 left-4 w-96 h-96 rounded-full bg-[#064E29]/30 blur-[95px]"></div>
+    </div>
 
     <!-- Main Content Wrapper -->
-    <div class="relative z-10 px-5 safe-top">
+    <div class="relative z-10 px-4 safe-top">
       
-      <!-- Global Top Header -->
-      <header class="flex items-center justify-between mb-5">
-        <div class="flex items-center gap-3 min-w-0">
-          <!-- Avatar Mini di Header (Klik menuju Akun) -->
-          <div onclick="switchMainTab('akun')" id="headerAvatarBox" class="cursor-pointer w-11 h-11 rounded-2xl bg-emerald-500/20 border border-white/15 text-emerald-400 flex items-center justify-center font-condensed text-lg font-extrabold overflow-hidden shrink-0 active:scale-95 transition">
+      <!-- Telegram iOS Floating Glass Top Navigation Bar -->
+      <header class="flex items-center justify-between gap-2 mb-5">
+        <!-- Left Floating Pill: Avatar & Nama -->
+        <button onclick="switchMainTab('akun')" class="tg-pill rounded-full py-1.5 pl-1.5 pr-3.5 flex items-center gap-2.5 min-w-0 active:scale-[0.98] transition">
+          <div id="headerAvatarBox" class="w-8 h-8 rounded-full bg-[#0A6836] text-white flex items-center justify-center text-xs font-semibold overflow-hidden shrink-0">
             FM
           </div>
-
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <p class="text-[10px] font-extrabold text-emerald-400 tracking-wider uppercase truncate">Ma'had Aly Al-Iman Bulus</p>
-              <span id="ketuaTopBadge" class="hidden items-center gap-1 text-[9px] font-extrabold text-amber-300 bg-amber-500/20 border border-amber-400/30 px-2 py-0.5 rounded-full">
-                <i data-lucide="shield-check" class="w-2.5 h-2.5"></i> Ketua
-              </span>
-              <span id="syncIndicator" class="hidden items-center gap-1 text-[9px] font-semibold text-emerald-400 bg-emerald-500/15 px-1.5 py-0.5 rounded-full">
-                <i data-lucide="refresh-cw" class="w-2.5 h-2.5 animate-spin"></i>
-              </span>
+          <div class="text-left min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="greetingName" class="text-[13px] font-semibold text-white truncate">Farouq</span>
+              <span id="ketuaTopBadge" class="hidden text-[9px] font-semibold text-emerald-300 bg-emerald-500/20 px-1.5 py-0.5 rounded-full">Ketua</span>
             </div>
-            <h1 id="greetingName" class="text-lg font-extrabold text-white tracking-tight mt-0.5 truncate">Halo</h1>
-            <button onclick="switchMainTab('akun')" class="text-left text-[11px] font-bold text-slate-300 hover:text-emerald-400 flex items-center gap-1">
-              <span id="userRankBadge">LVL 01 — Muqaddimah</span>
-              <span class="text-slate-500">•</span>
-              <span id="headerStreakMini" class="text-amber-400 font-extrabold">0 Streak</span>
-            </button>
+            <p id="userRankBadge" class="text-[11px] text-zinc-400 truncate leading-tight">LVL 01 • 0 Streak</p>
           </div>
-        </div>
+        </button>
 
-        <div class="flex items-center gap-2 shrink-0 ml-2">
-          <button onclick="syncWithServer(true)" aria-label="Sinkronisasi" class="w-9 h-9 rounded-2xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 flex items-center justify-center text-slate-200 transition active:scale-95">
-            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-          </button>
-          <div class="bg-white/10 backdrop-blur-md border border-white/15 px-3 py-2 rounded-2xl text-white">
-            <span id="badgeKelas" class="text-xs font-extrabold tracking-wide">IV A</span>
+        <!-- Center/Right Floating Controls -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="tg-pill rounded-full px-3 py-2 flex items-center gap-1.5">
+            <img src="logo-mahad.png" onerror="this.style.display='none'" alt="Logo" class="w-4 h-4 rounded-full object-contain" />
+            <span id="badgeKelas" class="text-[12px] font-semibold text-white">IV A</span>
           </div>
+
+          <button onclick="syncWithServer(true)" aria-label="Sync" class="tg-pill w-9 h-9 rounded-full flex items-center justify-center text-zinc-200 active:scale-95 transition">
+            <i id="syncIcon" data-lucide="refresh-cw" class="w-4 h-4"></i>
+          </button>
         </div>
       </header>
 
       <!-- ========================================================= -->
-      <!-- VIEW 1: BERANDA (HOME - JADWAL, INFO KELAS, PRESENTASI)   -->
+      <!-- VIEW 1: BERANDA (TELEGRAM CHAT-LIST STYLE)                -->
       <!-- ========================================================= -->
-      <main id="view-beranda" class="space-y-5">
+      <main id="view-beranda" class="space-y-4">
         
-        <!-- Papan Pengumuman Kelas -->
-        <div id="classNoticeBanner" class="hidden bg-amber-500/15 backdrop-blur-md border border-amber-400/35 rounded-2xl p-3.5 text-amber-100">
-          <div class="flex items-start justify-between gap-2.5">
-            <div class="flex items-start gap-2.5">
-              <i data-lucide="megaphone" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
-              <div class="text-xs leading-relaxed">
-                <span class="font-extrabold text-amber-300 uppercase tracking-wider text-[10px] block">
-                  Info Kelas <span id="classNoticeAuthor" class="font-normal normal-case text-amber-200/80"></span>
-                </span>
-                <span id="classNoticeText" class="font-medium text-white">Belum ada pengumuman aktif untuk kelas ini.</span>
-              </div>
+        <!-- Pinned Class Announcement (Ala Pinned Message Telegram) -->
+        <div id="classNoticeBanner" class="hidden tg-glass rounded-2xl px-3.5 py-3 border-l-2 border-l-emerald-500">
+          <div class="flex items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <p class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1.5">
+                <i data-lucide="pin" class="w-3 h-3"></i>
+                <span>Pengumuman Kelas <span id="classNoticeAuthor" class="font-normal text-zinc-400"></span></span>
+              </p>
+              <p id="classNoticeText" class="text-[13px] text-zinc-100 mt-0.5 leading-snug">Belum ada pengumuman aktif.</p>
             </div>
-            <button id="btnEditNotice" onclick="openNoticeModal()" class="hidden shrink-0 text-[10px] font-extrabold bg-amber-400 text-slate-950 px-2.5 py-1.5 rounded-xl hover:bg-amber-300 transition active:scale-95">
-              Atur Info
+            <button id="btnEditNotice" onclick="openNoticeModal()" class="hidden shrink-0 text-[11px] font-semibold bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-full transition active:scale-95">
+              Atur
             </button>
           </div>
         </div>
 
-        <!-- Ringkasan Cepat Hari Ini + Shortcut Share Story -->
-        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl p-4 shadow-soft border border-white dark:border-slate-800 flex items-center justify-between">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex flex-col items-center justify-center">
-              <span id="homePercentBig" class="font-condensed text-xl font-extrabold leading-none">100%</span>
-              <span class="text-[9px] font-bold uppercase tracking-wider mt-0.5">Hadir</span>
-            </div>
-            <div>
-              <p class="text-xs font-extrabold text-slate-900 dark:text-white" id="homeQuotaSummary">Sisa Nyawa: 4 dari 4x</p>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5" id="homeTodaySummary">Siap menjalani jadwal hari ini</p>
+        <!-- Compact Status Strip + Story Trigger -->
+        <div class="tg-glass rounded-2xl px-4 py-3 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="text-left">
+              <div class="flex items-center gap-2">
+                <span id="homePercentBig" class="text-[17px] font-bold text-white">100%</span>
+                <span class="text-[11px] font-medium text-emerald-400 bg-emerald-500/15 px-2 py-0.5 rounded-full" id="homeQuotaSummary">Nyawa 4/4</span>
+              </div>
+              <p class="text-[12px] text-zinc-400 mt-0.5" id="homeTodaySummary">Ma'had Aly Al-Iman Bulus</p>
             </div>
           </div>
-          <button onclick="openWrappedModal()" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-slate-950 bg-emerald-400 hover:bg-emerald-300 px-3 py-2 rounded-2xl transition active:scale-95">
+          <button onclick="openWrappedModal()" class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-white bg-[#16A34A] hover:bg-[#15803D] px-3.5 py-2 rounded-full transition active:scale-95">
             <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
             Story
           </button>
         </div>
 
-        <!-- Pengingat Presentasi Section -->
+        <!-- Section: Pengingat Presentasi -->
         <section>
-          <div class="flex items-center justify-between mb-2.5">
+          <div class="flex items-center justify-between px-1 mb-2">
             <div class="flex items-center gap-2">
-              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Pengingat Presentasi</h3>
-              <span id="presCountBadge" class="text-[10px] font-extrabold bg-violet-100 dark:bg-violet-500/20 text-violet-700 dark:text-violet-300 px-2 py-0.5 rounded-full">0</span>
+              <h3 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-400">Presentasi</h3>
+              <span id="presCountBadge" class="text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">0</span>
             </div>
             <div class="flex items-center gap-1.5">
-              <button id="btnKetuaAddPres" onclick="openAddPresentationModal(true)" class="hidden items-center gap-1 text-[11px] font-extrabold text-slate-950 bg-amber-400 hover:bg-amber-300 px-2.5 py-1.5 rounded-full transition active:scale-95">
+              <button id="btnKetuaAddPres" onclick="openAddPresentationModal(true)" class="hidden items-center gap-1 text-[11px] font-semibold text-emerald-300 tg-pill px-2.5 py-1 rounded-full transition active:scale-95">
                 <i data-lucide="user-plus" class="w-3 h-3"></i>
                 Tugaskan
               </button>
-              <button onclick="openAddPresentationModal(false)" class="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-slate-900 dark:bg-violet-600 hover:opacity-90 px-3 py-1.5 rounded-full transition active:scale-95">
-                <i data-lucide="plus" class="w-3 h-3 text-violet-400 dark:text-white"></i>
+              <button onclick="openAddPresentationModal(false)" class="inline-flex items-center gap-1 text-[11px] font-semibold text-white tg-pill px-3 py-1 rounded-full transition active:scale-95">
+                <i data-lucide="plus" class="w-3 h-3 text-emerald-400"></i>
                 Tambah
               </button>
             </div>
           </div>
 
-          <div id="presentationContainer" class="space-y-2.5"></div>
+          <div id="presentationContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.07]"></div>
         </section>
 
-        <!-- Jadwal Kuliah & Day Selector -->
+        <!-- Section: Jadwal Kuliah (Telegram Obrolan List Style) -->
         <section>
-          <div class="flex items-center justify-between mb-2.5">
-            <div>
-              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Jadwal Kuliah</h3>
-              <p class="text-[10px] font-medium text-slate-400 mt-0.5">Sesi 1: H-4 jam • Sesi 2-3: H-1 jam</p>
-            </div>
-            <span id="activeDayLabel" class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Hari Ini</span>
+          <div class="flex items-center justify-between px-1 mb-2">
+            <h3 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-400">Jadwal Kuliah</h3>
+            <span id="activeDayLabel" class="text-[11px] font-medium text-emerald-400">Hari Ini</span>
           </div>
 
-          <div id="dayTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-2"></div>
-          <div id="scheduleContainer" class="space-y-3 mt-1"></div>
+          <!-- Horizontal Day Pills -->
+          <div id="dayTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2.5"></div>
+
+          <!-- Telegram-style List Container -->
+          <div id="scheduleContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.07]"></div>
         </section>
 
       </main>
 
       <!-- ========================================================= -->
-      <!-- VIEW 2: SANTRI TERAJIN (LEADERBOARD PERINGKAT & STREAK)   -->
+      <!-- VIEW 2: SANTRI TERAJIN (LEADERBOARD ALA TELEGRAM CONTACTS)  -->
       <!-- ========================================================= -->
-      <main id="view-terajin" class="hidden space-y-5">
+      <main id="view-terajin" class="hidden space-y-4">
         
-        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl p-5 shadow-soft border border-white dark:border-slate-800">
-          <div class="flex items-center justify-between mb-4">
+        <div class="tg-glass rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-3">
             <div>
-              <h2 class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">Santri Terajin</h2>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Peringkat berdasarkan streak beruntun & kehadiran</p>
+              <h2 class="text-[16px] font-semibold text-white">Santri Terajin</h2>
+              <p class="text-[12px] text-zinc-400">Urutan streak kehadiran beruntun</p>
             </div>
-            <div class="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
-              <i data-lucide="trophy" class="w-5 h-5"></i>
-            </div>
+            <i data-lucide="trophy" class="w-5 h-5 text-emerald-400"></i>
           </div>
 
-          <div class="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl">
+          <div class="grid grid-cols-2 gap-1 bg-black/35 p-1 rounded-xl">
             <button type="button" id="lbTabClass" onclick="switchLeaderboardScope('class')"
-              class="py-2 rounded-xl text-xs font-extrabold transition bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs">
+              class="py-1.5 rounded-lg text-[12px] font-semibold transition bg-white/12 text-white">
               Kelas IV A
             </button>
             <button type="button" id="lbTabAll" onclick="switchLeaderboardScope('all')"
-              class="py-2 rounded-xl text-xs font-bold transition text-slate-500 dark:text-slate-400">
-              Semua Kelas (II–VI)
+              class="py-1.5 rounded-lg text-[12px] font-medium transition text-zinc-400">
+              Semua Kelas
             </button>
           </div>
         </div>
 
         <!-- Top 3 Podium -->
-        <div id="leaderboardPodium" class="grid grid-cols-3 gap-2.5 items-end pt-2"></div>
+        <div id="leaderboardPodium" class="grid grid-cols-3 gap-2 items-end"></div>
 
-        <!-- Daftar Urutan Lengkap -->
-        <div id="leaderboardList" class="space-y-2.5"></div>
+        <!-- Full Ranked List (Telegram Chat List Style) -->
+        <div id="leaderboardList" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.07]"></div>
 
       </main>
 
       <!-- ========================================================= -->
       <!-- VIEW 3: REKAP & GRAFIK KEHADIRAN                          -->
       <!-- ========================================================= -->
-      <main id="view-rekap" class="hidden space-y-5">
+      <main id="view-rekap" class="hidden space-y-4">
         
-        <section class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl p-5 shadow-soft border border-white dark:border-slate-800">
-          <div class="flex items-center justify-between mb-4">
+        <!-- Summary Card -->
+        <section class="tg-glass rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-3.5">
             <div>
-              <span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/15 px-2.5 py-1 rounded-full">
-                <i data-lucide="flame" class="w-3 h-3 text-amber-500"></i>
-                <span id="rekapStreakText">0 Sesi Beruntun</span>
-              </span>
-              <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tracking-tight">
-                <span id="statPercent">100%</span> <span class="text-xs font-medium text-slate-400">Kehadiran Bulan Ini</span>
+              <p class="text-[12px] font-medium text-emerald-400" id="rekapStreakText">0 Sesi Beruntun</p>
+              <h2 class="text-2xl font-bold text-white mt-0.5">
+                <span id="statPercent">100%</span> <span class="text-[12px] font-normal text-zinc-400">Kehadiran</span>
               </h2>
             </div>
 
-            <button onclick="openWrappedModal()" class="flex flex-col items-center justify-center bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 px-3.5 py-2.5 rounded-2xl shadow-md transition active:scale-95">
-              <i data-lucide="share-2" class="w-4 h-4 mb-1"></i>
-              <span class="text-[10px] font-extrabold uppercase tracking-wider">Share Story</span>
+            <button onclick="openWrappedModal()" class="inline-flex items-center gap-1.5 bg-[#16A34A] hover:bg-[#15803D] text-white text-[12px] font-semibold px-3.5 py-2 rounded-full transition active:scale-95">
+              <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+              Share Story
             </button>
           </div>
 
-          <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-3 mb-4 border border-slate-100 dark:border-slate-800">
+          <!-- Quota Bar -->
+          <div class="bg-black/30 rounded-xl p-3 mb-3.5 border border-white/[0.06]">
             <div class="flex items-center justify-between text-[11px] mb-1.5">
-              <span class="font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1">
-                <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-rose-500"></i>
-                Kuota Nyawa Bolos
-              </span>
-              <span id="quotaText" class="font-extrabold text-emerald-600 dark:text-emerald-400">Sisa 4 dari 4x</span>
+              <span class="font-medium text-zinc-300">Kuota Nyawa Bolos</span>
+              <span id="quotaText" class="font-semibold text-emerald-400">Sisa 4 dari 4x</span>
             </div>
-            <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
               <div id="quotaBar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 100%"></div>
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-2.5">
-            <div class="bg-slate-50/80 dark:bg-slate-800/50 rounded-2xl p-2.5 text-center">
-              <p class="text-[11px] font-medium text-slate-400">Hadir</p>
-              <p id="statHadir" class="text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">0</p>
+          <!-- 3 Counters -->
+          <div class="grid grid-cols-3 divide-x divide-white/[0.08] bg-black/25 rounded-xl py-2.5 text-center border border-white/[0.06]">
+            <div>
+              <p class="text-[11px] text-zinc-400">Hadir</p>
+              <p id="statHadir" class="text-base font-semibold text-emerald-400 mt-0.5">0</p>
             </div>
-            <div class="bg-slate-50/80 dark:bg-slate-800/50 rounded-2xl p-2.5 text-center">
-              <p class="text-[11px] font-medium text-slate-400">Izin</p>
-              <p id="statIzin" class="text-lg font-extrabold text-amber-500 mt-0.5">0</p>
+            <div>
+              <p class="text-[11px] text-zinc-400">Izin</p>
+              <p id="statIzin" class="text-base font-semibold text-amber-400 mt-0.5">0</p>
             </div>
-            <div class="bg-slate-50/80 dark:bg-slate-800/50 rounded-2xl p-2.5 text-center">
-              <p class="text-[11px] font-medium text-slate-400">Bolos</p>
-              <p id="statAlpa" class="text-lg font-extrabold text-rose-500 mt-0.5">0</p>
+            <div>
+              <p class="text-[11px] text-zinc-400">Bolos</p>
+              <p id="statAlpa" class="text-base font-semibold text-rose-400 mt-0.5">0</p>
             </div>
           </div>
         </section>
 
-        <!-- GRAFIK KEHADIRAN -->
-        <section class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-soft border border-slate-100 dark:border-slate-800">
+        <!-- Grafik Kehadiran -->
+        <section class="tg-glass rounded-2xl p-4">
           <div class="flex items-center justify-between mb-3">
             <div>
-              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Grafik Kehadiran</h3>
-              <p class="text-[11px] text-slate-400">Aktivitas presensi 10 hari kuliah terakhir</p>
+              <h3 class="text-[14px] font-semibold text-white">Grafik Kehadiran</h3>
+              <p class="text-[11px] text-zinc-400">10 hari kuliah terakhir</p>
             </div>
-            <div class="flex items-center gap-2 text-[10px] font-bold">
-              <span class="flex items-center gap-1 text-emerald-600 dark:text-emerald-400"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Hadir</span>
-              <span class="flex items-center gap-1 text-amber-500"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Izin</span>
-              <span class="flex items-center gap-1 text-rose-500"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Bolos</span>
+            <div class="flex items-center gap-2.5 text-[10px] font-medium text-zinc-400">
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Hadir</span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Izin</span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Bolos</span>
             </div>
           </div>
 
-          <div id="attendanceBarChart" class="h-36 flex items-end justify-between gap-1.5 pt-4 pb-1 px-1 border-b border-slate-100 dark:border-slate-800"></div>
+          <div id="attendanceBarChart" class="h-32 flex items-end justify-between gap-1.5 pt-3 pb-1 px-1 border-b border-white/[0.08]"></div>
 
           <div class="mt-4">
-            <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2.5">Persentase Per Mata Kuliah</p>
+            <p class="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider mb-2.5">Per Mata Kuliah</p>
             <div id="subjectChartList" class="space-y-2.5"></div>
           </div>
         </section>
 
         <!-- Riwayat & Catatan Materi -->
         <section>
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Riwayat & Catatan Materi</h3>
-            <button onclick="copyRecapToClipboard()" class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 px-3 py-1.5 rounded-full active:scale-95 transition">
+          <div class="flex items-center justify-between px-1 mb-2">
+            <h3 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-400">Riwayat & Catatan Materi</h3>
+            <button onclick="copyRecapToClipboard()" class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-400 hover:underline">
               <i data-lucide="copy" class="w-3 h-3"></i>
               Salin Rekap
             </button>
           </div>
-          <div id="historyListContainer" class="space-y-2.5"></div>
+          <div id="historyListContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.07]"></div>
         </section>
 
       </main>
 
       <!-- ========================================================= -->
-      <!-- VIEW 4: AKUN, FOTO PROFIL & PENGATURAN                    -->
+      <!-- VIEW 4: AKUN & PENGATURAN (TELEGRAM SETTINGS STYLE)       -->
       <!-- ========================================================= -->
-      <main id="view-akun" class="hidden space-y-5">
+      <main id="view-akun" class="hidden space-y-4">
         
-        <!-- Input File Tersembunyi untuk Foto Profil -->
         <input type="file" id="avatarFileInput" accept="image/*" class="hidden" onchange="handleAvatarFileChange(event)" />
 
-        <!-- Kartu Profil Santri + Ganti Foto -->
-        <div class="bg-slate-900 text-white rounded-3xl p-5 shadow-soft border border-slate-800">
-          <div class="flex items-center justify-between mb-4">
-            <div class="flex items-center gap-3.5 min-w-0">
-              <div onclick="triggerAvatarPicker()" class="cursor-pointer relative group shrink-0">
-                <div id="profileAvatarBox" class="w-16 h-16 rounded-2xl bg-emerald-500/20 border-2 border-emerald-400/40 text-emerald-400 flex items-center justify-center font-condensed text-2xl font-extrabold overflow-hidden">
-                  FM
-                </div>
-                <span class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center shadow-md">
-                  <i data-lucide="camera" class="w-3.5 h-3.5"></i>
-                </span>
-              </div>
-              <div class="min-w-0">
-                <h2 id="settingsUserName" class="text-base font-extrabold tracking-tight truncate">Farouq Maulana</h2>
-                <p id="settingsUserKelas" class="text-xs text-slate-400 truncate">Kelas IV A • Ma'had Aly Al-Iman Bulus</p>
-                <div class="flex items-center gap-2 mt-1.5">
-                  <button onclick="triggerAvatarPicker()" class="text-[10px] font-bold text-emerald-400 hover:underline">
-                    Ganti Foto
-                  </button>
-                  <button id="btnRemoveAvatar" onclick="removeAvatar()" class="hidden text-[10px] font-bold text-rose-400 hover:underline">
-                    • Hapus
-                  </button>
-                </div>
-              </div>
+        <!-- Telegram Profile Header -->
+        <div class="flex flex-col items-center text-center pt-2 pb-1">
+          <div onclick="triggerAvatarPicker()" class="cursor-pointer relative mb-3">
+            <div id="profileAvatarBox" class="w-20 h-20 rounded-full bg-[#0A6836] border-2 border-white/15 text-white flex items-center justify-center text-2xl font-semibold overflow-hidden shadow-lg">
+              FM
             </div>
-            <span id="settingsRolePill" class="shrink-0 text-[10px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full">Santri</span>
+            <span class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#16A34A] border-2 border-[#040806] text-white flex items-center justify-center">
+              <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+            </span>
           </div>
 
-          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
-            <span class="text-slate-400">Pangkat Saat Ini</span>
-            <span id="profileRankFull" class="font-extrabold text-emerald-400">LVL 01 — Muqaddimah</span>
+          <h2 id="settingsUserName" class="text-lg font-semibold text-white">Farouq Maulana</h2>
+          <p id="settingsUserKelas" class="text-[12px] text-zinc-400 mt-0.5">Kelas IV A • Ma'had Aly Al-Iman Bulus</p>
+
+          <div class="flex items-center gap-2 mt-2">
+            <span id="settingsRolePill" class="text-[11px] font-medium bg-emerald-500/15 text-emerald-300 px-2.5 py-0.5 rounded-full">Santri</span>
+            <span id="profileRankFull" class="text-[11px] font-medium bg-white/[0.07] text-zinc-300 px-2.5 py-0.5 rounded-full">LVL 01 — Muqaddimah</span>
+          </div>
+
+          <div class="flex items-center gap-3 mt-2.5">
+            <button onclick="triggerAvatarPicker()" class="text-[12px] font-medium text-emerald-400">Ubah Foto Profil</button>
+            <button id="btnRemoveAvatar" onclick="removeAvatar()" class="hidden text-[12px] font-medium text-rose-400">Hapus Foto</button>
           </div>
         </div>
 
-        <!-- Panel Kontrol Khusus Ketua Kelas -->
-        <div id="ketuaControlCard" class="hidden bg-amber-500/10 border border-amber-400/35 rounded-3xl p-4">
-          <div class="flex items-center gap-2 mb-2">
-            <i data-lucide="shield-check" class="w-4 h-4 text-amber-500"></i>
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-300">Panel Ketua Kelas</h3>
-          </div>
-          <p class="text-[11px] text-slate-600 dark:text-slate-300 mb-3">Kelola pengumuman kelas dan tugaskan jadwal presentasi ke santri pemakalah.</p>
-          <div class="grid grid-cols-2 gap-2.5">
-            <button onclick="openNoticeModal()" class="py-2.5 px-3 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs rounded-2xl flex items-center justify-center gap-1.5 transition active:scale-95">
-              <i data-lucide="megaphone" class="w-3.5 h-3.5"></i>
+        <!-- Panel Ketua Kelas -->
+        <div id="ketuaControlCard" class="hidden tg-glass rounded-2xl p-4 border-l-2 border-l-emerald-500">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Kontrol Ketua Kelas</p>
+          <p class="text-[12px] text-zinc-300 mb-3">Kirim pengumuman ke kelas atau tugaskan jadwal presentasi ke santri tertentu.</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="openNoticeModal()" class="tg-inline-btn py-2.5 px-3 rounded-xl text-[12px] font-medium text-white flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="megaphone" class="w-3.5 h-3.5 text-emerald-400"></i>
               Info Kelas
             </button>
-            <button onclick="openAddPresentationModal(true)" class="py-2.5 px-3 bg-slate-900 dark:bg-violet-600 text-white font-extrabold text-xs rounded-2xl flex items-center justify-center gap-1.5 transition active:scale-95">
-              <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+            <button onclick="openAddPresentationModal(true)" class="tg-inline-btn py-2.5 px-3 rounded-xl text-[12px] font-medium text-white flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="user-plus" class="w-3.5 h-3.5 text-emerald-400"></i>
               Tugas Presentasi
             </button>
           </div>
         </div>
 
-        <!-- Pengaturan Aplikasi -->
-        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-soft border border-slate-100 dark:border-slate-800 space-y-4">
-          <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">Preferensi & Alarm</h3>
-
-          <div class="flex items-center justify-between py-1">
-            <div>
-              <p class="text-xs font-bold text-slate-900 dark:text-white">Tampilan Mode Gelap</p>
-              <p class="text-[11px] text-slate-400">Nyaman dibuka saat kuliah sesi malam</p>
+        <!-- Telegram Grouped Settings List -->
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 px-1 mb-1.5">Pengaturan Presensi & Alarm</p>
+          <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.07]">
+            <div class="px-4 py-3 flex items-center justify-between">
+              <div>
+                <p class="text-[13px] font-medium text-white">Maksimal Kuota Bolos</p>
+                <p class="text-[11px] text-zinc-400">Batas bolos per bulan</p>
+              </div>
+              <input id="inputMaxBolos" type="number" min="1" max="15" value="4"
+                class="w-16 px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/10 text-center text-[13px] font-semibold text-white focus:outline-none focus:border-emerald-500" />
             </div>
-            <button onclick="toggleDarkMode()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
-              <i id="darkIcon" data-lucide="moon" class="w-3.5 h-3.5"></i>
-              <span id="darkModeLabel">Gelap</span>
-            </button>
-          </div>
 
-          <div>
-            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Maksimal Kuota Bolos (Per Bulan)</label>
-            <input id="inputMaxBolos" type="number" min="1" max="15" value="4"
-              class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Alarm Cadangan (Menit Sebelum Masuk)</label>
-            <input id="inputLeadMinutes" type="number" min="5" max="360" value="60"
-              class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-          </div>
-
-          <label class="flex items-center justify-between pt-1 cursor-pointer">
-            <div>
-              <p class="text-xs font-bold text-slate-900 dark:text-white">Double Alarm (Last Call)</p>
-              <p class="text-[11px] text-slate-400">Peringatan kedua 10 menit sebelum masuk</p>
+            <div class="px-4 py-3 flex items-center justify-between">
+              <div>
+                <p class="text-[13px] font-medium text-white">Alarm Cadangan (Menit)</p>
+                <p class="text-[11px] text-zinc-400">Default jika belum diatur pusat</p>
+              </div>
+              <input id="inputLeadMinutes" type="number" min="5" max="360" value="60"
+                class="w-16 px-2.5 py-1.5 rounded-lg bg-black/40 border border-white/10 text-center text-[13px] font-semibold text-white focus:outline-none focus:border-emerald-500" />
             </div>
-            <input id="inputDoubleAlarm" type="checkbox" checked class="w-5 h-5 accent-emerald-500 rounded-lg" />
-          </label>
 
-          <button onclick="saveSettings()" class="w-full py-3.5 bg-slate-900 dark:bg-emerald-500 hover:opacity-95 active:scale-[0.98] text-white dark:text-slate-950 font-bold text-xs rounded-2xl transition">
-            Simpan Pengaturan
+            <label class="px-4 py-3 flex items-center justify-between cursor-pointer">
+              <div>
+                <p class="text-[13px] font-medium text-white">Double Alarm (Last Call)</p>
+                <p class="text-[11px] text-zinc-400">Bunyi kedua 10 menit sebelum masuk</p>
+              </div>
+              <input id="inputDoubleAlarm" type="checkbox" checked class="w-5 h-5 accent-emerald-500 rounded" />
+            </label>
+          </div>
+
+          <button onclick="saveSettings()" class="w-full mt-2.5 py-3 bg-[#16A34A] hover:bg-[#15803D] active:scale-[0.99] text-white font-semibold text-[13px] rounded-2xl transition">
+            Simpan Perubahan
           </button>
         </div>
 
-        <!-- Daftar 12 Tingkatan Streak -->
-        <div class="bg-white dark:bg-slate-900 rounded-3xl p-5 shadow-soft border border-slate-100 dark:border-slate-800">
-          <h3 class="text-sm font-extrabold text-slate-900 dark:text-white mb-1">12 Tingkatan Streak</h3>
-          <p class="text-[11px] text-slate-400 mb-3.5">Hadir beruntun menaikkan level, bolos mereset ke 0</p>
-          <div id="tiersListContainer" class="space-y-2"></div>
+        <!-- 12 Tingkatan Streak -->
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 px-1 mb-1.5">12 Tingkatan Streak</p>
+          <div id="tiersListContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.07]"></div>
         </div>
 
-        <!-- Tombol Keluar -->
-        <button onclick="logoutUser()" class="w-full py-3.5 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 text-rose-600 dark:text-rose-400 font-bold text-xs rounded-2xl flex items-center justify-center gap-1.5 transition">
+        <!-- Log Out -->
+        <button onclick="logoutUser()" class="w-full py-3 tg-glass rounded-2xl text-rose-400 font-semibold text-[13px] flex items-center justify-center gap-1.5 active:scale-[0.99] transition">
           <i data-lucide="log-out" class="w-4 h-4"></i>
-          Keluar Akun (Log Out)
+          Keluar Akun
         </button>
 
-        <p class="text-center text-[10px] text-slate-400 pb-2">Ma'had Tracker v3 • Ma'had Aly Al-Iman Bulus</p>
+        <div class="flex flex-col items-center justify-center pt-2 pb-4 opacity-60">
+          <img src="logo-mahad.png" onerror="this.style.display='none'" alt="Logo" class="w-7 h-7 object-contain mb-1" />
+          <p class="text-[11px] text-zinc-400">Ma'had Aly Al-Iman Bulus Purworejo</p>
+        </div>
       </main>
 
     </div>
 
     <!-- ========================================================= -->
-    <!-- BOTTOM TAB BAR (ALA IG / TIKTOK - 4 MENU UTAMA)           -->
+    <!-- TELEGRAM iOS FLOATING LIQUID GLASS TAB BAR                -->
     <!-- ========================================================= -->
-    <nav id="bottomNavBar" class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-t border-slate-200/80 dark:border-slate-800 z-30 px-3 pt-2 nav-safe-bottom">
-      <div class="grid grid-cols-4 gap-1">
-        <button onclick="switchMainTab('beranda')" id="nav-beranda" class="flex flex-col items-center justify-center py-1 text-emerald-600 dark:text-emerald-400 transition active:scale-95">
-          <i data-lucide="home" class="w-5 h-5"></i>
-          <span class="text-[10px] font-extrabold mt-1">Beranda</span>
-        </button>
+    <div class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto z-30 px-5 pb-4 pointer-events-none">
+      <nav id="bottomNavBar" class="tg-dock rounded-full p-1.5 pointer-events-auto">
+        <div class="grid grid-cols-4 gap-1">
+          <button onclick="switchMainTab('beranda')" id="nav-beranda" class="tg-active-tab flex flex-col items-center justify-center py-1.5 rounded-full text-emerald-400 transition active:scale-95 relative">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span class="text-[10px] font-semibold mt-0.5">Beranda</span>
+          </button>
 
-        <button onclick="switchMainTab('terajin')" id="nav-terajin" class="flex flex-col items-center justify-center py-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition active:scale-95">
-          <i data-lucide="trophy" class="w-5 h-5"></i>
-          <span class="text-[10px] font-bold mt-1">Terajin</span>
-        </button>
+          <button onclick="switchMainTab('terajin')" id="nav-terajin" class="flex flex-col items-center justify-center py-1.5 rounded-full text-zinc-400 hover:text-zinc-200 transition active:scale-95">
+            <i data-lucide="trophy" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium mt-0.5">Terajin</span>
+          </button>
 
-        <button onclick="switchMainTab('rekap')" id="nav-rekap" class="flex flex-col items-center justify-center py-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition active:scale-95">
-          <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
-          <span class="text-[10px] font-bold mt-1">Rekap</span>
-        </button>
+          <button onclick="switchMainTab('rekap')" id="nav-rekap" class="flex flex-col items-center justify-center py-1.5 rounded-full text-zinc-400 hover:text-zinc-200 transition active:scale-95">
+            <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium mt-0.5">Rekap</span>
+          </button>
 
-        <button onclick="switchMainTab('akun')" id="nav-akun" class="flex flex-col items-center justify-center py-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition active:scale-95">
-          <i data-lucide="user" class="w-5 h-5"></i>
-          <span class="text-[10px] font-bold mt-1">Akun</span>
-        </button>
-      </div>
-    </nav>
+          <button onclick="switchMainTab('akun')" id="nav-akun" class="flex flex-col items-center justify-center py-1.5 rounded-full text-zinc-400 hover:text-zinc-200 transition active:scale-95">
+            <i data-lucide="settings" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium mt-0.5">Akun</span>
+          </button>
+        </div>
+      </nav>
+    </div>
 
     <!-- ========================================== -->
     <!-- HALAMAN PERTAMA: SIGN IN & LOG IN SCREEN    -->
     <!-- ========================================== -->
-    <div id="authModal" class="fixed inset-0 max-w-[480px] mx-auto bg-slate-50 dark:bg-slate-950 z-50 hidden flex-col justify-between p-6 safe-top safe-bottom overflow-y-auto">
-      <div>
-        <div class="flex items-center gap-3 mb-7">
-          <div class="w-12 h-12 rounded-2xl bg-slate-900 dark:bg-emerald-500 text-emerald-400 dark:text-slate-950 flex items-center justify-center shadow-lg">
-            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+    <div id="authModal" class="fixed inset-0 max-w-[480px] mx-auto bg-[#040806] z-50 hidden flex-col justify-between p-6 safe-top safe-bottom overflow-y-auto">
+      <div class="relative z-10">
+        <div class="flex flex-col items-center text-center mt-4 mb-7">
+          <div class="w-16 h-16 rounded-2xl tg-glass p-2 flex items-center justify-center mb-3">
+            <img src="logo-mahad.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" alt="Logo Ma'had Aly" class="w-full h-full object-contain" />
+            <div class="hidden w-full h-full rounded-xl bg-[#0A6836] text-white items-center justify-center">
+              <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+            </div>
           </div>
-          <div>
-            <p class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Ma'had Aly Al-Iman Bulus</p>
-            <h1 class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Ma'had Tracker</h1>
-          </div>
+          <h1 class="text-xl font-semibold text-white">Ma'had Tracker</h1>
+          <p class="text-[12px] text-emerald-400 mt-0.5">Ma'had Aly Al-Iman Bulus Purworejo</p>
         </div>
 
-        <div class="grid grid-cols-2 gap-1.5 bg-slate-200/70 dark:bg-slate-900 p-1.5 rounded-2xl mb-6">
+        <div class="grid grid-cols-2 gap-1 bg-white/[0.06] p-1 rounded-xl mb-6 border border-white/[0.08]">
           <button type="button" id="tabLoginBtn" onclick="switchAuthMode('login')"
-            class="py-2.5 rounded-xl text-xs font-extrabold transition bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs">
-            Masuk (Log In)
+            class="py-2 rounded-lg text-[12px] font-semibold transition bg-white/12 text-white">
+            Masuk
           </button>
           <button type="button" id="tabRegisterBtn" onclick="switchAuthMode('register')"
-            class="py-2.5 rounded-xl text-xs font-bold transition text-slate-500 dark:text-slate-400">
-            Daftar (Sign Up)
+            class="py-2 rounded-lg text-[12px] font-medium transition text-zinc-400">
+            Daftar Baru
           </button>
         </div>
 
-        <div class="mb-5">
-          <h2 id="authTitle" class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Selamat Datang Kembali</h2>
-          <p id="authSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Masuk dengan nama, kelas, dan password untuk memuat rekap presensimu.</p>
-        </div>
-
-        <div class="space-y-4">
-          <div>
-            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Nama Lengkap</label>
+        <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.07]">
+          <div class="px-4 py-3">
+            <label class="block text-[10px] font-semibold text-zinc-400 uppercase tracking-wider mb-1">Nama Lengkap</label>
             <input id="authNama" type="text" placeholder="Contoh: Farouq Maulana"
-              class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" />
+              class="w-full bg-transparent text-[14px] text-white placeholder-zinc-600 focus:outline-none" />
           </div>
 
-          <div>
-            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Kelas</label>
-            <select id="authKelas" class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
-              <option value="II A">Kelas II A</option>
-              <option value="II B">Kelas II B</option>
-              <option value="II C">Kelas II C</option>
-              <option value="II D">Kelas II D</option>
-              <option value="IV A" selected>Kelas IV A</option>
-              <option value="IV B">Kelas IV B</option>
-              <option value="IV C">Kelas IV C</option>
-              <option value="VI A">Kelas VI A</option>
-              <option value="VI B">Kelas VI B</option>
-              <option value="VI C">Kelas VI C</option>
+          <div class="px-4 py-3">
+            <label class="block text-[10px] font-semibold text-zinc-400 uppercase tracking-wider mb-1">Kelas</label>
+            <select id="authKelas" class="w-full bg-transparent text-[14px] font-medium text-white focus:outline-none">
+              <option value="II A" class="bg-[#0C1410]">Kelas II A</option>
+              <option value="II B" class="bg-[#0C1410]">Kelas II B</option>
+              <option value="II C" class="bg-[#0C1410]">Kelas II C</option>
+              <option value="II D" class="bg-[#0C1410]">Kelas II D</option>
+              <option value="IV A" selected class="bg-[#0C1410]">Kelas IV A</option>
+              <option value="IV B" class="bg-[#0C1410]">Kelas IV B</option>
+              <option value="IV C" class="bg-[#0C1410]">Kelas IV C</option>
+              <option value="VI A" class="bg-[#0C1410]">Kelas VI A</option>
+              <option value="VI B" class="bg-[#0C1410]">Kelas VI B</option>
+              <option value="VI C" class="bg-[#0C1410]">Kelas VI C</option>
             </select>
           </div>
 
-          <div>
-            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Password</label>
-            <div class="relative">
-              <input id="authPassword" type="password" placeholder="Masukkan password akun..."
-                class="w-full pl-4 pr-12 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" />
-              <button type="button" onclick="toggleAuthPassword()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+          <div class="px-4 py-3">
+            <label class="block text-[10px] font-semibold text-zinc-400 uppercase tracking-wider mb-1">Password</label>
+            <div class="flex items-center">
+              <input id="authPassword" type="password" placeholder="Masukkan password..."
+                class="w-full bg-transparent text-[14px] text-white placeholder-zinc-600 focus:outline-none" />
+              <button type="button" onclick="toggleAuthPassword()" class="text-zinc-400 hover:text-zinc-200 p-1">
                 <i id="authEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
               </button>
             </div>
           </div>
         </div>
+        <p id="authSubtitle" class="text-[11px] text-zinc-400 mt-2.5 px-1">Masuk dengan nama, kelas, dan password untuk memuat rekap presensi.</p>
       </div>
 
-      <div class="mt-8">
-        <button id="authSubmitBtn" onclick="submitAuth()" class="w-full py-4 bg-slate-900 dark:bg-emerald-500 hover:opacity-95 active:scale-[0.98] text-white dark:text-slate-950 font-bold text-sm rounded-2xl shadow-lg flex items-center justify-center gap-2 transition">
-          <i data-lucide="log-in" class="w-4 h-4"></i>
-          <span id="authSubmitText">Masuk Sekarang</span>
+      <div class="mt-8 relative z-10">
+        <button id="authSubmitBtn" onclick="submitAuth()" class="w-full py-3.5 bg-[#16A34A] hover:bg-[#15803D] active:scale-[0.98] text-white font-semibold text-[14px] rounded-2xl flex items-center justify-center gap-2 transition">
+          <span id="authSubmitText">Lanjutkan</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
@@ -561,32 +595,24 @@
     <!-- ========================================== -->
     <!-- MODAL PENGUMUMAN KELAS (KHUSUS KETUA)      -->
     <!-- ========================================== -->
-    <div id="noticeModal" class="fixed inset-0 max-w-[480px] mx-auto bg-slate-950/80 backdrop-blur-sm z-50 hidden flex-col justify-center p-6">
-      <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-2xl">
-        <div class="flex items-center justify-between mb-4">
-          <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-500 flex items-center justify-center">
-              <i data-lucide="megaphone" class="w-5 h-5"></i>
-            </span>
-            <div>
-              <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Pengumuman Kelas</h3>
-              <p class="text-[11px] text-slate-400">Tayang otomatis di layar anggota kelasmu</p>
-            </div>
-          </div>
-          <button onclick="closeNoticeModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500">
+    <div id="noticeModal" class="fixed inset-0 max-w-[480px] mx-auto bg-black/65 backdrop-blur-md z-50 hidden flex-col justify-center p-5">
+      <div class="tg-glass-strong rounded-3xl p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-[15px] font-semibold text-white">Pengumuman Kelas</h3>
+          <button onclick="closeNoticeModal()" class="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center text-zinc-300">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
 
-        <textarea id="inputClassNotice" rows="3" placeholder="Tulis pengumuman (misal: Besok kuliah Fiqih pindah gedung, bawa kitab syarah...)"
-          class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-500 mb-4"></textarea>
+        <textarea id="inputClassNotice" rows="3" placeholder="Tulis pesan untuk disematkan di beranda kelas..."
+          class="w-full px-3.5 py-2.5 rounded-2xl bg-black/35 border border-white/10 text-[13px] text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500 mb-3.5"></textarea>
 
-        <div class="grid grid-cols-2 gap-2.5">
-          <button onclick="saveClassNotice(true)" class="py-3 bg-rose-50 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 font-bold text-xs rounded-2xl transition active:scale-95">
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="saveClassNotice(true)" class="tg-inline-btn py-2.5 rounded-xl text-[12px] font-medium text-rose-400 transition">
             Hapus Info
           </button>
-          <button onclick="saveClassNotice(false)" class="py-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs rounded-2xl transition active:scale-95">
-            Publikasikan
+          <button onclick="saveClassNotice(false)" class="py-2.5 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-[12px] rounded-xl transition">
+            Sematkan
           </button>
         </div>
       </div>
@@ -595,97 +621,97 @@
     <!-- ========================================== -->
     <!-- MODAL STRAVA-STYLE STORY OVERLAY & MATTE   -->
     <!-- ========================================== -->
-    <div id="wrappedModal" class="fixed inset-0 max-w-[480px] mx-auto bg-zinc-950/95 backdrop-blur-md z-50 hidden flex-col justify-between p-6 safe-top safe-bottom overflow-y-auto">
+    <div id="wrappedModal" class="fixed inset-0 max-w-[480px] mx-auto bg-[#040806]/95 backdrop-blur-xl z-50 hidden flex-col justify-between p-5 safe-top safe-bottom overflow-y-auto">
       
       <div>
         <div class="flex items-center justify-between mb-4">
           <div>
-            <p class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">Story Telemetry</p>
-            <h3 class="text-base font-extrabold text-white">Kartu Rekap Kehadiran</h3>
+            <p class="text-[11px] font-medium text-emerald-400">Story Telemetry</p>
+            <h3 class="text-[16px] font-semibold text-white">Kartu Rekap Kehadiran</h3>
           </div>
-          <button onclick="closeWrappedModal()" class="w-9 h-9 rounded-full bg-zinc-800 text-zinc-300 flex items-center justify-center">
+          <button onclick="closeWrappedModal()" class="w-8 h-8 rounded-full bg-white/10 text-zinc-300 flex items-center justify-center">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
 
-        <div class="grid grid-cols-2 gap-1.5 bg-zinc-900 p-1 rounded-xl border border-zinc-800 mb-5">
+        <div class="grid grid-cols-2 gap-1 bg-white/[0.06] p-1 rounded-xl border border-white/[0.08] mb-4">
           <button type="button" id="btnStoryTransparent" onclick="setStoryTheme('transparent')"
-            class="py-2 rounded-lg text-[11px] font-bold transition bg-zinc-800 text-white">
+            class="py-1.5 rounded-lg text-[11px] font-semibold transition bg-white/15 text-white">
             Overlay Transparan (PNG)
           </button>
           <button type="button" id="btnStoryMatte" onclick="setStoryTheme('matte')"
-            class="py-2 rounded-lg text-[11px] font-semibold transition text-zinc-400">
+            class="py-1.5 rounded-lg text-[11px] font-medium transition text-zinc-400">
             Hitam Matte
           </button>
         </div>
 
-        <div id="storyPreviewContainer" class="checkerboard-bg rounded-2xl p-6 border border-zinc-800 transition-all">
+        <div id="storyPreviewContainer" class="checkerboard-bg rounded-2xl p-5 border border-white/12 transition-all">
           <div id="storyPreviewInner" class="text-white strava-shadow">
             
-            <div class="flex items-center justify-between border-b border-white/25 pb-3 mb-4">
+            <div class="flex items-center justify-between border-b border-white/25 pb-2.5 mb-3.5">
               <div class="flex items-center gap-2">
-                <span class="w-1.5 h-4 bg-emerald-400 inline-block"></span>
-                <span class="text-[11px] font-extrabold tracking-[0.2em] uppercase">MA'HAD TRACKER</span>
+                <span class="w-1.5 h-3.5 bg-emerald-500 inline-block"></span>
+                <span class="text-[11px] font-bold tracking-[0.16em] uppercase">MA'HAD TRACKER</span>
               </div>
-              <span id="wrappedMonthLabel" class="text-[11px] font-bold tracking-wider uppercase text-zinc-300">DES 2026</span>
+              <span id="wrappedMonthLabel" class="text-[11px] font-semibold tracking-wider uppercase text-zinc-300">DES 2026</span>
             </div>
 
-            <div class="mb-5">
-              <h4 id="wrappedUserName" class="font-condensed text-3xl font-extrabold uppercase tracking-tight leading-none">FAROUQ MAULANA</h4>
-              <p class="text-[11px] font-bold uppercase tracking-widest text-emerald-400 mt-1.5">
+            <div class="mb-4">
+              <h4 id="wrappedUserName" class="text-xl font-bold uppercase tracking-tight leading-tight">FAROUQ MAULANA</h4>
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mt-1">
                 <span id="wrappedUserKelas">KELAS IV A</span> • <span id="wrappedUserRank">LVL 01 — MUQADDIMAH</span>
               </p>
             </div>
 
-            <div class="grid grid-cols-2 gap-4 border-y border-white/25 py-4 mb-4">
+            <div class="grid grid-cols-2 gap-4 border-y border-white/25 py-3.5 mb-3.5">
               <div>
-                <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-300">STREAK BERUNTUN</p>
-                <p id="wrappedStreak" class="font-condensed text-5xl font-extrabold tracking-tight leading-none mt-1">0 SESI</p>
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-300">STREAK BERUNTUN</p>
+                <p id="wrappedStreak" class="text-3xl font-bold tracking-tight leading-none mt-1">0 SESI</p>
               </div>
               <div class="border-l border-white/25 pl-4">
-                <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-300">KEHADIRAN</p>
-                <p id="wrappedPercent" class="font-condensed text-5xl font-extrabold tracking-tight leading-none mt-1 text-emerald-400">100%</p>
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-300">KEHADIRAN</p>
+                <p id="wrappedPercent" class="text-3xl font-bold tracking-tight leading-none mt-1 text-emerald-400">100%</p>
               </div>
             </div>
 
-            <div class="grid grid-cols-4 gap-2 text-left mb-4">
+            <div class="grid grid-cols-4 gap-2 text-left mb-3.5">
               <div>
-                <p class="text-[9px] font-bold uppercase tracking-widest text-zinc-400">HADIR</p>
-                <p id="wrappedHadir" class="font-condensed text-2xl font-bold mt-0.5">0</p>
+                <p class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">HADIR</p>
+                <p id="wrappedHadir" class="text-lg font-bold mt-0.5">0</p>
               </div>
               <div>
-                <p class="text-[9px] font-bold uppercase tracking-widest text-zinc-400">IZIN</p>
-                <p id="wrappedIzin" class="font-condensed text-2xl font-bold mt-0.5">0</p>
+                <p class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">IZIN</p>
+                <p id="wrappedIzin" class="text-lg font-bold mt-0.5">0</p>
               </div>
               <div>
-                <p class="text-[9px] font-bold uppercase tracking-widest text-zinc-400">BOLOS</p>
-                <p id="wrappedBolos" class="font-condensed text-2xl font-bold mt-0.5">0</p>
+                <p class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">BOLOS</p>
+                <p id="wrappedBolos" class="text-lg font-bold mt-0.5">0</p>
               </div>
               <div>
-                <p class="text-[9px] font-bold uppercase tracking-widest text-zinc-400">NYAWA</p>
-                <p id="wrappedQuota" class="font-condensed text-2xl font-bold mt-0.5 text-emerald-400">4/4</p>
+                <p class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">NYAWA</p>
+                <p id="wrappedQuota" class="text-lg font-bold mt-0.5 text-emerald-400">4/4</p>
               </div>
             </div>
 
-            <div class="pt-3 border-t border-white/20 flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.12em] text-zinc-300">
+            <div class="pt-2.5 border-t border-white/20 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-zinc-300">
               <span>MA'HAD ALY AL-IMAN BULUS</span>
               <span id="wrappedNextTierLabel">NEXT: LVL 02</span>
             </div>
 
           </div>
         </div>
-        <p id="storyHelperHint" class="text-[11px] text-zinc-400 mt-2.5 text-center">
-          File PNG transparan tanpa latar belakang — tempel langsung di atas foto Story WA / IG.
+        <p id="storyHelperHint" class="text-[11px] text-zinc-400 mt-2 text-center">
+          File PNG transparan tanpa latar — tempel langsung di atas foto Story WA / IG.
         </p>
       </div>
 
-      <div class="space-y-2.5 mt-5">
-        <button onclick="shareStoryImage()" class="w-full py-4 px-4 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold text-xs uppercase tracking-wider rounded-2xl flex items-center justify-center gap-2 transition active:scale-95">
+      <div class="space-y-2 mt-4">
+        <button onclick="shareStoryImage()" class="w-full py-3.5 px-4 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-[13px] rounded-2xl flex items-center justify-center gap-2 transition active:scale-95">
           <i data-lucide="share" class="w-4 h-4"></i>
           Bagikan / Unduh PNG Story
         </button>
 
-        <button onclick="copyRecapToClipboard()" class="w-full py-3 px-4 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-300 font-bold text-xs rounded-2xl flex items-center justify-center gap-1.5 transition active:scale-95">
+        <button onclick="copyRecapToClipboard()" class="w-full py-3 px-4 tg-inline-btn text-zinc-200 font-medium text-[12px] rounded-2xl flex items-center justify-center gap-1.5 transition active:scale-95">
           <i data-lucide="copy" class="w-3.5 h-3.5"></i>
           Salin Teks Rekap
         </button>
@@ -693,97 +719,110 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- ACTION BOTTOM SHEET (Presensi Anti-Cheat)  -->
+    <!-- TELEGRAM BOT INLINE-STYLE PRESENSI SHEET   -->
     <!-- ========================================== -->
-    <div id="bottomSheetBackdrop" onclick="closeBottomSheet()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden transition-opacity"></div>
+    <div id="bottomSheetBackdrop" onclick="closeBottomSheet()" class="fixed inset-0 bg-black/55 backdrop-blur-xs z-40 hidden transition-opacity"></div>
     
-    <div id="bottomSheet" class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto z-50 hidden">
-      <div class="bg-white dark:bg-slate-900 rounded-t-[32px] p-6 safe-bottom shadow-[0_-10px_40px_rgba(0,0,0,0.2)] border-t border-slate-100 dark:border-slate-800 animate-slide-up max-h-[90vh] overflow-y-auto">
-        <div class="w-10 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mx-auto mb-5"></div>
+    <div id="bottomSheet" class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto z-50 hidden px-3 pb-3">
+      <div class="animate-slide-up space-y-2">
+        
+        <!-- Message Bubble Detail Makul -->
+        <div class="tg-glass-strong rounded-3xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span id="sheetStatusPill" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-400">
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+              <span id="sheetCountdown">Sesi Sedang Berlangsung</span>
+            </span>
+            <button onclick="closeBottomSheet()" class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-zinc-400">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
 
-        <div id="sheetStatusPill" class="inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/70 dark:border-emerald-500/20 text-emerald-700 dark:text-emerald-300 px-3 py-1 rounded-full text-xs font-semibold mb-3">
-          <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-          <span id="sheetCountdown">Sesi Sedang Berlangsung</span>
-        </div>
+          <h3 id="sheetMakul" class="text-[17px] font-semibold text-white">Presensi Kelas</h3>
+          <p id="sheetDosen" class="text-[12px] text-zinc-400 mt-0.5 mb-3">-</p>
 
-        <h3 id="sheetMakul" class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Presensi Kelas</h3>
-        <p id="sheetDosen" class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 mb-4">-</p>
+          <div id="ringkasanBox">
+            <textarea id="inputRingkasan" rows="2" placeholder="Tulis ringkasan materi hari ini (min. 10 karakter)..."
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-black/35 border border-white/10 text-[13px] text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500 transition"></textarea>
+          </div>
 
-        <div id="ringkasanBox" class="mb-5">
-          <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
-            Ringkasan Materi Kuliah <span class="text-rose-500">*</span>
-          </label>
-          <textarea id="inputRingkasan" rows="2" placeholder="Tulis poin materi hari ini (min. 10 karakter)..."
-            class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition"></textarea>
-        </div>
-
-        <div id="lockNoticeBox" class="hidden mb-5 bg-rose-50 dark:bg-rose-500/10 border border-rose-200/70 dark:border-rose-500/20 rounded-2xl p-3.5">
-          <div class="flex items-start gap-2.5">
-            <i data-lucide="lock" class="w-4 h-4 text-rose-500 shrink-0 mt-0.5"></i>
-            <div>
-              <p id="lockTitleText" class="text-xs font-bold text-rose-700 dark:text-rose-300">Presensi Hadir Terkunci</p>
-              <p id="lockReasonText" class="text-[11px] text-rose-600/90 dark:text-rose-300/80 mt-0.5 leading-relaxed">Hanya dapat diisi saat jadwal mata kuliah sedang berlangsung.</p>
+          <div id="lockNoticeBox" class="hidden bg-white/[0.04] border border-white/10 rounded-2xl p-3 mt-1">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="lock" class="w-4 h-4 text-zinc-400 shrink-0 mt-0.5"></i>
+              <div>
+                <p id="lockTitleText" class="text-[12px] font-semibold text-zinc-200">Presensi Hadir Terkunci</p>
+                <p id="lockReasonText" class="text-[11px] text-zinc-400 mt-0.5 leading-relaxed">Hanya dapat diisi saat jadwal mata kuliah sedang berlangsung.</p>
+              </div>
             </div>
           </div>
         </div>
 
-        <div id="attendanceActionButtons" class="space-y-2.5">
-          <button id="btnHadir" onclick="recordAttendance('Hadir')" class="w-full py-4 px-5 bg-emerald-500 hover:bg-emerald-600 active:scale-[0.98] text-white font-bold text-sm rounded-2xl shadow-glow flex items-center justify-center gap-2 transition">
-            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-            <span>Klik Hadir & Simpan Materi</span>
+        <!-- Telegram Bot Inline Keyboard Buttons -->
+        <div id="attendanceActionButtons" class="space-y-1.5">
+          <button id="btnHadir" onclick="recordAttendance('Hadir')" class="w-full py-3.5 px-4 bg-[#16A34A] hover:bg-[#15803D] active:scale-[0.99] text-white font-semibold text-[13px] rounded-2xl flex items-center justify-center gap-2 transition">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Hadir & Simpan Materi</span>
           </button>
 
-          <button id="btnIzin" onclick="recordAttendance('Izin')" class="w-full py-3.5 px-5 bg-amber-100/80 dark:bg-amber-500/15 hover:bg-amber-200/80 active:scale-[0.98] text-amber-900 dark:text-amber-300 font-semibold text-sm rounded-2xl flex items-center justify-center gap-2 transition">
-            <i data-lucide="file-text" class="w-4 h-4"></i>
-            <span>Izin Berhalangan</span>
-          </button>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="btnIzin" onclick="recordAttendance('Izin')" class="tg-inline-btn py-3 px-3 rounded-2xl text-[12px] font-medium text-amber-300 flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+              <span>Izin</span>
+            </button>
 
-          <button id="btnAlpa" onclick="recordAttendance('Alpa')" class="w-full py-2.5 px-4 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-rose-500 font-medium text-xs rounded-xl transition">
-            Tidak Berangkat (Masuk Hitungan Bolos)
-          </button>
+            <button id="btnAlpa" onclick="recordAttendance('Alpa')" class="tg-inline-btn py-3 px-3 rounded-2xl text-[12px] font-medium text-rose-400 flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
+              <span>Bolos</span>
+            </button>
+          </div>
         </div>
+
       </div>
     </div>
 
     <!-- ========================================== -->
     <!-- BOTTOM SHEET DETAIL & CHECKLIST PRESENTASI -->
     <!-- ========================================== -->
-    <div id="presDetailBackdrop" onclick="closePresDetail()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden"></div>
+    <div id="presDetailBackdrop" onclick="closePresDetail()" class="fixed inset-0 bg-black/55 backdrop-blur-xs z-40 hidden"></div>
 
-    <div id="presDetailSheet" class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto z-50 hidden">
-      <div class="bg-white dark:bg-slate-900 rounded-t-[32px] p-6 safe-bottom shadow-[0_-10px_40px_rgba(0,0,0,0.2)] border-t border-slate-100 dark:border-slate-800 animate-slide-up max-h-[88vh] overflow-y-auto">
-        <div class="w-10 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mx-auto mb-5"></div>
+    <div id="presDetailSheet" class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto z-50 hidden px-3 pb-3">
+      <div class="animate-slide-up space-y-2">
+        <div class="tg-glass-strong rounded-3xl p-4 max-h-[75vh] overflow-y-auto">
+          <div class="flex items-center justify-between mb-2">
+            <span id="presDetailScopeBadge" class="text-[11px] font-medium text-emerald-400 flex items-center gap-1">
+              <i data-lucide="presentation" class="w-3.5 h-3.5"></i>
+              Agenda Presentasi
+            </span>
+            <button onclick="closePresDetail()" class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-zinc-400">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
 
-        <div class="flex items-center justify-between mb-3">
-          <span id="presDetailScopeBadge" class="inline-flex items-center gap-1.5 bg-violet-50 dark:bg-violet-500/15 border border-violet-200/70 dark:border-violet-500/20 text-violet-700 dark:text-violet-300 px-3 py-1 rounded-full text-xs font-bold">
-            <i data-lucide="presentation" class="w-3.5 h-3.5"></i>
-            Agenda Presentasi
-          </span>
-          <span id="presDetailReminder" class="text-[11px] font-semibold text-slate-400">Alarm Aktif</span>
+          <p id="presDetailMakul" class="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">Makul</p>
+          <h3 id="presDetailJudul" class="text-[16px] font-semibold text-white mt-0.5">Judul Makalah</h3>
+          <p id="presDetailMeta" class="text-[12px] text-zinc-400 mt-0.5">-</p>
+          <p id="presDetailReminder" class="text-[11px] text-emerald-400 mt-1">Alarm Aktif</p>
+
+          <div id="presDetailTargetsBox" class="hidden mt-3 bg-white/[0.04] border border-white/10 rounded-xl p-2.5">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Pemakalah</p>
+            <p id="presDetailTargetsText" class="text-[12px] font-medium text-white mt-0.5">-</p>
+          </div>
+
+          <div class="mt-4">
+            <p class="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider mb-2">Checklist Persiapan</p>
+            <div id="presChecklistContainer" class="space-y-1.5"></div>
+          </div>
         </div>
 
-        <p id="presDetailMakul" class="text-xs font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wider">Makul</p>
-        <h3 id="presDetailJudul" class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight mt-0.5">Judul Makalah</h3>
-        <p id="presDetailMeta" class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 mb-2">-</p>
-        <div id="presDetailTargetsBox" class="hidden mb-4 bg-violet-50/80 dark:bg-violet-500/10 border border-violet-200/70 dark:border-violet-500/20 rounded-2xl p-3">
-          <p class="text-[10px] font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300 mb-0.5">Santri Pemakalah</p>
-          <p id="presDetailTargetsText" class="text-xs font-bold text-slate-800 dark:text-slate-200">-</p>
-        </div>
-
-        <div class="mb-6 mt-3">
-          <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Checklist Persiapan</p>
-          <div id="presChecklistContainer" class="space-y-2"></div>
-        </div>
-
-        <div id="presDetailActions" class="space-y-2.5">
-          <button id="btnPresDone" onclick="markPresentationDone()" class="w-full py-4 px-5 bg-violet-600 hover:bg-violet-700 active:scale-[0.98] text-white font-bold text-sm rounded-2xl shadow-violet-glow flex items-center justify-center gap-2 transition">
-            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+        <div id="presDetailActions" class="space-y-1.5">
+          <button id="btnPresDone" onclick="markPresentationDone()" class="w-full py-3.5 px-4 bg-[#16A34A] hover:bg-[#15803D] active:scale-[0.99] text-white font-semibold text-[13px] rounded-2xl flex items-center justify-center gap-2 transition">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
             Tandai Sudah Presentasi
           </button>
 
-          <button id="btnPresDelete" onclick="deletePresentation()" class="w-full py-3 px-4 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 text-rose-600 dark:text-rose-400 font-semibold text-xs rounded-2xl flex items-center justify-center gap-1.5 transition">
-            <i data-lucide="trash-2" class="w-4 h-4"></i>
-            Hapus Pengingat Ini
+          <button id="btnPresDelete" onclick="deletePresentation()" class="w-full py-3 px-4 tg-inline-btn text-rose-400 font-medium text-[12px] rounded-2xl flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            Hapus Pengingat
           </button>
         </div>
       </div>
@@ -792,114 +831,111 @@
     <!-- ========================================== -->
     <!-- MODAL UPLOAD PRESENTASI (TARGET TERTENTU)  -->
     <!-- ========================================== -->
-    <div id="addPresModal" class="fixed inset-0 max-w-[480px] mx-auto bg-slate-50 dark:bg-slate-950 z-50 hidden flex-col justify-between p-6 safe-top safe-bottom overflow-y-auto">
+    <div id="addPresModal" class="fixed inset-0 max-w-[480px] mx-auto bg-[#040806] z-50 hidden flex-col justify-between p-5 safe-top safe-bottom overflow-y-auto">
       <div>
-        <div class="flex items-center justify-between mb-5">
-          <div class="w-11 h-11 rounded-2xl bg-violet-600 text-white flex items-center justify-center shadow-violet-glow">
-            <i data-lucide="presentation" class="w-5 h-5"></i>
-          </div>
-          <button onclick="closeAddPresentationModal()" class="w-9 h-9 rounded-full bg-slate-200/70 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 transition">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-[17px] font-semibold text-white">Tambah Presentasi</h2>
+          <button onclick="closeAddPresentationModal()" class="tg-pill w-8 h-8 rounded-full flex items-center justify-center text-zinc-300">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
 
-        <h2 class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Tambah Pengingat Presentasi</h2>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Atur hari pengingat dan jam alarm sesuai jadwal maju makalah.</p>
-
-        <div class="space-y-4 mt-5">
+        <div class="space-y-3.5">
           <!-- Panel Khusus Ketua Kelas: Pilih Santri Tertentu -->
-          <div id="presAssignStudentBox" class="hidden bg-amber-50/80 dark:bg-amber-500/10 p-4 rounded-2xl border border-amber-200 dark:border-amber-500/30 space-y-3">
+          <div id="presAssignStudentBox" class="hidden tg-glass rounded-2xl p-3.5 space-y-2.5 border-l-2 border-l-emerald-500">
             <label class="flex items-center justify-between cursor-pointer">
               <div>
-                <p class="text-xs font-extrabold text-amber-900 dark:text-amber-300">Tugaskan ke Santri Tertentu</p>
-                <p class="text-[11px] text-amber-700/80 dark:text-amber-200/70">Pengingat & alarm hanya masuk ke HP santri yang dipilih</p>
+                <p class="text-[13px] font-medium text-white">Tugaskan ke Santri Tertentu</p>
+                <p class="text-[11px] text-zinc-400">Hanya muncul di HP santri yang dipilih</p>
               </div>
-              <input id="presEnableAssign" type="checkbox" onchange="toggleAssignMembersList()" class="w-5 h-5 accent-amber-500 rounded-lg" />
+              <input id="presEnableAssign" type="checkbox" onchange="toggleAssignMembersList()" class="w-5 h-5 accent-emerald-500 rounded" />
             </label>
 
-            <div id="presMembersPickerWrapper" class="hidden pt-2 border-t border-amber-200/70 dark:border-amber-500/20">
-              <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-2">
-                Pilih Pemakalah Kelas <span id="presPickerKelasLabel">IV A</span>:
+            <div id="presMembersPickerWrapper" class="hidden pt-2 border-t border-white/[0.08]">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+                Anggota Kelas <span id="presPickerKelasLabel">IV A</span>:
               </p>
-              <div id="presClassMembersList" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto"></div>
+              <div id="presClassMembersList" class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.07]">
+            <div class="px-4 py-3">
+              <label class="block text-[10px] font-semibold text-zinc-400 uppercase tracking-wider mb-1">Mata Kuliah</label>
+              <select id="presMakul" class="w-full bg-transparent text-[14px] text-white focus:outline-none"></select>
+            </div>
+
+            <div class="px-4 py-3">
+              <label class="block text-[10px] font-semibold text-zinc-400 uppercase tracking-wider mb-1">Judul Makalah</label>
+              <input id="presJudul" type="text" placeholder="Misal: Kaidah Tafsir Bil Ma'tsur"
+                class="w-full bg-transparent text-[14px] text-white placeholder-zinc-600 focus:outline-none" />
+            </div>
+
+            <div class="grid grid-cols-2 divide-x divide-white/[0.07]">
+              <div class="px-4 py-3">
+                <label class="block text-[10px] font-semibold text-zinc-400 uppercase tracking-wider mb-1">Tanggal</label>
+                <input id="presTanggal" type="date" class="w-full bg-transparent text-[13px] text-white focus:outline-none" />
+              </div>
+              <div class="px-4 py-3">
+                <label class="block text-[10px] font-semibold text-zinc-400 uppercase tracking-wider mb-1">Jam Alarm</label>
+                <input id="presJamAlarm" type="time" value="21:00" class="w-full bg-transparent text-[13px] text-white focus:outline-none" />
+              </div>
             </div>
           </div>
 
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Mata Kuliah</label>
-            <select id="presMakul" class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-600"></select>
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Judul Makalah / Pembahasan</label>
-            <input id="presJudul" type="text" placeholder="Misal: Kaidah Tafsir Bil Ma'tsur"
-              class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-600" />
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Tanggal Presentasi</label>
-              <input id="presTanggal" type="date"
-                class="w-full px-3.5 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-600" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Jam Alarm Bunyi</label>
-              <input id="presJamAlarm" type="time" value="21:00"
-                class="w-full px-3.5 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-600" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Pilih Hari Pengingat (Bisa Lebih dari 1)</label>
-            <div class="grid grid-cols-4 gap-2" id="presDaysGroup">
+            <label class="block text-[11px] font-semibold text-zinc-400 uppercase tracking-wider px-1 mb-1.5">Hari Pengingat</label>
+            <div class="grid grid-cols-4 gap-1.5" id="presDaysGroup">
               <label class="cursor-pointer">
                 <input type="checkbox" value="3" class="peer sr-only" checked>
-                <div class="text-center py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 transition">H-3</div>
+                <div class="text-center py-2 rounded-xl text-[12px] font-medium tg-glass text-zinc-400 peer-checked:bg-[#16A34A] peer-checked:text-white transition">H-3</div>
               </label>
               <label class="cursor-pointer">
                 <input type="checkbox" value="2" class="peer sr-only">
-                <div class="text-center py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 transition">H-2</div>
+                <div class="text-center py-2 rounded-xl text-[12px] font-medium tg-glass text-zinc-400 peer-checked:bg-[#16A34A] peer-checked:text-white transition">H-2</div>
               </label>
               <label class="cursor-pointer">
                 <input type="checkbox" value="1" class="peer sr-only" checked>
-                <div class="text-center py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 transition">H-1</div>
+                <div class="text-center py-2 rounded-xl text-[12px] font-medium tg-glass text-zinc-400 peer-checked:bg-[#16A34A] peer-checked:text-white transition">H-1</div>
               </label>
               <label class="cursor-pointer">
                 <input type="checkbox" value="0" class="peer sr-only" checked>
-                <div class="text-center py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 transition">Hari-H</div>
+                <div class="text-center py-2 rounded-xl text-[12px] font-medium tg-glass text-zinc-400 peer-checked:bg-[#16A34A] peer-checked:text-white transition">Hari-H</div>
               </label>
             </div>
           </div>
 
-          <div>
-            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Checklist Tugas (Pisahkan dengan koma)</label>
-            <input id="presChecklistInput" type="text" value="Susun makalah, Print 2 rangkap, Kirim PDF ke grup"
-              class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-600" />
-          </div>
+          <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.07]">
+            <div class="px-4 py-3">
+              <label class="block text-[10px] font-semibold text-zinc-400 uppercase tracking-wider mb-1">Checklist Persiapan</label>
+              <input id="presChecklistInput" type="text" value="Susun makalah, Print 2 rangkap, Kirim PDF ke grup"
+                class="w-full bg-transparent text-[13px] text-white focus:outline-none" />
+            </div>
 
-          <div>
-            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Catatan / Kelompok (Opsional)</label>
-            <input id="presCatatan" type="text" placeholder="Misal: Kelompok 2 • Moderator: Ahmad"
-              class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-600" />
+            <div class="px-4 py-3">
+              <label class="block text-[10px] font-semibold text-zinc-400 uppercase tracking-wider mb-1">Catatan (Opsional)</label>
+              <input id="presCatatan" type="text" placeholder="Misal: Kelompok 2 • Moderator: Ahmad"
+                class="w-full bg-transparent text-[13px] text-white placeholder-zinc-600 focus:outline-none" />
+            </div>
           </div>
         </div>
       </div>
 
-      <button onclick="saveNewPresentation()" class="w-full py-4 bg-violet-600 hover:bg-violet-700 active:scale-[0.98] text-white font-bold text-sm rounded-2xl shadow-violet-glow mt-7 transition">
-        Simpan & Jadwalkan Alarm
+      <button onclick="saveNewPresentation()" class="w-full py-3.5 bg-[#16A34A] hover:bg-[#15803D] active:scale-[0.98] text-white font-semibold text-[14px] rounded-2xl mt-6 transition">
+        Simpan & Jadwalkan
       </button>
     </div>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 dark:bg-slate-800 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl border border-slate-700/60 flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 max-w-[90%]">
-      <i data-lucide="info" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-      <span id="toastMsg">Tersimpan!</span>
+    <!-- Telegram Floating Pill Toast -->
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[60] tg-pill text-white text-[12px] font-medium px-4 py-2.5 rounded-full flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 max-w-[90%]">
+      <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+      <span id="toastMsg">Tersimpan</span>
     </div>
 
   </div>
 
   <!-- ========================================== -->
-  <!-- JAVASCRIPT LOGIC V3 FINAL                  -->
+  <!-- JAVASCRIPT LOGIC V3 TELEGRAM LIQUID GLASS  -->
   <!-- ========================================== -->
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbw7jNJfVv2-FPXn9703TVCCsB6zukYZGqOyUmwR1RktBe3pcBgMedrOboZ_VCUp3Zup/exec";
@@ -981,7 +1017,6 @@
       role: "Santri",
       avatar: "",
       loggedInAt: Date.now(),
-      darkMode: false,
       maxBolos: 4,
       leadMinutes: 60,
       doubleAlarm: true,
@@ -1041,7 +1076,7 @@
       const lvlPad = String(tier.level).padStart(2, "0");
 
       const label = isDanger
-        ? `DPO DOSEN • LVL ${lvlPad}`
+        ? `DPO Dosen • LVL ${lvlPad}`
         : `LVL ${lvlPad} — ${tier.title}`;
 
       return { tier, nextTier, label, isDanger };
@@ -1055,7 +1090,7 @@
     }
 
     // ==========================================
-    // BOTTOM TAB NAVIGATION (BERANDA, TERAJIN, REKAP, AKUN)
+    // TELEGRAM FLOATING DOCK NAVIGATION
     // ==========================================
     function switchMainTab(tabName) {
       activeMainTab = tabName;
@@ -1065,12 +1100,12 @@
         const navEl = document.getElementById(`nav-${t}`);
         if (t === tabName) {
           viewEl.classList.remove("hidden");
-          navEl.className = "flex flex-col items-center justify-center py-1 text-emerald-600 dark:text-emerald-400 transition active:scale-95";
-          navEl.querySelector("span").className = "text-[10px] font-extrabold mt-1";
+          navEl.className = "tg-active-tab flex flex-col items-center justify-center py-1.5 rounded-full text-emerald-400 transition active:scale-95";
+          navEl.querySelector("span").className = "text-[10px] font-semibold mt-0.5";
         } else {
           viewEl.classList.add("hidden");
-          navEl.className = "flex flex-col items-center justify-center py-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition active:scale-95";
-          navEl.querySelector("span").className = "text-[10px] font-bold mt-1";
+          navEl.className = "flex flex-col items-center justify-center py-1.5 rounded-full text-zinc-400 hover:text-zinc-200 transition active:scale-95";
+          navEl.querySelector("span").className = "text-[10px] font-medium mt-0.5";
         }
       });
 
@@ -1082,33 +1117,9 @@
     }
 
     // ==========================================
-    // INITIALIZATION & DARK MODE
+    // INITIALIZATION
     // ==========================================
-    function applyDarkMode() {
-      const html = document.documentElement;
-      const icon = document.getElementById("darkIcon");
-      const label = document.getElementById("darkModeLabel");
-      if (state.darkMode) {
-        html.classList.add("dark");
-        if (icon) icon.setAttribute("data-lucide", "sun");
-        if (label) label.textContent = "Terang";
-      } else {
-        html.classList.remove("dark");
-        if (icon) icon.setAttribute("data-lucide", "moon");
-        if (label) label.textContent = "Gelap";
-      }
-      lucide.createIcons();
-    }
-
-    function toggleDarkMode() {
-      state.darkMode = !state.darkMode;
-      saveLocalState();
-      applyDarkMode();
-    }
-
     async function init() {
-      applyDarkMode();
-
       if (!state.isLoggedIn) {
         openAuthModal();
         lucide.createIcons();
@@ -1152,21 +1163,18 @@
       authMode = mode;
       const tabLogin = document.getElementById("tabLoginBtn");
       const tabReg = document.getElementById("tabRegisterBtn");
-      const title = document.getElementById("authTitle");
       const subtitle = document.getElementById("authSubtitle");
       const btnText = document.getElementById("authSubmitText");
 
       if (mode === "login") {
-        tabLogin.className = "py-2.5 rounded-xl text-xs font-extrabold transition bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs";
-        tabReg.className = "py-2.5 rounded-xl text-xs font-bold transition text-slate-500 dark:text-slate-400";
-        title.textContent = "Selamat Datang Kembali";
-        subtitle.textContent = "Masuk dengan nama, kelas, dan password untuk memuat rekap presensimu.";
-        btnText.textContent = "Masuk Sekarang";
+        tabLogin.className = "py-2 rounded-lg text-[12px] font-semibold transition bg-white/12 text-white";
+        tabReg.className = "py-2 rounded-lg text-[12px] font-medium transition text-zinc-400";
+        subtitle.textContent = "Masuk dengan nama, kelas, dan password untuk memuat rekap presensi.";
+        btnText.textContent = "Masuk";
       } else {
-        tabReg.className = "py-2.5 rounded-xl text-xs font-extrabold transition bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs";
-        tabLogin.className = "py-2.5 rounded-xl text-xs font-bold transition text-slate-500 dark:text-slate-400";
-        title.textContent = "Buat Akun Santri";
-        subtitle.textContent = "Daftarkan nama, kelas, dan password baru untuk mulai tracking kehadiran.";
+        tabReg.className = "py-2 rounded-lg text-[12px] font-semibold transition bg-white/12 text-white";
+        tabLogin.className = "py-2 rounded-lg text-[12px] font-medium transition text-zinc-400";
+        subtitle.textContent = "Daftarkan nama, kelas, dan password baru untuk mulai tracking.";
         btnText.textContent = "Daftar & Masuk";
       }
       lucide.createIcons();
@@ -1234,7 +1242,7 @@
 
           saveLocalState();
           closeAuthModal();
-          showToast(authMode === "register" ? "Akun berhasil dibuat!" : `Selamat datang, ${state.nama.split(" ")[0]}!`);
+          showToast(authMode === "register" ? "Akun berhasil dibuat" : `Selamat datang, ${state.nama.split(" ")[0]}`);
 
           renderDayTabs();
           renderSkeletons();
@@ -1242,7 +1250,7 @@
           await checkAutoBolos();
         }
       } catch (err) {
-        showToast("Gagal terhubung ke server. Periksa koneksi internet.");
+        showToast("Gagal terhubung ke server.");
       } finally {
         btn.disabled = false;
         btn.classList.remove("opacity-70");
@@ -1264,11 +1272,11 @@
       document.getElementById("authPassword").value = "";
       switchMainTab("beranda");
       openAuthModal();
-      showToast("Berhasil keluar dari akun.");
+      showToast("Keluar dari akun.");
     }
 
     // ==========================================
-    // ATUR FOTO PROFIL (CROP PERSEGI & KOMPRES OTOMATIS)
+    // ATUR FOTO PROFIL
     // ==========================================
     function triggerAvatarPicker() {
       document.getElementById("avatarFileInput").click();
@@ -1288,7 +1296,6 @@
           canvas.height = size;
           const ctx = canvas.getContext("2d");
 
-          // Center-crop persegi 1:1
           const minSide = Math.min(img.width, img.height);
           const sx = (img.width - minSide) / 2;
           const sy = (img.height - minSide) / 2;
@@ -1297,7 +1304,6 @@
           const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.72);
           state.avatar = compressedDataUrl;
 
-          // Update juga avatar di daftar leaderboard lokal
           [state.leaderboardClass, state.leaderboardAll].forEach(arr => {
             (arr || []).forEach(u => {
               if (u.nama.toLowerCase() === state.nama.toLowerCase() && u.kelas === state.kelas) {
@@ -1316,7 +1322,7 @@
             avatar: compressedDataUrl
           });
           if (res && res.status === "success") {
-            showToast("Foto profil berhasil diperbarui!");
+            showToast("Foto profil diperbarui");
           } else if (res && res.status === "error") {
             showToast(res.message);
           }
@@ -1337,7 +1343,7 @@
         });
       });
       saveLocalState();
-      showToast("Foto profil dihapus.");
+      showToast("Foto profil dihapus");
 
       await postToServer({
         action: "update_avatar",
@@ -1370,7 +1376,7 @@
       state.classNoticeBy = pesan ? state.nama : "";
       saveLocalState();
       closeNoticeModal();
-      showToast(pesan ? "Pengumuman kelas dipublikasikan!" : "Pengumuman kelas dihapus.");
+      showToast(pesan ? "Pengumuman disematkan" : "Pengumuman dihapus");
 
       const res = await postToServer({
         action: "save_class_notice",
@@ -1391,11 +1397,11 @@
       const btnClass = document.getElementById("lbTabClass");
       const btnAll = document.getElementById("lbTabAll");
       if (scope === "class") {
-        btnClass.className = "py-2 rounded-xl text-xs font-extrabold transition bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs";
-        btnAll.className = "py-2 rounded-xl text-xs font-bold transition text-slate-500 dark:text-slate-400";
+        btnClass.className = "py-1.5 rounded-lg text-[12px] font-semibold transition bg-white/12 text-white";
+        btnAll.className = "py-1.5 rounded-lg text-[12px] font-medium transition text-zinc-400";
       } else {
-        btnAll.className = "py-2 rounded-xl text-xs font-extrabold transition bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-xs";
-        btnClass.className = "py-2 rounded-xl text-xs font-bold transition text-slate-500 dark:text-slate-400";
+        btnAll.className = "py-1.5 rounded-lg text-[12px] font-semibold transition bg-white/12 text-white";
+        btnClass.className = "py-1.5 rounded-lg text-[12px] font-medium transition text-zinc-400";
       }
       renderLeaderboard();
     }
@@ -1412,9 +1418,9 @@
       if (!list || list.length === 0) {
         podiumEl.innerHTML = "";
         listEl.innerHTML = `
-          <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 text-center border border-slate-100 dark:border-slate-800">
-            <p class="text-sm font-bold text-slate-700 dark:text-slate-200">Belum Ada Data Peringkat</p>
-            <p class="text-xs text-slate-400 mt-1">Tekan tombol Sync di pojok kanan atas untuk memuat data terbaru.</p>
+          <div class="p-6 text-center">
+            <p class="text-[13px] font-medium text-zinc-300">Belum Ada Data Peringkat</p>
+            <p class="text-[11px] text-zinc-500 mt-1">Tekan tombol Sync di pojok kanan atas.</p>
           </div>
         `;
         return;
@@ -1427,29 +1433,23 @@
       const buildPodiumCard = (user, rank) => {
         if (!user) return `<div></div>`;
         const isFirst = rank === 1;
-        const heightClass = isFirst
-          ? "pt-4 pb-4 bg-slate-900 text-white border-amber-400/50 ring-1 ring-amber-400/40"
-          : "pt-3.5 pb-3 bg-white dark:bg-slate-900 text-slate-900 dark:text-white border-slate-200 dark:border-slate-800";
-        const badgeColor = rank === 1
-          ? "bg-amber-400 text-slate-950"
-          : rank === 2
-            ? "bg-slate-300 text-slate-900"
-            : "bg-amber-700/80 text-white";
+        const padClass = isFirst ? "pt-4 pb-3.5 border-emerald-500/40" : "pt-3 pb-3";
+        const badgeBg = rank === 1 ? "bg-emerald-500 text-zinc-950" : "bg-white/15 text-zinc-200";
         const firstName = user.nama.split(" ")[0];
 
         return `
-          <div class="rounded-3xl px-2 text-center border shadow-soft flex flex-col items-center ${heightClass}">
+          <div class="tg-glass rounded-2xl px-2 text-center flex flex-col items-center ${padClass}">
             <div class="relative mb-2">
-              <div class="${isFirst ? 'w-12 h-12' : 'w-10 h-10'} rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-condensed text-base font-extrabold overflow-hidden border border-white/10">
+              <div class="${isFirst ? 'w-12 h-12' : 'w-10 h-10'} rounded-full bg-[#0A6836] text-white flex items-center justify-center text-sm font-semibold overflow-hidden border border-white/15">
                 ${renderAvatarContent(user.avatar, user.nama)}
               </div>
-              <span class="absolute -bottom-1.5 -right-1.5 w-5 h-5 rounded-full text-[10px] font-extrabold flex items-center justify-center ${badgeColor}">#${rank}</span>
+              <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center ${badgeBg}">${rank}</span>
             </div>
-            <p class="text-xs font-extrabold truncate w-full">${firstName}</p>
-            <p class="text-[10px] text-slate-400 font-semibold">${user.kelas}</p>
-            <div class="mt-2 px-2 py-1 rounded-xl ${isFirst ? 'bg-emerald-500/20 text-emerald-300' : 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'}">
-              <p class="font-condensed text-base font-extrabold leading-none">${user.streak} Sesi</p>
-            </div>
+            <p class="text-[12px] font-semibold text-white truncate w-full">${firstName}</p>
+            <p class="text-[10px] text-zinc-400">${user.kelas}</p>
+            <span class="mt-2 text-[11px] font-semibold text-emerald-400 bg-emerald-500/15 px-2.5 py-0.5 rounded-full">
+              ${user.streak} Sesi
+            </span>
           </div>
         `;
       };
@@ -1462,33 +1462,27 @@
         const tierObj = getTierByStreak(u.streak);
 
         return `
-          <div class="rounded-2xl p-3.5 border flex items-center justify-between transition ${
-            isMe
-              ? "bg-emerald-500/10 border-emerald-500 ring-1 ring-emerald-500"
-              : "bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800 shadow-soft"
-          }">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-6 text-center text-xs font-extrabold shrink-0 ${
-                rank === 1 ? "text-amber-500" : "text-slate-400"
-              }">
-                #${rank}
+          <div class="px-3.5 py-3 flex items-center justify-between ${isMe ? 'bg-emerald-500/10' : ''}">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-5 text-center text-[12px] font-semibold shrink-0 ${rank === 1 ? 'text-emerald-400' : 'text-zinc-500'}">
+                ${rank}
               </span>
-              <div class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center font-condensed text-sm font-extrabold overflow-hidden shrink-0">
+              <div class="w-10 h-10 rounded-full bg-[#0A6836]/60 text-white flex items-center justify-center text-xs font-semibold overflow-hidden shrink-0 border border-white/10">
                 ${renderAvatarContent(u.avatar, u.nama)}
               </div>
               <div class="min-w-0">
-                <p class="text-xs font-extrabold text-slate-900 dark:text-white truncate">
-                  ${u.nama} ${isMe ? '<span class="text-[10px] text-emerald-500">(Kamu)</span>' : ''}
+                <p class="text-[13px] font-semibold text-white truncate">
+                  ${u.nama} ${isMe ? '<span class="text-[11px] font-normal text-emerald-400">(Kamu)</span>' : ''}
                 </p>
-                <p class="text-[10px] font-semibold text-slate-400 truncate">
+                <p class="text-[11px] text-zinc-400 truncate">
                   ${u.kelas} • ${tierObj.label}
                 </p>
               </div>
             </div>
 
             <div class="text-right shrink-0 ml-2">
-              <p class="font-condensed text-lg font-extrabold text-emerald-600 dark:text-emerald-400 leading-none">${u.streak} Sesi</p>
-              <p class="text-[10px] font-medium text-slate-400 mt-0.5">${u.hadir} Hadir • ${u.alpa} Bolos</p>
+              <p class="text-[13px] font-semibold text-emerald-400">${u.streak} Sesi</p>
+              <p class="text-[10px] text-zinc-500">${u.hadir} Hadir • ${u.alpa} Bolos</p>
             </div>
           </div>
         `;
@@ -1533,14 +1527,14 @@
 
         return `
           <div class="flex-1 flex flex-col items-center h-full justify-end">
-            <span class="text-[9px] font-bold text-slate-400 mb-1">${totalDay > 0 ? totalDay : ''}</span>
-            <div class="w-full max-w-[22px] h-24 bg-slate-100 dark:bg-slate-800 rounded-lg overflow-hidden flex flex-col-reverse">
+            <span class="text-[9px] text-zinc-500 mb-1">${totalDay > 0 ? totalDay : ''}</span>
+            <div class="w-full max-w-[18px] h-20 bg-white/[0.06] rounded-md overflow-hidden flex flex-col-reverse">
               ${hPct > 0 ? `<div style="height:${hPct}%" class="bg-emerald-500 w-full transition-all duration-500"></div>` : ''}
               ${iPct > 0 ? `<div style="height:${iPct}%" class="bg-amber-400 w-full transition-all duration-500"></div>` : ''}
               ${aPct > 0 ? `<div style="height:${aPct}%" class="bg-rose-500 w-full transition-all duration-500"></div>` : ''}
             </div>
-            <span class="text-[9px] font-bold text-slate-500 dark:text-slate-400 mt-1.5 leading-none">${dayNum}</span>
-            <span class="text-[8px] text-slate-400 mt-0.5 leading-none">${dayShort}</span>
+            <span class="text-[9px] font-medium text-zinc-300 mt-1.5 leading-none">${dayNum}</span>
+            <span class="text-[8px] text-zinc-500 mt-0.5 leading-none">${dayShort}</span>
           </div>
         `;
       }).join("");
@@ -1563,20 +1557,20 @@
       const subjListEl = document.getElementById("subjectChartList");
       const subjEntries = Object.entries(subjectMap);
       if (subjEntries.length === 0) {
-        subjListEl.innerHTML = `<p class="text-xs text-slate-400">Belum ada data mata kuliah.</p>`;
+        subjListEl.innerHTML = `<p class="text-[12px] text-zinc-500">Belum ada data mata kuliah.</p>`;
       } else {
         subjListEl.innerHTML = subjEntries.map(([makul, val]) => {
           const pct = val.total > 0 ? Math.round((val.hadir / val.total) * 100) : 100;
-          const barColor = val.total === 0 ? "bg-slate-300 dark:bg-slate-700" : pct >= 80 ? "bg-emerald-500" : pct >= 50 ? "bg-amber-400" : "bg-rose-500";
+          const barColor = val.total === 0 ? "bg-zinc-700" : pct >= 80 ? "bg-emerald-500" : pct >= 50 ? "bg-amber-400" : "bg-rose-500";
           return `
             <div>
-              <div class="flex justify-between text-[11px] mb-1">
-                <span class="font-bold text-slate-700 dark:text-slate-200 truncate pr-2">${makul}</span>
-                <span class="font-extrabold text-slate-500 dark:text-slate-400 shrink-0">
+              <div class="flex justify-between text-[12px] mb-1">
+                <span class="font-medium text-zinc-200 truncate pr-2">${makul}</span>
+                <span class="text-zinc-400 shrink-0">
                   ${val.total > 0 ? `${val.hadir}/${val.total} (${pct}%)` : 'Belum mulai'}
                 </span>
               </div>
-              <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+              <div class="w-full h-1.5 bg-white/[0.07] rounded-full overflow-hidden">
                 <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${val.total > 0 ? pct : 0}%"></div>
               </div>
             </div>
@@ -1587,27 +1581,27 @@
       const histContainer = document.getElementById("historyListContainer");
       if (history.length === 0) {
         histContainer.innerHTML = `
-          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 text-center border border-slate-100 dark:border-slate-800">
-            <p class="text-xs font-bold text-slate-700 dark:text-slate-200">Belum Ada Riwayat Bulan Ini</p>
-            <p class="text-[11px] text-slate-400 mt-1">Catatan presensi dan ringkasan materimu akan tampil di sini.</p>
+          <div class="p-6 text-center">
+            <p class="text-[13px] font-medium text-zinc-300">Belum Ada Riwayat Bulan Ini</p>
+            <p class="text-[11px] text-zinc-500 mt-1">Catatan presensi dan ringkasan materimu tampil di sini.</p>
           </div>
         `;
       } else {
         histContainer.innerHTML = history.map(h => {
           const badgeColor = h.status === "Hadir"
-            ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"
+            ? "text-emerald-400 bg-emerald-500/15"
             : h.status === "Izin"
-              ? "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300"
-              : "bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300";
+              ? "text-amber-300 bg-amber-500/15"
+              : "text-rose-400 bg-rose-500/15";
 
           return `
-            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-soft">
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-[11px] font-semibold text-slate-400">${formatIndoDate(h.tanggal)}</span>
-                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${badgeColor}">${h.status}</span>
+            <div class="px-4 py-3">
+              <div class="flex items-center justify-between mb-0.5">
+                <h4 class="text-[13px] font-semibold text-white">${h.makul}</h4>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${badgeColor}">${h.status}</span>
               </div>
-              <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">${h.makul}</h4>
-              ${h.ringkasan ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 italic">"${h.ringkasan}"</p>` : ""}
+              <p class="text-[11px] text-zinc-500">${formatIndoDate(h.tanggal)}</p>
+              ${h.ringkasan ? `<p class="text-[12px] text-zinc-300 mt-1 leading-snug">${h.ringkasan}</p>` : ""}
             </div>
           `;
         }).join("");
@@ -1649,22 +1643,18 @@
         const lvlPad = String(t.level).padStart(2, "0");
         const rangeLabel = t.max >= 999 ? `${t.min}+ Sesi` : (t.min === t.max ? `${t.min} Sesi` : `${t.min}–${t.max} Sesi`);
         return `
-          <div class="p-3 rounded-2xl border transition ${
-            isCurrent
-              ? "bg-emerald-500/15 border-emerald-500 ring-1 ring-emerald-500"
-              : "bg-slate-50 dark:bg-slate-800/60 border-slate-100 dark:border-slate-800"
-          }">
+          <div class="px-4 py-3 ${isCurrent ? 'bg-emerald-500/12' : ''}">
             <div class="flex items-center justify-between mb-0.5">
-              <span class="text-xs font-extrabold text-slate-900 dark:text-white">
-                <span class="font-condensed text-emerald-500 mr-1">LVL ${lvlPad}</span> ${t.title}
+              <span class="text-[13px] font-semibold text-white">
+                <span class="text-emerald-400 mr-1.5">LVL ${lvlPad}</span>${t.title}
               </span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                isCurrent ? "bg-emerald-500 text-slate-950" : "bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400"
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                isCurrent ? 'bg-emerald-500 text-zinc-950' : 'bg-white/[0.07] text-zinc-400'
               }">
-                ${isCurrent ? "Aktif (" + rangeLabel + ")" : rangeLabel}
+                ${isCurrent ? 'Aktif (' + rangeLabel + ')' : rangeLabel}
               </span>
             </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">${t.desc}</p>
+            <p class="text-[11px] text-zinc-400">${t.desc}</p>
           </div>
         `;
       }).join("");
@@ -1681,7 +1671,7 @@
 
       saveLocalState();
       scheduleNativeAlarms();
-      showToast("Pengaturan berhasil disimpan!");
+      showToast("Pengaturan disimpan");
 
       await postToServer({
         action: "update_settings",
@@ -1705,17 +1695,17 @@
       const hint = document.getElementById("storyHelperHint");
 
       if (theme === "transparent") {
-        btnTrans.className = "py-2 rounded-lg text-[11px] font-bold transition bg-zinc-800 text-white";
-        btnMatte.className = "py-2 rounded-lg text-[11px] font-semibold transition text-zinc-400";
-        container.className = "checkerboard-bg rounded-2xl p-6 border border-zinc-800 transition-all";
+        btnTrans.className = "py-1.5 rounded-lg text-[11px] font-semibold transition bg-white/15 text-white";
+        btnMatte.className = "py-1.5 rounded-lg text-[11px] font-medium transition text-zinc-400";
+        container.className = "checkerboard-bg rounded-2xl p-5 border border-white/12 transition-all";
         inner.className = "text-white strava-shadow";
-        hint.textContent = "File PNG transparan tanpa latar belakang — tempel langsung di atas foto Story WA / IG.";
+        hint.textContent = "File PNG transparan tanpa latar — tempel langsung di atas foto Story WA / IG.";
       } else {
-        btnMatte.className = "py-2 rounded-lg text-[11px] font-bold transition bg-zinc-800 text-white";
-        btnTrans.className = "py-2 rounded-lg text-[11px] font-semibold transition text-zinc-400";
-        container.className = "bg-[#09090B] rounded-2xl p-6 border border-zinc-800 transition-all";
+        btnMatte.className = "py-1.5 rounded-lg text-[11px] font-semibold transition bg-white/15 text-white";
+        btnTrans.className = "py-1.5 rounded-lg text-[11px] font-medium transition text-zinc-400";
+        container.className = "bg-[#040806] rounded-2xl p-5 border border-white/12 transition-all";
         inner.className = "text-white";
-        hint.textContent = "Kartu hitam matte kontras tinggi — siap langsung upload ke Story tanpa foto tambahan.";
+        hint.textContent = "Kartu hitam matte kontras tinggi — siap langsung upload ke Story.";
       }
     }
 
@@ -1760,7 +1750,7 @@
     }
 
     async function shareStoryImage() {
-      showToast("Menyiapkan gambar Story 1080x1920...");
+      showToast("Menyiapkan PNG Story...");
       const { hadir, izin, alpa } = state.stats;
       const total = hadir + izin + alpa;
       const percent = total > 0 ? Math.round((hadir / total) * 100) : 100;
@@ -1770,6 +1760,7 @@
       const monthName = new Date().toLocaleDateString("id-ID", { month: "short", year: "numeric" }).toUpperCase();
       const isTransparent = storyTheme === "transparent";
 
+      const sysFont = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif';
       const canvas = document.createElement("canvas");
       canvas.width = 1080;
       canvas.height = 1920;
@@ -1777,33 +1768,33 @@
 
       if (isTransparent) {
         ctx.clearRect(0, 0, 1080, 1920);
-        ctx.shadowColor = "rgba(0, 0, 0, 0.85)";
+        ctx.shadowColor = "rgba(0, 0, 0, 0.88)";
         ctx.shadowBlur = 18;
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 4;
       } else {
-        ctx.fillStyle = "#09090B";
+        ctx.fillStyle = "#040806";
         ctx.fillRect(0, 0, 1080, 1920);
 
-        ctx.strokeStyle = "#27272A";
+        ctx.strokeStyle = "#18261E";
         ctx.lineWidth = 3;
         ctx.strokeRect(72, 240, 936, 1440);
       }
 
       const leftX = 128;
       const rightX = 952;
-      const lineStroke = isTransparent ? "rgba(255, 255, 255, 0.45)" : "#27272A";
+      const lineStroke = isTransparent ? "rgba(255, 255, 255, 0.45)" : "#18261E";
 
-      ctx.fillStyle = "#10B981";
+      ctx.fillStyle = "#16A34A";
       ctx.fillRect(leftX, 315, 14, 42);
 
       ctx.fillStyle = "#FFFFFF";
-      ctx.font = "800 32px 'Plus Jakarta Sans', sans-serif";
+      ctx.font = `700 32px ${sysFont}`;
       ctx.fillText("MA'HAD TRACKER", leftX + 32, 348);
 
       ctx.textAlign = "right";
       ctx.fillStyle = "#D4D4D8";
-      ctx.font = "700 30px 'Plus Jakarta Sans', sans-serif";
+      ctx.font = `600 30px ${sysFont}`;
       ctx.fillText(monthName, rightX, 348);
       ctx.textAlign = "left";
 
@@ -1815,76 +1806,76 @@
       ctx.stroke();
 
       ctx.fillStyle = "#FFFFFF";
-      ctx.font = "800 84px 'Barlow Condensed', sans-serif";
-      ctx.fillText(state.nama.toUpperCase().slice(0, 22), leftX, 515);
+      ctx.font = `700 66px ${sysFont}`;
+      ctx.fillText(state.nama.toUpperCase().slice(0, 22), leftX, 505);
 
-      ctx.fillStyle = "#34D399";
-      ctx.font = "700 32px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText(`KELAS ${state.kelas.toUpperCase()}  •  ${tierInfo.label.toUpperCase()}`, leftX, 572);
+      ctx.fillStyle = "#4ADE80";
+      ctx.font = `600 30px ${sysFont}`;
+      ctx.fillText(`KELAS ${state.kelas.toUpperCase()}  •  ${tierInfo.label.toUpperCase()}`, leftX, 562);
 
       ctx.beginPath();
-      ctx.moveTo(leftX, 635);
-      ctx.lineTo(rightX, 635);
+      ctx.moveTo(leftX, 625);
+      ctx.lineTo(rightX, 625);
       ctx.stroke();
 
       ctx.fillStyle = "#D4D4D8";
-      ctx.font = "700 28px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText("STREAK BERUNTUN", leftX, 710);
+      ctx.font = `600 26px ${sysFont}`;
+      ctx.fillText("STREAK BERUNTUN", leftX, 700);
 
       ctx.fillStyle = "#FFFFFF";
-      ctx.font = "800 148px 'Barlow Condensed', sans-serif";
-      ctx.fillText(`${state.streak} SESI`, leftX, 855);
+      ctx.font = `700 120px ${sysFont}`;
+      ctx.fillText(`${state.streak} SESI`, leftX, 835);
 
       ctx.beginPath();
-      ctx.moveTo(540, 670);
-      ctx.lineTo(540, 895);
+      ctx.moveTo(540, 660);
+      ctx.lineTo(540, 880);
       ctx.stroke();
 
       ctx.fillStyle = "#D4D4D8";
-      ctx.font = "700 28px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText("KEHADIRAN", 585, 710);
+      ctx.font = `600 26px ${sysFont}`;
+      ctx.fillText("KEHADIRAN", 585, 700);
 
-      ctx.fillStyle = "#34D399";
-      ctx.font = "800 148px 'Barlow Condensed', sans-serif";
-      ctx.fillText(`${percent}%`, 585, 855);
+      ctx.fillStyle = "#4ADE80";
+      ctx.font = `700 120px ${sysFont}`;
+      ctx.fillText(`${percent}%`, 585, 835);
 
       ctx.beginPath();
-      ctx.moveTo(leftX, 935);
-      ctx.lineTo(rightX, 935);
+      ctx.moveTo(leftX, 920);
+      ctx.lineTo(rightX, 920);
       ctx.stroke();
 
       const subMetrics = [
         { label: "HADIR", val: String(hadir), color: "#FFFFFF", x: leftX },
         { label: "IZIN", val: String(izin), color: "#FFFFFF", x: leftX + 225 },
         { label: "BOLOS", val: String(alpa), color: "#FFFFFF", x: leftX + 445 },
-        { label: "SISA NYAWA", val: `${sisa}/${maxB}`, color: sisa <= 1 ? "#FB7185" : "#34D399", x: leftX + 660 }
+        { label: "SISA NYAWA", val: `${sisa}/${maxB}`, color: sisa <= 1 ? "#FB7185" : "#4ADE80", x: leftX + 660 }
       ];
 
       subMetrics.forEach(m => {
         ctx.fillStyle = "#A1A1AA";
-        ctx.font = "700 24px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillText(m.label, m.x, 1005);
+        ctx.font = `600 24px ${sysFont}`;
+        ctx.fillText(m.label, m.x, 990);
 
         ctx.fillStyle = m.color;
-        ctx.font = "800 76px 'Barlow Condensed', sans-serif";
-        ctx.fillText(m.val, m.x, 1085);
+        ctx.font = `700 68px ${sysFont}`;
+        ctx.fillText(m.val, m.x, 1070);
       });
 
       ctx.beginPath();
-      ctx.moveTo(leftX, 1145);
-      ctx.lineTo(rightX, 1145);
+      ctx.moveTo(leftX, 1130);
+      ctx.lineTo(rightX, 1130);
       ctx.stroke();
 
       ctx.fillStyle = "#D4D4D8";
-      ctx.font = "700 26px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText("MA'HAD ALY AL-IMAN BULUS", leftX, 1205);
+      ctx.font = `600 26px ${sysFont}`;
+      ctx.fillText("MA'HAD ALY AL-IMAN BULUS", leftX, 1190);
 
       ctx.textAlign = "right";
       ctx.fillStyle = "#A1A1AA";
       const nextText = tierInfo.nextTier
         ? `NEXT: LVL ${String(tierInfo.nextTier.level).padStart(2, "0")}`
         : "MAX RANK";
-      ctx.fillText(nextText, rightX, 1205);
+      ctx.fillText(nextText, rightX, 1190);
       ctx.textAlign = "left";
 
       canvas.toBlob(async (blob) => {
@@ -1911,7 +1902,7 @@
         a.download = fileName;
         a.click();
         URL.revokeObjectURL(url);
-        showToast(`Gambar ${suffix} terunduh! Siap ditempel di Story.`);
+        showToast(`Gambar ${suffix} terunduh`);
       }, "image/png");
     }
 
@@ -1937,9 +1928,9 @@
 
       try {
         await navigator.clipboard.writeText(text);
-        showToast("Teks rekap & catatan berhasil disalin!");
+        showToast("Teks rekap disalin");
       } catch {
-        showToast("Gagal menyalin teks ke clipboard.");
+        showToast("Gagal menyalin teks.");
       }
     }
 
@@ -1947,22 +1938,19 @@
     // SKELETON & SINKRONISASI SERVER
     // ==========================================
     function renderSkeletons() {
-      document.getElementById("presentationContainer").innerHTML = `<div class="h-24 rounded-3xl skeleton"></div>`;
+      document.getElementById("presentationContainer").innerHTML = `<div class="h-16 skeleton"></div>`;
       document.getElementById("scheduleContainer").innerHTML = `
-        <div class="h-24 rounded-3xl skeleton"></div>
-        <div class="h-24 rounded-3xl skeleton"></div>
-        <div class="h-24 rounded-3xl skeleton"></div>
+        <div class="h-16 skeleton"></div>
+        <div class="h-16 skeleton"></div>
+        <div class="h-16 skeleton"></div>
       `;
     }
 
     function setSyncing(isLoading) {
-      const el = document.getElementById("syncIndicator");
-      if (isLoading) {
-        el.classList.remove("hidden");
-        el.classList.add("inline-flex");
-      } else {
-        el.classList.add("hidden");
-        el.classList.remove("inline-flex");
+      const icon = document.getElementById("syncIcon");
+      if (icon) {
+        if (isLoading) icon.classList.add("animate-spin", "text-emerald-400");
+        else icon.classList.remove("animate-spin", "text-emerald-400");
       }
     }
 
@@ -2003,10 +1991,10 @@
           saveLocalState();
           scheduleNativeAlarms();
 
-          if (showSuccessToast) showToast("Data berhasil disinkronkan!");
+          if (showSuccessToast) showToast("Tersinkronisasi");
         }
       } catch (err) {
-        if (showSuccessToast) showToast("Offline: Menampilkan data tersimpan");
+        if (showSuccessToast) showToast("Offline: Menampilkan data lokal");
       } finally {
         setSyncing(false);
         renderPresentations();
@@ -2086,7 +2074,7 @@
 
       if (autoCount > 0) {
         saveLocalState();
-        showToast(`${autoCount} makul terlewat otomatis masuk hitungan Bolos!`);
+        showToast(`${autoCount} makul terlewat otomatis tercatat Bolos`);
       }
     }
 
@@ -2122,7 +2110,7 @@
           return {
             allowed: false,
             isLibur: false,
-            reason: `Kelas belum dimulai. Tombol Hadir baru terbuka pukul ${formatMinsToTime(startMins - 15)} WIB.`
+            reason: `Kelas belum dimulai. Presensi Hadir terbuka pukul ${formatMinsToTime(startMins - 15)} WIB.`
           };
         }
         if (nowMins > endMins) {
@@ -2186,7 +2174,7 @@
             notifications.push({
               id: notifId++,
               title: `${leadLabel} Lagi: ${course.makul}`,
-              body: `Kelas ${state.kelas} mulai pukul ${startPart} (${course.dosen}). Siap-siap berangkat!`,
+              body: `Kelas ${state.kelas} mulai pukul ${startPart} (${course.dosen}).`,
               schedule: { on: { weekday, hour: Math.floor(m1 / 60), minute: m1 % 60 }, allowWhileIdle: true }
             });
 
@@ -2196,14 +2184,13 @@
               notifications.push({
                 id: notifId++,
                 title: `LAST CALL: ${course.makul} (10 Menit Lagi)`,
-                body: `Segera masuk kelas sebelum dianggap bolos!`,
+                body: `Segera masuk kelas sebelum dianggap bolos.`,
                 schedule: { on: { weekday, hour: Math.floor(m2 / 60), minute: m2 % 60 }, allowWhileIdle: true }
               });
             }
           });
         });
 
-        // Alarm Presentasi hanya dijadwalkan jika user adalah target pemakalahnya
         state.presentations.filter(p => !p.done && p.isTarget !== false).forEach(pres => {
           const daysBeforeList = pres.daysBefore || [1];
           const [ah, am] = (pres.alarmTime || "21:00").split(":").map(Number);
@@ -2218,7 +2205,7 @@
               notifications.push({
                 id: notifId++,
                 title: `[${labelHari}] Presentasi ${pres.makul}`,
-                body: `Makalah: "${pres.judul}". Cek checklist persiapanmu sekarang!`,
+                body: `Makalah: "${pres.judul}". Cek checklist persiapanmu.`,
                 schedule: { at: targetDate, allowWhileIdle: true }
               });
             }
@@ -2239,9 +2226,8 @@
     function updateHeaderUI() {
       const firstName = state.nama ? state.nama.split(" ")[0] : "Santri";
       document.getElementById("headerAvatarBox").innerHTML = renderAvatarContent(state.avatar, state.nama);
-      document.getElementById("greetingName").textContent = `Halo, ${firstName}`;
-      document.getElementById("userRankBadge").textContent = getCurrentTierInfo().label;
-      document.getElementById("headerStreakMini").textContent = `${state.streak} Streak`;
+      document.getElementById("greetingName").textContent = firstName;
+      document.getElementById("userRankBadge").textContent = `${getCurrentTierInfo().label} • ${state.streak} Streak`;
       document.getElementById("badgeKelas").textContent = state.kelas;
 
       const ketuaBadge = document.getElementById("ketuaTopBadge");
@@ -2251,25 +2237,23 @@
 
       if (isKetuaKelas()) {
         ketuaBadge.classList.remove("hidden");
-        ketuaBadge.classList.add("inline-flex");
         btnEditNotice.classList.remove("hidden");
         btnKetuaAddPres.classList.remove("hidden");
         btnKetuaAddPres.classList.add("inline-flex");
         noticeBanner.classList.remove("hidden");
         document.getElementById("classNoticeText").textContent =
-          state.classNotice || "Belum ada pengumuman. Ketuk 'Atur Info' untuk kirim ke satu kelas.";
+          state.classNotice || "Belum ada pengumuman. Ketuk 'Atur' untuk menyematkan info kelas.";
         document.getElementById("classNoticeAuthor").textContent =
-          state.classNoticeBy ? `• oleh ${state.classNoticeBy}` : "";
+          state.classNoticeBy ? `• ${state.classNoticeBy}` : "";
       } else {
         ketuaBadge.classList.add("hidden");
-        ketuaBadge.classList.remove("inline-flex");
         btnEditNotice.classList.add("hidden");
         btnKetuaAddPres.classList.add("hidden");
         btnKetuaAddPres.classList.remove("inline-flex");
         if (state.classNotice) {
           document.getElementById("classNoticeText").textContent = state.classNotice;
           document.getElementById("classNoticeAuthor").textContent =
-            state.classNoticeBy ? `• oleh ${state.classNoticeBy}` : "";
+            state.classNoticeBy ? `• ${state.classNoticeBy}` : "";
           noticeBanner.classList.remove("hidden");
         } else {
           noticeBanner.classList.add("hidden");
@@ -2286,9 +2270,11 @@
       const pctSisa = Math.round((sisa / maxB) * 100);
 
       document.getElementById("homePercentBig").textContent = `${percent}%`;
-      document.getElementById("homeQuotaSummary").textContent = sisa === 0 ? "Nyawa Bolos Habis! (0x)" : `Sisa Nyawa: ${sisa} dari ${maxB}x`;
+      document.getElementById("homeQuotaSummary").textContent = sisa === 0 ? "Nyawa 0/4" : `Nyawa ${sisa}/${maxB}`;
       const todayCount = Object.keys(state.todayLog || {}).length;
-      document.getElementById("homeTodaySummary").textContent = todayCount > 0 ? `${todayCount} sesi tercatat hari ini` : "Siap menjalani jadwal hari ini";
+      document.getElementById("homeTodaySummary").textContent = todayCount > 0
+        ? `${todayCount} sesi tercatat hari ini`
+        : "Ma'had Aly Al-Iman Bulus";
 
       document.getElementById("rekapStreakText").textContent = `${state.streak} Sesi Beruntun`;
       document.getElementById("statHadir").textContent = hadir;
@@ -2298,13 +2284,13 @@
 
       const quotaText = document.getElementById("quotaText");
       const quotaBar = document.getElementById("quotaBar");
-      quotaText.textContent = sisa === 0 ? "Nyawa Bolos Habis! (0x)" : `Sisa ${sisa} dari ${maxB}x`;
+      quotaText.textContent = sisa === 0 ? "Nyawa Bolos Habis (0x)" : `Sisa ${sisa} dari ${maxB}x`;
       quotaBar.style.width = `${pctSisa}%`;
 
       quotaBar.className = "h-full rounded-full transition-all duration-500 " +
-        (sisa <= 1 ? "bg-rose-500" : sisa === 2 ? "bg-amber-500" : "bg-emerald-500");
-      quotaText.className = "font-extrabold " +
-        (sisa <= 1 ? "text-rose-500" : sisa === 2 ? "text-amber-500" : "text-emerald-600 dark:text-emerald-400");
+        (sisa <= 1 ? "bg-rose-500" : sisa === 2 ? "bg-amber-400" : "bg-emerald-500");
+      quotaText.className = "font-semibold " +
+        (sisa <= 1 ? "text-rose-400" : sisa === 2 ? "text-amber-300" : "text-emerald-400");
     }
 
     function updatePresMakulDropdown() {
@@ -2315,7 +2301,7 @@
       });
       if (allMakul.size > 0) {
         select.innerHTML = Array.from(allMakul)
-          .map(m => `<option value="${m}">${m}</option>`)
+          .map(m => `<option value="${m}" class="bg-[#0C1410]">${m}</option>`)
           .join("");
       }
     }
@@ -2329,15 +2315,15 @@
       const target = new Date(dateStr + "T00:00:00");
       const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
 
-      if (diffDays < 0) return { label: "Terlewat", badgeClass: "bg-slate-100 text-slate-600" };
-      if (diffDays === 0) return { label: "Hari Ini!", badgeClass: "bg-rose-100 text-rose-700 animate-pulse" };
-      if (diffDays === 1) return { label: "Besok (H-1)", badgeClass: "bg-amber-100 text-amber-800" };
-      return { label: `H-${diffDays}`, badgeClass: "bg-white/20 text-white" };
+      if (diffDays < 0) return { label: "Lewat", badgeClass: "bg-white/10 text-zinc-400" };
+      if (diffDays === 0) return { label: "Hari Ini", badgeClass: "bg-rose-500 text-white" };
+      if (diffDays === 1) return { label: "Besok", badgeClass: "bg-amber-400 text-zinc-950" };
+      return { label: `H-${diffDays}`, badgeClass: "bg-emerald-500/20 text-emerald-300" };
     }
 
     function formatIndoDate(dateStr) {
       const date = new Date(dateStr + "T00:00:00");
-      return date.toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+      return date.toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short" });
     }
 
     function renderPresentations() {
@@ -2350,11 +2336,20 @@
 
       if (activeList.length === 0) {
         container.innerHTML = `
-          <div onclick="openAddPresentationModal(false)" class="cursor-pointer bg-white/70 dark:bg-slate-900/70 border border-dashed border-slate-300 dark:border-slate-800 rounded-3xl p-4 text-center hover:bg-white dark:hover:bg-slate-900 transition">
-            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Belum ada jadwal presentasi aktif</p>
-            <p class="text-[11px] text-violet-600 dark:text-violet-400 font-bold mt-0.5">+ Ketuk untuk pasang pengingat</p>
+          <div onclick="openAddPresentationModal(false)" class="cursor-pointer px-4 py-3.5 flex items-center justify-between hover:bg-white/[0.03] transition">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-white/[0.06] text-zinc-400 flex items-center justify-center shrink-0">
+                <i data-lucide="presentation" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="text-[13px] font-medium text-zinc-300">Belum ada jadwal presentasi</p>
+                <p class="text-[11px] text-zinc-500">Ketuk untuk menambah pengingat</p>
+              </div>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
           </div>
         `;
+        lucide.createIcons();
         return;
       }
 
@@ -2362,39 +2357,26 @@
         const info = getCountdownInfo(p.tanggal);
         const list = p.checklist || [];
         const doneCount = list.filter(c => c.done).length;
-        const checklistBadge = list.length > 0 ? `• ${doneCount}/${list.length} tugas` : "";
-
-        let assignTag = "";
-        let targetSubline = "";
-        if (p.isAssigned && Array.isArray(p.targets) && p.targets.length > 0) {
-          assignTag = `<span class="text-[9px] font-extrabold bg-amber-400 text-slate-950 px-2 py-0.5 rounded-full ml-1.5">TUGAS KETUA</span>`;
-          targetSubline = `<p class="text-[11px] text-amber-200 font-semibold mt-1 truncate">Pemakalah: ${p.targets.join(", ")}</p>`;
-        }
+        const targetInfo = (p.isAssigned && Array.isArray(p.targets) && p.targets.length > 0)
+          ? ` • ${p.targets.join(", ")}`
+          : "";
 
         return `
-          <div onclick="openPresDetail('${p.id}')"
-            class="cursor-pointer bg-gradient-to-r from-violet-600 to-indigo-600 rounded-3xl p-4 text-white shadow-violet-glow relative overflow-hidden transition active:scale-[0.99]">
-            <div class="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/10 pointer-events-none"></div>
-            
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-violet-200 flex items-center">
-                <i data-lucide="presentation" class="w-3.5 h-3.5 mr-1.5"></i>
-                ${p.makul}${assignTag}
-              </span>
-              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${info.badgeClass}">
-                ${info.label}
-              </span>
+          <div onclick="openPresDetail('${p.id}')" class="cursor-pointer px-3.5 py-3 flex items-center justify-between hover:bg-white/[0.03] active:bg-white/[0.05] transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-full bg-emerald-500/15 border border-emerald-500/25 text-emerald-400 flex items-center justify-center shrink-0">
+                <i data-lucide="presentation" class="w-4 h-4"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="text-[13px] font-semibold text-white truncate">${p.judul}</p>
+                <p class="text-[11px] text-zinc-400 truncate mt-0.5">${p.makul}${targetInfo}</p>
+                <p class="text-[10px] text-zinc-500 mt-0.5">${formatIndoDate(p.tanggal)} • ${doneCount}/${list.length} tugas</p>
+              </div>
             </div>
 
-            <h4 class="text-sm font-extrabold leading-snug pr-4">${p.judul}</h4>
-            ${targetSubline}
-
-            <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-white/15 text-[11px] text-violet-100">
-              <span class="flex items-center gap-1 font-medium">
-                <i data-lucide="calendar" class="w-3 h-3"></i>
-                ${formatIndoDate(p.tanggal)} ${checklistBadge}
-              </span>
-              <span class="font-semibold text-white/90">${p.reminder}</span>
+            <div class="text-right shrink-0 ml-2 flex flex-col items-end gap-1">
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${info.badgeClass}">${info.label}</span>
+              <span class="text-[10px] text-zinc-500">${p.alarmTime || "21:00"}</span>
             </div>
           </div>
         `;
@@ -2406,11 +2388,8 @@
     function toggleAssignMembersList() {
       const isChecked = document.getElementById("presEnableAssign").checked;
       const wrapper = document.getElementById("presMembersPickerWrapper");
-      if (isChecked) {
-        wrapper.classList.remove("hidden");
-      } else {
-        wrapper.classList.add("hidden");
-      }
+      if (isChecked) wrapper.classList.remove("hidden");
+      else wrapper.classList.add("hidden");
     }
 
     function openAddPresentationModal(defaultAssignMode = false) {
@@ -2430,12 +2409,12 @@
 
         const members = state.classMembers || [];
         if (members.length === 0) {
-          membersListEl.innerHTML = `<p class="text-[11px] text-amber-800 dark:text-amber-200">Belum ada anggota kelas yang mendaftar.</p>`;
+          membersListEl.innerHTML = `<p class="text-[11px] text-zinc-400">Belum ada anggota kelas yang mendaftar.</p>`;
         } else {
           membersListEl.innerHTML = members.map(m => `
             <label class="cursor-pointer">
               <input type="checkbox" value="${m.nama}" class="peer sr-only pres-target-member">
-              <div class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white dark:bg-slate-900 border border-amber-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 peer-checked:bg-amber-500 peer-checked:text-slate-950 peer-checked:border-amber-500 transition">
+              <div class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/[0.06] border border-white/10 text-zinc-300 peer-checked:bg-[#16A34A] peer-checked:text-white peer-checked:border-emerald-500 transition">
                 ${m.nama}
               </div>
             </label>
@@ -2517,8 +2496,8 @@
       saveLocalState();
       closeAddPresentationModal();
       showToast(isAssignMode
-        ? `Jadwal presentasi dikirim ke ${selectedTargets.join(", ")}!`
-        : "Pengingat presentasi disimpan!");
+        ? `Ditugaskan ke ${selectedTargets.join(", ")}`
+        : "Pengingat presentasi disimpan");
       scheduleNativeAlarms();
 
       const res = await postToServer({
@@ -2558,12 +2537,11 @@
       if (item.isAssigned && Array.isArray(item.targets) && item.targets.length > 0) {
         targetsBox.classList.remove("hidden");
         document.getElementById("presDetailTargetsText").textContent =
-          `${item.targets.join(", ")}${item.createdBy ? " (Ditugaskan oleh " + item.createdBy + ")" : ""}`;
+          `${item.targets.join(", ")}${item.createdBy ? " (oleh " + item.createdBy + ")" : ""}`;
       } else {
         targetsBox.classList.add("hidden");
       }
 
-      // Hanya Ketua Kelas yang bisa menghapus jadwal tugas dari ketua
       const btnDelete = document.getElementById("btnPresDelete");
       if (item.isAssigned && !isKetuaKelas()) {
         btnDelete.classList.add("hidden");
@@ -2582,20 +2560,20 @@
       const container = document.getElementById("presChecklistContainer");
       const list = item.checklist || [];
       if (list.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400">Tidak ada sub-tugas.</p>`;
+        container.innerHTML = `<p class="text-[12px] text-zinc-500">Tidak ada sub-tugas.</p>`;
         return;
       }
       container.innerHTML = list.map((chk, idx) => `
         <div onclick="togglePresChecklistItem(${idx})"
-          class="cursor-pointer flex items-center gap-3 p-3 rounded-2xl border transition ${
+          class="cursor-pointer flex items-center gap-3 px-3 py-2.5 rounded-xl border transition ${
             chk.done
-            ? "bg-emerald-50/60 dark:bg-emerald-500/10 border-emerald-200/60 dark:border-emerald-500/20"
-            : "bg-slate-50 dark:bg-slate-800/70 border-slate-200/70 dark:border-slate-700"
+            ? "bg-emerald-500/10 border-emerald-500/25"
+            : "bg-white/[0.04] border-white/[0.08]"
           }">
-          <div class="w-5 h-5 rounded-lg flex items-center justify-center ${chk.done ? "bg-emerald-500 text-white" : "border-2 border-slate-300 dark:border-slate-600"}">
-            ${chk.done ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+          <div class="w-4 h-4 rounded flex items-center justify-center ${chk.done ? "bg-emerald-500 text-zinc-950" : "border border-zinc-600"}">
+            ${chk.done ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}
           </div>
-          <span class="text-xs font-semibold ${chk.done ? "line-through text-slate-400" : "text-slate-700 dark:text-slate-200"}">${chk.text}</span>
+          <span class="text-[12px] font-medium ${chk.done ? "line-through text-zinc-500" : "text-zinc-200"}">${chk.text}</span>
         </div>
       `).join("");
       lucide.createIcons();
@@ -2630,7 +2608,7 @@
         state.presentations[idx].done = true;
         saveLocalState();
         closePresDetail();
-        showToast("Presentasi ditandai selesai.");
+        showToast("Presentasi selesai");
         scheduleNativeAlarms();
 
         await postToServer({
@@ -2647,7 +2625,7 @@
       state.presentations = state.presentations.filter(p => p.id !== targetId);
       saveLocalState();
       closePresDetail();
-      showToast("Pengingat presentasi dihapus.");
+      showToast("Pengingat dihapus");
       scheduleNativeAlarms();
 
       await postToServer({
@@ -2659,7 +2637,7 @@
     }
 
     // ==========================================
-    // JADWAL KULIAH & PRESENSI
+    // JADWAL KULIAH & PRESENSI (TELEGRAM OBROLAN STYLE)
     // ==========================================
     function renderDayTabs() {
       const todayName = getTodayDayName();
@@ -2670,13 +2648,13 @@
         const isToday = hari === todayName;
         return `
           <button onclick="selectDay('${hari}')"
-            class="px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
+            class="px-3.5 py-1.5 rounded-full text-[12px] font-medium whitespace-nowrap transition flex items-center gap-1.5 ${
               isActive 
-              ? 'bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 shadow-md scale-[1.02]' 
-              : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-slate-800'
+              ? 'bg-[#16A34A] text-white font-semibold' 
+              : 'tg-pill text-zinc-400 hover:text-zinc-200'
             }">
             ${hari}
-            ${isToday ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 dark:bg-slate-950"></span>' : ''}
+            ${isToday ? `<span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-white' : 'bg-emerald-400'}"></span>` : ''}
           </button>
         `;
       }).join("");
@@ -2694,8 +2672,8 @@
       saveLocalState();
       scheduleNativeAlarms();
       showToast(state.mutedCourses[courseId]
-        ? `Alarm ${courseName} dimatikan sementara`
-        : `Alarm ${courseName} diaktifkan kembali`
+        ? `Alarm ${courseName} dimatikan`
+        : `Alarm ${courseName} diaktifkan`
       );
     }
 
@@ -2706,15 +2684,15 @@
 
       if (courses.length === 0) {
         container.innerHTML = `
-          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 text-center border border-slate-100 dark:border-slate-800 shadow-soft">
-            <p class="text-sm font-bold text-slate-700 dark:text-slate-200">Tidak Ada Jadwal</p>
-            <p class="text-xs text-slate-400 mt-1">Kelas ${state.kelas} libur pada hari ${activeDay}.</p>
+          <div class="p-6 text-center">
+            <p class="text-[13px] font-medium text-zinc-300">Tidak Ada Jadwal</p>
+            <p class="text-[11px] text-zinc-500 mt-1">Kelas ${state.kelas} libur pada hari ${activeDay}.</p>
           </div>
         `;
         return;
       }
 
-      container.innerHTML = courses.map(item => {
+      container.innerHTML = courses.map((item, index) => {
         const isLibur = item.statusSesi && item.statusSesi.toLowerCase() === "libur";
         const logged = activeDay === realToday ? state.todayLog[item.id] : null;
         const loggedStatus = logged?.status;
@@ -2722,62 +2700,66 @@
         const isMuted = !!state.mutedCourses[item.id];
         const alarmMins = Number(item.alarmMenit) || Number(state.leadMinutes) || 60;
         const alarmBadgeText = alarmMins >= 60 && alarmMins % 60 === 0 ? `H-${alarmMins / 60}j` : `H-${alarmMins}m`;
+        const startHour = item.jam.split("-")[0].trim();
 
-        let badgeHTML = "";
+        // Status Circle Avatar (Kiri)
+        let avatarCircle = `<div class="w-11 h-11 rounded-full bg-white/[0.07] text-zinc-300 flex items-center justify-center text-[13px] font-semibold shrink-0">${index + 1}</div>`;
         if (isLibur) {
-          badgeHTML = `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-sky-700 dark:text-sky-300 bg-sky-100/80 dark:bg-sky-500/20 px-2.5 py-0.5 rounded-full">Dosen Libur</span>`;
+          avatarCircle = `<div class="w-11 h-11 rounded-full bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0"><i data-lucide="calendar-off" class="w-4 h-4"></i></div>`;
         } else if (loggedStatus === "Hadir") {
-          badgeHTML = `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100/80 dark:bg-emerald-500/20 px-2.5 py-0.5 rounded-full">✓ Hadir</span>`;
+          avatarCircle = `<div class="w-11 h-11 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0"><i data-lucide="check" class="w-5 h-5"></i></div>`;
         } else if (loggedStatus === "Izin") {
-          badgeHTML = `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-500/20 px-2.5 py-0.5 rounded-full">• Izin</span>`;
+          avatarCircle = `<div class="w-11 h-11 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0"><i data-lucide="file-text" class="w-4 h-4"></i></div>`;
         } else if (loggedStatus === "Alpa") {
-          badgeHTML = `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 dark:text-rose-300 bg-rose-100/80 dark:bg-rose-500/20 px-2.5 py-0.5 rounded-full">✕ Bolos</span>`;
+          avatarCircle = `<div class="w-11 h-11 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0"><i data-lucide="x" class="w-5 h-5"></i></div>`;
         } else if (eligibility.allowed) {
-          badgeHTML = `<span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 px-2.5 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>Buka Presensi</span>`;
-        } else {
-          badgeHTML = `<span class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400"><i data-lucide="lock" class="w-3 h-3"></i> ${item.kode || "Terkunci"}</span>`;
+          avatarCircle = `<div class="w-11 h-11 rounded-full bg-[#16A34A] text-white flex items-center justify-center shrink-0 shadow-sm"><i data-lucide="radio" class="w-4 h-4"></i></div>`;
         }
 
-        const ringkasanPreview = (loggedStatus === "Hadir" && logged?.ringkasan)
-          ? `<div class="mt-2.5 px-3 py-2 rounded-xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-500/20 text-[11px] text-emerald-800 dark:text-emerald-200 italic">"${logged.ringkasan}"</div>`
-          : "";
+        // Right Status Pill (Kanan, ala unread badge Telegram)
+        let rightStatus = `<span class="text-[11px] text-zinc-500">${alarmBadgeText}</span>`;
+        if (isLibur) {
+          rightStatus = `<span class="text-[10px] font-semibold bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded-full">Libur</span>`;
+        } else if (loggedStatus === "Hadir") {
+          rightStatus = `<span class="text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">Hadir</span>`;
+        } else if (loggedStatus === "Izin") {
+          rightStatus = `<span class="text-[10px] font-semibold bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full">Izin</span>`;
+        } else if (loggedStatus === "Alpa") {
+          rightStatus = `<span class="text-[10px] font-semibold bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-full">Bolos</span>`;
+        } else if (eligibility.allowed) {
+          rightStatus = `<span class="text-[10px] font-semibold bg-[#16A34A] text-white px-2.5 py-0.5 rounded-full">Absen</span>`;
+        }
+
+        const subPreview = (loggedStatus === "Hadir" && logged?.ringkasan)
+          ? `<p class="text-[12px] text-emerald-400/90 truncate mt-0.5">"${logged.ringkasan}"</p>`
+          : `<p class="text-[12px] text-zinc-400 truncate mt-0.5">${item.dosen}</p>`;
 
         return `
           <div onclick="openBottomSheetById('${activeDay}', '${item.id}')"
-            class="cursor-pointer rounded-3xl p-4 transition-all active:scale-[0.99] ${
-              eligibility.allowed && !loggedStatus
-              ? 'bg-white dark:bg-slate-900 ring-2 ring-emerald-500 shadow-soft' 
-              : 'bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-soft'
-            } ${isMuted || isLibur ? 'opacity-65' : ''}">
+            class="cursor-pointer px-3.5 py-3 flex items-center justify-between hover:bg-white/[0.03] active:bg-white/[0.05] transition ${isMuted || isLibur ? 'opacity-60' : ''}">
             
-            <div class="flex items-center justify-between mb-2">
-              <div class="flex items-center gap-2">
-                <span class="text-xs font-bold ${eligibility.allowed && !loggedStatus ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'} flex items-center gap-1.5">
-                  <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-                  ${item.jam}
-                </span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">${alarmBadgeText}</span>
-              </div>
-
-              <div class="flex items-center gap-2">
-                ${badgeHTML}
-                <button onclick="toggleCourseMute(event, '${item.id}', '${item.makul}')" title="Aktif/Nonaktifkan Alarm Makul"
-                  class="w-7 h-7 rounded-full flex items-center justify-center transition ${
-                    isMuted
-                    ? 'bg-slate-100 dark:bg-slate-800 text-slate-400'
-                    : 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-                  }">
-                  <i data-lucide="${isMuted ? 'bell-off' : 'bell'}" class="w-3.5 h-3.5"></i>
-                </button>
+            <div class="flex items-center gap-3 min-w-0">
+              ${avatarCircle}
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <h4 class="text-[14px] font-semibold text-white truncate">${item.makul}</h4>
+                  <span class="text-[10px] text-zinc-500 shrink-0">${item.kode || ""}</span>
+                </div>
+                ${subPreview}
+                <p class="text-[11px] text-zinc-500 mt-0.5">${item.jam}</p>
               </div>
             </div>
 
-            <h4 class="text-base font-extrabold text-slate-900 dark:text-white">${item.makul}</h4>
-            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5">
-              <i data-lucide="user" class="w-3.5 h-3.5 text-slate-400"></i>
-              ${item.dosen}
-            </p>
-            ${ringkasanPreview}
+            <div class="flex flex-col items-end gap-1.5 shrink-0 ml-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] text-zinc-400">${startHour}</span>
+                <button onclick="toggleCourseMute(event, '${item.id}', '${item.makul}')" title="Alarm"
+                  class="text-zinc-400 hover:text-white p-0.5">
+                  <i data-lucide="${isMuted ? 'bell-off' : 'bell'}" class="w-3.5 h-3.5 ${isMuted ? 'text-zinc-600' : 'text-emerald-400'}"></i>
+                </button>
+              </div>
+              ${rightStatus}
+            </div>
           </div>
         `;
       }).join("");
@@ -2807,31 +2789,27 @@
         actionBtns.classList.add("hidden");
         ringkasanBox.classList.add("hidden");
         lockNoticeBox.classList.remove("hidden");
-        lockNoticeBox.className = "mb-5 bg-sky-50 dark:bg-sky-500/10 border border-sky-200/70 dark:border-sky-500/20 rounded-2xl p-3.5";
         document.getElementById("lockTitleText").textContent = "Sesi Kuliah Diliburkan";
         document.getElementById("lockReasonText").textContent = eligibility.reason;
-        statusPill.className = "inline-flex items-center gap-1.5 bg-sky-50 dark:bg-sky-500/10 border border-sky-200/70 text-sky-700 dark:text-sky-300 px-3 py-1 rounded-full text-xs font-semibold mb-3";
+        statusPill.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-sky-400";
         document.getElementById("sheetCountdown").textContent = "Dosen Berhalangan";
       } else if (eligibility.allowed) {
         actionBtns.classList.remove("hidden");
         btnHadir.disabled = false;
-        btnHadir.classList.remove("opacity-40", "cursor-not-allowed", "shadow-none");
-        btnHadir.classList.add("shadow-glow");
+        btnHadir.classList.remove("opacity-40", "cursor-not-allowed");
         ringkasanBox.classList.remove("hidden");
         lockNoticeBox.classList.add("hidden");
-        statusPill.className = "inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/70 text-emerald-700 dark:text-emerald-300 px-3 py-1 rounded-full text-xs font-semibold mb-3";
-        document.getElementById("sheetCountdown").textContent = "Jadwal Sesuai • Presensi Terbuka";
+        statusPill.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-400";
+        document.getElementById("sheetCountdown").textContent = "Sesi Aktif • Presensi Terbuka";
       } else {
         actionBtns.classList.remove("hidden");
         btnHadir.disabled = true;
-        btnHadir.classList.add("opacity-40", "cursor-not-allowed", "shadow-none");
-        btnHadir.classList.remove("shadow-glow");
+        btnHadir.classList.add("opacity-40", "cursor-not-allowed");
         ringkasanBox.classList.add("hidden");
         lockNoticeBox.classList.remove("hidden");
-        lockNoticeBox.className = "mb-5 bg-rose-50 dark:bg-rose-500/10 border border-rose-200/70 dark:border-rose-500/20 rounded-2xl p-3.5";
         document.getElementById("lockTitleText").textContent = "Presensi Hadir Terkunci";
         document.getElementById("lockReasonText").textContent = eligibility.reason;
-        statusPill.className = "inline-flex items-center gap-1.5 bg-rose-50 dark:bg-rose-500/10 border border-rose-200/70 text-rose-700 dark:text-rose-300 px-3 py-1 rounded-full text-xs font-semibold mb-3";
+        statusPill.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-400";
         document.getElementById("sheetCountdown").textContent = "Di Luar Jam Kuliah";
       }
 
@@ -2850,7 +2828,7 @@
 
       const realToday = DAY_INDEX_TO_NAME[new Date().getDay()];
       if (activeDay !== realToday) {
-        showToast(`Hanya bisa mengisi presensi untuk hari ini (${realToday})!`);
+        showToast(`Hanya bisa mengisi presensi untuk hari ini (${realToday})`);
         return;
       }
 
@@ -2863,7 +2841,7 @@
         }
         ringkasan = document.getElementById("inputRingkasan").value.trim();
         if (ringkasan.length < 10) {
-          showToast("Wajib isi ringkasan materi minimal 10 karakter!");
+          showToast("Isi ringkasan materi minimal 10 karakter");
           document.getElementById("inputRingkasan").focus();
           return;
         }
@@ -2897,7 +2875,7 @@
 
       saveLocalState();
       closeBottomSheet();
-      showToast(`Tercatat "${status}" untuk ${selectedCourse.makul}`);
+      showToast(`Tercatat ${status} • ${selectedCourse.makul}`);
 
       await postToServer({
         action: "record_attendance",
@@ -2918,7 +2896,7 @@
       setTimeout(() => {
         toast.classList.remove("opacity-100", "translate-y-0");
         toast.classList.add("opacity-0", "-translate-y-2");
-      }, 3000);
+      }, 2800);
     }
 
     window.addEventListener("DOMContentLoaded", init);
