@@ -5,6 +5,7 @@ workflows:
     instance_type: mac_mini_m2
     environment:
       vars:
+        CI: "true"
         XCODE_WORKSPACE: "ios/App/App.xcworkspace"
         XCODE_SCHEME: "App"
         BUNDLE_ID: "com.mahad.tracker"
@@ -27,6 +28,15 @@ workflows:
         script: |
           npm install
           npm install @capacitor/assets @capacitor/splash-screen @capacitor/status-bar @capacitor/local-notifications
+      - name: Ensure iOS platform & sync Capacitor
+        script: |
+          if [ ! -d "ios" ]; then
+            npx cap add ios
+          fi
+          npx cap sync ios
+          if [ -d "ios/App" ]; then
+            cd ios/App && pod install --repo-update
+          fi
       - name: Prepare iOS icon & splash assets
         script: |
           mkdir -p assets
@@ -34,19 +44,9 @@ workflows:
             cp "www/logo-mahad.png" "assets/icon-only.png"
             cp "www/logo-mahad.png" "assets/splash.png"
           fi
-          if [ -d "ios" ] && [ -f "assets/icon-only.png" ]; then
+          if [ -f "assets/icon-only.png" ]; then
             npx capacitor-assets generate --ios --iconBackgroundColor '#02120A' --iconBackgroundColorDark '#02120A' || true
-          fi
-      - name: Sync Capacitor iOS & install Pods
-        script: |
-          if [ -d "ios" ]; then
             npx cap sync ios
-            if [ -d "ios/App" ]; then
-              cd ios/App && pod install --repo-update
-            fi
-          else
-            echo "Folder ios belum ada. Tambahkan platform iOS dulu dengan 'npx cap add ios' lalu push ke Git."
-            exit 1
           fi
       - name: Build IPA
         script: |
