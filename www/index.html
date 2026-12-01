@@ -8,15 +8,12 @@
   <meta name="theme-color" content="#0F172A" />
   <title>Ma'had Tracker — Presensi & Jadwal</title>
   
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   
-  <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
@@ -78,7 +75,7 @@
   <!-- Mobile App Shell -->
   <div id="app" class="max-w-[480px] mx-auto min-h-screen bg-slate-50 dark:bg-slate-950 relative overflow-x-hidden shadow-2xl flex flex-col justify-between pb-24 transition-colors duration-300">
     
-    <!-- Top Dark Gradient Mesh (Menyatu dengan Status Bar iPhone/Android) -->
+    <!-- Top Dark Gradient Mesh -->
     <div class="absolute top-0 inset-x-0 h-72 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-50 dark:to-slate-950 pointer-events-none transition-colors duration-300"></div>
 
     <!-- Main Content Wrapper -->
@@ -93,7 +90,7 @@
               <i data-lucide="refresh-cw" class="w-2.5 h-2.5 animate-spin"></i> Sync
             </span>
           </div>
-          <h1 id="greetingName" class="text-xl font-bold text-white tracking-tight mt-0.5">Halo, Farouq 👋</h1>
+          <h1 id="greetingName" class="text-xl font-bold text-white tracking-tight mt-0.5">Halo 👋</h1>
         </div>
 
         <div class="flex items-center gap-2">
@@ -102,15 +99,15 @@
             <i id="darkIcon" data-lucide="moon" class="w-4 h-4"></i>
           </button>
 
-          <!-- Profile & Custom Alarm Settings -->
-          <button onclick="openOnboarding()" class="flex items-center gap-2 bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 px-3 py-2 rounded-2xl text-white transition active:scale-95">
+          <!-- Tombol Buka Pengaturan -->
+          <button onclick="openSettingsModal()" class="flex items-center gap-2 bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 px-3 py-2 rounded-2xl text-white transition active:scale-95">
             <span id="badgeKelas" class="text-xs font-semibold tracking-wide">IV A</span>
-            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <i data-lucide="settings" class="w-3.5 h-3.5 text-emerald-400"></i>
           </button>
         </div>
       </header>
 
-      <!-- 2. Glassmorphism Rekap Bulanan & Kuota Nyawa Bolos (Tap to Inspect History) -->
+      <!-- 2. Glassmorphism Rekap Bulanan & Kuota Nyawa Bolos -->
       <section onclick="openHistoryModal()" class="cursor-pointer bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl p-5 shadow-soft border border-white dark:border-slate-800 mb-6 transition active:scale-[0.99]">
         <div class="flex items-center justify-between mb-3.5">
           <div>
@@ -128,7 +125,6 @@
             </h2>
           </div>
 
-          <!-- Circular Progress Ring -->
           <div class="relative w-16 h-16 flex items-center justify-center">
             <svg class="w-16 h-16 -rotate-90" viewBox="0 0 36 36">
               <path class="text-slate-100 dark:text-slate-800" stroke-width="3.5" stroke="currentColor" fill="none"
@@ -187,7 +183,7 @@
         <div id="presentationContainer" class="space-y-2.5"></div>
       </section>
 
-      <!-- 4. Day Selector Pills (Ahad - Sabtu) -->
+      <!-- 4. Day Selector Pills -->
       <section class="mb-4">
         <div class="flex items-center justify-between mb-3">
           <div>
@@ -208,9 +204,160 @@
 
     </div>
 
-    <!-- Bottom Floating Helper Info -->
     <div class="px-5 mt-8 text-center">
       <p class="text-[11px] text-slate-400">Tombol Hadir hanya terbuka saat jam mata kuliah berlangsung & wajib menyertakan ringkasan materi.</p>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- HALAMAN PERTAMA: SIGN IN & LOG IN SCREEN    -->
+    <!-- ========================================== -->
+    <div id="authModal" class="fixed inset-0 max-w-[480px] mx-auto bg-slate-50 dark:bg-slate-950 z-50 hidden flex-col justify-between p-6 safe-top safe-bottom overflow-y-auto">
+      <div>
+        <!-- Brand Header -->
+        <div class="flex items-center gap-3 mb-7">
+          <div class="w-12 h-12 rounded-2xl bg-slate-900 dark:bg-emerald-500 text-emerald-400 dark:text-slate-950 flex items-center justify-center shadow-lg">
+            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Ma'had Aly Al-Iman</p>
+            <h1 class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Ma'had Tracker</h1>
+          </div>
+        </div>
+
+        <!-- Tab Switcher: Masuk vs Daftar -->
+        <div class="grid grid-cols-2 gap-1.5 bg-slate-200/70 dark:bg-slate-900 p-1.5 rounded-2xl mb-6">
+          <button type="button" id="tabLoginBtn" onclick="switchAuthMode('login')"
+            class="py-2.5 rounded-xl text-xs font-extrabold transition bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs">
+            Masuk (Log In)
+          </button>
+          <button type="button" id="tabRegisterBtn" onclick="switchAuthMode('register')"
+            class="py-2.5 rounded-xl text-xs font-bold transition text-slate-500 dark:text-slate-400">
+            Daftar (Sign Up)
+          </button>
+        </div>
+
+        <div class="mb-5">
+          <h2 id="authTitle" class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Selamat Datang Kembali</h2>
+          <p id="authSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Masuk dengan nama, kelas, dan password untuk memuat rekap presensimu.</p>
+        </div>
+
+        <!-- Form Login / Sign Up -->
+        <div class="space-y-4">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Nama Lengkap</label>
+            <input id="authNama" type="text" placeholder="Contoh: Farouq Maulana"
+              class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Kelas</label>
+            <select id="authKelas" class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
+              <option value="II A">Kelas II A</option>
+              <option value="II B">Kelas II B</option>
+              <option value="II C">Kelas II C</option>
+              <option value="II D">Kelas II D</option>
+              <option value="IV A" selected>Kelas IV A</option>
+              <option value="IV B">Kelas IV B</option>
+              <option value="IV C">Kelas IV C</option>
+              <option value="VI A">Kelas VI A</option>
+              <option value="VI B">Kelas VI B</option>
+              <option value="VI C">Kelas VI C</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Password</label>
+            <div class="relative">
+              <input id="authPassword" type="password" placeholder="Masukkan password akun..."
+                class="w-full pl-4 pr-12 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition" />
+              <button type="button" onclick="toggleAuthPassword()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1">
+                <i id="authEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8">
+        <button id="authSubmitBtn" onclick="submitAuth()" class="w-full py-4 bg-slate-900 dark:bg-emerald-500 hover:opacity-95 active:scale-[0.98] text-white dark:text-slate-950 font-bold text-sm rounded-2xl shadow-lg flex items-center justify-center gap-2 transition">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span id="authSubmitText">Masuk Sekarang</span>
+        </button>
+        <p class="text-[11px] text-center text-slate-400 mt-3">Data jadwal & rekap presensi tersinkronisasi aman ke cloud.</p>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- HALAMAN PENGATURAN (WAKTU & MAKS BOLOS)    -->
+    <!-- ========================================== -->
+    <div id="settingsModal" class="fixed inset-0 max-w-[480px] mx-auto bg-slate-50 dark:bg-slate-950 z-50 hidden flex-col justify-between p-6 safe-top safe-bottom overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Pengaturan</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Atur batas kuota bolos & alarm pengingat</p>
+          </div>
+          <button onclick="closeSettingsModal()" class="w-9 h-9 rounded-full bg-slate-200/70 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Info Akun Aktif -->
+        <div class="bg-slate-900 text-white rounded-3xl p-4 mb-6 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-extrabold text-sm">
+              <i data-lucide="user-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p id="settingsUserName" class="text-sm font-bold">Farouq Maulana</p>
+              <p id="settingsUserKelas" class="text-xs text-slate-400">Kelas IV A</p>
+            </div>
+          </div>
+          <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full">Aktif</span>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Maks Kuota Bolos -->
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Maksimal Kuota Bolos (Per Bulan)</label>
+            <input id="inputMaxBolos" type="number" min="1" max="15" value="4"
+              class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <!-- Custom Lead Time Pengingat Makul -->
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Ingatkan Sebelum Makul (Menit)</label>
+            <div class="grid grid-cols-4 gap-2 mb-2">
+              <button type="button" onclick="setLeadMinutes(15)" class="py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 active:scale-95 transition">15m</button>
+              <button type="button" onclick="setLeadMinutes(30)" class="py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 active:scale-95 transition">30m</button>
+              <button type="button" onclick="setLeadMinutes(60)" class="py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 active:scale-95 transition">60m</button>
+              <button type="button" onclick="setLeadMinutes(90)" class="py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 active:scale-95 transition">90m</button>
+            </div>
+            <input id="inputLeadMinutes" type="number" min="5" max="180" value="60" placeholder="Atau ketik menit custom..."
+              class="w-full px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <!-- Double Alarm Toggle -->
+          <label class="flex items-center justify-between bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 cursor-pointer">
+            <div>
+              <p class="text-xs font-bold text-slate-900 dark:text-white">Double Alarm (Last Call)</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Bunyikan peringatan kedua 10 menit sebelum masuk</p>
+            </div>
+            <input id="inputDoubleAlarm" type="checkbox" checked class="w-5 h-5 accent-emerald-500 rounded-lg" />
+          </label>
+        </div>
+      </div>
+
+      <div class="space-y-2.5 mt-8">
+        <button onclick="saveSettings()" class="w-full py-4 bg-slate-900 dark:bg-emerald-500 hover:opacity-95 active:scale-[0.98] text-white dark:text-slate-950 font-bold text-sm rounded-2xl shadow-lg transition">
+          Simpan Pengaturan
+        </button>
+
+        <button onclick="logoutUser()" class="w-full py-3.5 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 text-rose-600 dark:text-rose-400 font-bold text-xs rounded-2xl flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+          Keluar Akun (Log Out)
+        </button>
+      </div>
     </div>
 
     <!-- ========================================== -->
@@ -230,16 +377,14 @@
         <h3 id="sheetMakul" class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Presensi Kelas</h3>
         <p id="sheetDosen" class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 mb-4">-</p>
 
-        <!-- Kotak Input Ringkasan Materi (Muncul jika jadwal cocok untuk Hadir) -->
         <div id="ringkasanBox" class="mb-5">
           <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
             Ringkasan Materi Kuliah <span class="text-rose-500">*</span>
           </label>
-          <textarea id="inputRingkasan" rows="2" placeholder="Tulis poin materi hari ini (min. 10 karakter), misal: Pembagian hadits mutawatir & ahad..."
+          <textarea id="inputRingkasan" rows="2" placeholder="Tulis poin materi hari ini (min. 10 karakter)..."
             class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition"></textarea>
         </div>
 
-        <!-- Peringatan Jika Tombol Hadir Terkunci di Luar Jadwal -->
         <div id="lockNoticeBox" class="hidden mb-5 bg-rose-50 dark:bg-rose-500/10 border border-rose-200/70 dark:border-rose-500/20 rounded-2xl p-3.5">
           <div class="flex items-start gap-2.5">
             <i data-lucide="lock" class="w-4 h-4 text-rose-500 shrink-0 mt-0.5"></i>
@@ -289,7 +434,6 @@
         <h3 id="presDetailJudul" class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight mt-0.5">Judul Makalah</h3>
         <p id="presDetailMeta" class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 mb-5">-</p>
 
-        <!-- Checklist Persiapan -->
         <div class="mb-6">
           <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Checklist Persiapan</p>
           <div id="presChecklistContainer" class="space-y-2"></div>
@@ -351,7 +495,6 @@
             </div>
           </div>
 
-          <!-- Multi-Select Hari Pengingat -->
           <div>
             <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Pilih Hari Pengingat (Bisa Lebih dari 1)</label>
             <div class="grid grid-cols-4 gap-2" id="presDaysGroup">
@@ -410,82 +553,8 @@
       <div id="historyListContainer" class="space-y-3 pb-6"></div>
     </div>
 
-    <!-- ========================================== -->
-    <!-- MODAL PENGATURAN & CUSTOM ALARM MAKUL      -->
-    <!-- ========================================== -->
-    <div id="onboardingModal" class="fixed inset-0 max-w-[480px] mx-auto bg-slate-50 dark:bg-slate-950 z-50 hidden flex-col justify-between p-6 safe-top safe-bottom overflow-y-auto">
-      <div>
-        <div class="flex items-center justify-between mb-5">
-          <div class="w-11 h-11 rounded-2xl bg-slate-900 dark:bg-emerald-500 text-emerald-400 dark:text-slate-950 flex items-center justify-center shadow-lg">
-            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
-          </div>
-          <button id="btnCloseOnboarding" onclick="closeOnboarding()" class="hidden w-9 h-9 rounded-full bg-slate-200/70 dark:bg-slate-800 items-center justify-center text-slate-600 dark:text-slate-300">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-        </div>
-
-        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Profil & Custom Alarm</h2>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sesuaikan kelas, kuota bolos, dan waktu pengingat berangkat.</p>
-
-        <div class="space-y-4 mt-6">
-          <div>
-            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Nama Lengkap</label>
-            <input id="inputNama" type="text" placeholder="Contoh: Farouq Maulana" value="Farouq Maulana"
-              class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Pilih Kelas</label>
-              <select id="inputKelas" class="w-full px-3.5 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                <option value="IV A" selected>Kelas IV A</option>
-                <option value="IV B">Kelas IV B</option>
-                <option value="III A">Kelas III A</option>
-                <option value="III B">Kelas III B</option>
-                <option value="II A">Kelas II A</option>
-                <option value="II B">Kelas II B</option>
-                <option value="I A">Kelas I A</option>
-                <option value="I B">Kelas I B</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Maks. Kuota Bolos</label>
-              <input id="inputMaxBolos" type="number" min="1" max="15" value="4"
-                class="w-full px-3.5 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            </div>
-          </div>
-
-          <!-- Custom Lead Time Pengingat Makul -->
-          <div>
-            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Ingatkan Sebelum Makul (Menit)</label>
-            <div class="grid grid-cols-4 gap-2 mb-2">
-              <button type="button" onclick="setLeadMinutes(15)" class="lead-preset py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">15m</button>
-              <button type="button" onclick="setLeadMinutes(30)" class="lead-preset py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">30m</button>
-              <button type="button" onclick="setLeadMinutes(60)" class="lead-preset py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">60m</button>
-              <button type="button" onclick="setLeadMinutes(90)" class="lead-preset py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">90m</button>
-            </div>
-            <input id="inputLeadMinutes" type="number" min="5" max="180" value="60" placeholder="Atau ketik menit custom..."
-              class="w-full px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-          </div>
-
-          <!-- Double Alarm Toggle -->
-          <label class="flex items-center justify-between bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 cursor-pointer">
-            <div>
-              <p class="text-xs font-bold text-slate-900 dark:text-white">Double Alarm (Last Call)</p>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400">Bunyikan peringatan kedua 10 menit sebelum masuk</p>
-            </div>
-            <input id="inputDoubleAlarm" type="checkbox" checked class="w-5 h-5 accent-emerald-500 rounded-lg" />
-          </label>
-        </div>
-      </div>
-
-      <button onclick="saveProfile()" class="w-full py-4 bg-slate-900 dark:bg-emerald-500 hover:opacity-95 active:scale-[0.98] text-white dark:text-slate-950 font-bold text-sm rounded-2xl shadow-lg mt-7 transition">
-        Simpan & Sinkronisasi
-      </button>
-    </div>
-
     <!-- Toast Notification -->
-    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-slate-800 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl border border-slate-700/60 flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 max-w-[90%]">
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[60] bg-slate-900 dark:bg-slate-800 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl border border-slate-700/60 flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 max-w-[90%]">
       <i data-lucide="info" class="w-4 h-4 text-emerald-400 shrink-0"></i>
       <span id="toastMsg">Tersimpan!</span>
     </div>
@@ -493,7 +562,7 @@
   </div>
 
   <!-- ========================================== -->
-  <!-- JAVASCRIPT LOGIC V2                        -->
+  <!-- JAVASCRIPT LOGIC V3 (AUTH + SETTINGS)      -->
   <!-- ========================================== -->
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbw7jNJfVv2-FPXn9703TVCCsB6zukYZGqOyUmwR1RktBe3pcBgMedrOboZ_VCUp3Zup/exec";
@@ -550,35 +619,34 @@
     let activeDay = getTodayDayName();
     let selectedCourse = null;
     let selectedPresId = null;
-    let isInitialLoading = false;
+    let authMode = "login"; // "login" | "register"
 
-    let state = JSON.parse(localStorage.getItem("mahad_tracker_v2_final")) || {
-      nama: "Farouq Maulana",
+    let state = JSON.parse(localStorage.getItem("mahad_tracker_v3_auth")) || {
+      isLoggedIn: false,
+      nama: "",
       kelas: "IV A",
-      onboarded: false,
-      onboardedAt: Date.now(),
+      loggedInAt: Date.now(),
       darkMode: false,
       maxBolos: 4,
       leadMinutes: 60,
       doubleAlarm: true,
-      mutedCourses: {}, // { [id_makul]: true }
+      mutedCourses: {},
       jadwalByDay: JADWAL_FALLBACK,
       stats: { hadir: 0, izin: 0, alpa: 0 },
-      todayLog: {}, // { [id_makul]: { status, ringkasan } }
+      todayLog: {},
       todayLogDate: getTodayISO(),
       history: [],
       peerCounts: {},
       presentations: []
     };
 
-    // Reset log harian lokal jika sudah berganti hari
     if (state.todayLogDate !== getTodayISO()) {
       state.todayLog = {};
       state.todayLogDate = getTodayISO();
     }
 
     function saveLocalState() {
-      localStorage.setItem("mahad_tracker_v2_final", JSON.stringify(state));
+      localStorage.setItem("mahad_tracker_v3_auth", JSON.stringify(state));
       updateHeaderUI();
       updateStatsUI();
       renderPresentations();
@@ -610,21 +678,21 @@
 
     async function init() {
       applyDarkMode();
-      if (!state.onboarded) {
-        openOnboarding(true);
+
+      if (!state.isLoggedIn) {
+        openAuthModal();
+        lucide.createIcons();
+        return;
       }
+
       updateHeaderUI();
       updateStatsUI();
       updatePresMakulDropdown();
       renderDayTabs();
 
-      if (state.onboarded) {
-        isInitialLoading = true;
-        renderSkeletons();
-        await syncWithServer(false);
-        isInitialLoading = false;
-        await checkAutoBolos();
-      }
+      renderSkeletons();
+      await syncWithServer(false);
+      await checkAutoBolos();
 
       renderPresentations();
       renderSchedule();
@@ -632,12 +700,190 @@
     }
 
     // ==========================================
-    // SKELETON SHIMMER LOADING
+    // AUTHENTICATION: SIGN IN & LOG IN
+    // ==========================================
+    function openAuthModal() {
+      const modal = document.getElementById("authModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      switchAuthMode("login");
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById("authModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      const tabLogin = document.getElementById("tabLoginBtn");
+      const tabReg = document.getElementById("tabRegisterBtn");
+      const title = document.getElementById("authTitle");
+      const subtitle = document.getElementById("authSubtitle");
+      const btnText = document.getElementById("authSubmitText");
+
+      if (mode === "login") {
+        tabLogin.className = "py-2.5 rounded-xl text-xs font-extrabold transition bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs";
+        tabReg.className = "py-2.5 rounded-xl text-xs font-bold transition text-slate-500 dark:text-slate-400";
+        title.textContent = "Selamat Datang Kembali";
+        subtitle.textContent = "Masuk dengan nama, kelas, dan password untuk memuat rekap presensimu.";
+        btnText.textContent = "Masuk Sekarang";
+      } else {
+        tabReg.className = "py-2.5 rounded-xl text-xs font-extrabold transition bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs";
+        tabLogin.className = "py-2.5 rounded-xl text-xs font-bold transition text-slate-500 dark:text-slate-400";
+        title.textContent = "Buat Akun Santri";
+        subtitle.textContent = "Daftarkan nama, kelas, dan password baru untuk mulai tracking kehadiran.";
+        btnText.textContent = "Daftar & Masuk";
+      }
+      lucide.createIcons();
+    }
+
+    function toggleAuthPassword() {
+      const input = document.getElementById("authPassword");
+      const icon = document.getElementById("authEyeIcon");
+      if (input.type === "password") {
+        input.type = "text";
+        icon.setAttribute("data-lucide", "eye-off");
+      } else {
+        input.type = "password";
+        icon.setAttribute("data-lucide", "eye");
+      }
+      lucide.createIcons();
+    }
+
+    async function submitAuth() {
+      const nama = document.getElementById("authNama").value.trim();
+      const kelas = document.getElementById("authKelas").value;
+      const password = document.getElementById("authPassword").value.trim();
+
+      if (!nama || !password) {
+        showToast("Nama lengkap dan password wajib diisi!");
+        return;
+      }
+
+      const btn = document.getElementById("authSubmitBtn");
+      const btnText = document.getElementById("authSubmitText");
+      const originalText = btnText.textContent;
+      btn.disabled = true;
+      btn.classList.add("opacity-70");
+      btnText.textContent = "Menghubungkan...";
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: authMode,
+            nama,
+            kelas,
+            password
+          })
+        });
+        const data = await res.json();
+
+        if (data.status === "error") {
+          showToast(data.message);
+          return;
+        }
+
+        if (data.status === "success" && data.user) {
+          state.isLoggedIn = true;
+          state.nama = data.user.nama;
+          state.kelas = data.user.kelas;
+          state.maxBolos = data.user.maxBolos || 4;
+          state.leadMinutes = data.user.leadMinutes || 60;
+          state.doubleAlarm = data.user.doubleAlarm !== false;
+          state.loggedInAt = Date.now();
+
+          saveLocalState();
+          closeAuthModal();
+          showToast(authMode === "register" ? "Akun berhasil dibuat!" : `Selamat datang, ${state.nama.split(" ")[0]}!`);
+
+          renderDayTabs();
+          renderSkeletons();
+          await syncWithServer(false);
+          await checkAutoBolos();
+        }
+      } catch (err) {
+        showToast("Gagal terhubung ke server. Periksa koneksi internet.");
+      } finally {
+        btn.disabled = false;
+        btn.classList.remove("opacity-70");
+        btnText.textContent = originalText;
+      }
+    }
+
+    function logoutUser() {
+      state.isLoggedIn = false;
+      state.stats = { hadir: 0, izin: 0, alpa: 0 };
+      state.todayLog = {};
+      state.history = [];
+      state.presentations = [];
+      localStorage.setItem("mahad_tracker_v3_auth", JSON.stringify(state));
+
+      closeSettingsModal();
+      document.getElementById("authPassword").value = "";
+      openAuthModal();
+      showToast("Berhasil keluar dari akun.");
+    }
+
+    // ==========================================
+    // PENGATURAN MODAL (WAKTU & MAKS BOLOS)
+    // ==========================================
+    function setLeadMinutes(mins) {
+      document.getElementById("inputLeadMinutes").value = mins;
+    }
+
+    function openSettingsModal() {
+      document.getElementById("settingsUserName").textContent = state.nama;
+      document.getElementById("settingsUserKelas").textContent = `Kelas ${state.kelas}`;
+      document.getElementById("inputMaxBolos").value = state.maxBolos || 4;
+      document.getElementById("inputLeadMinutes").value = state.leadMinutes || 60;
+      document.getElementById("inputDoubleAlarm").checked = state.doubleAlarm !== false;
+
+      const modal = document.getElementById("settingsModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      lucide.createIcons();
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById("settingsModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    async function saveSettings() {
+      const maxBolosVal = Math.max(1, Number(document.getElementById("inputMaxBolos").value) || 4);
+      const leadMinsVal = Math.max(5, Number(document.getElementById("inputLeadMinutes").value) || 60);
+      const doubleAlarmVal = document.getElementById("inputDoubleAlarm").checked;
+
+      state.maxBolos = maxBolosVal;
+      state.leadMinutes = leadMinsVal;
+      state.doubleAlarm = doubleAlarmVal;
+
+      saveLocalState();
+      scheduleNativeAlarms();
+      closeSettingsModal();
+      showToast("Pengaturan berhasil disimpan!");
+
+      await postToServer({
+        action: "update_settings",
+        nama: state.nama,
+        kelas: state.kelas,
+        maxBolos: maxBolosVal,
+        leadMinutes: leadMinsVal,
+        doubleAlarm: doubleAlarmVal
+      });
+    }
+
+    // ==========================================
+    // SKELETON & SINKRONISASI SERVER
     // ==========================================
     function renderSkeletons() {
-      document.getElementById("presentationContainer").innerHTML = `
-        <div class="h-24 rounded-3xl skeleton"></div>
-      `;
+      document.getElementById("presentationContainer").innerHTML = `<div class="h-24 rounded-3xl skeleton"></div>`;
       document.getElementById("scheduleContainer").innerHTML = `
         <div class="h-24 rounded-3xl skeleton"></div>
         <div class="h-24 rounded-3xl skeleton"></div>
@@ -645,9 +891,6 @@
       `;
     }
 
-    // ==========================================
-    // SINKRONISASI SERVER (GOOGLE APPS SCRIPT)
-    // ==========================================
     function setSyncing(isLoading) {
       const el = document.getElementById("syncIndicator");
       if (isLoading) {
@@ -660,6 +903,7 @@
     }
 
     async function syncWithServer(showSuccessToast = false) {
+      if (!state.isLoggedIn) return;
       setSyncing(true);
       try {
         const url = `${API_URL}?nama=${encodeURIComponent(state.nama)}&kelas=${encodeURIComponent(state.kelas)}`;
@@ -687,15 +931,10 @@
           saveLocalState();
           scheduleNativeAlarms();
 
-          if (showSuccessToast) {
-            showToast("Data berhasil disinkronkan!");
-          }
+          if (showSuccessToast) showToast("Data berhasil disinkronkan!");
         }
       } catch (err) {
-        console.warn("Mode offline:", err);
-        if (showSuccessToast) {
-          showToast("Offline: Menampilkan data tersimpan");
-        }
+        if (showSuccessToast) showToast("Offline: Menampilkan data tersimpan");
       } finally {
         setSyncing(false);
         renderPresentations();
@@ -717,10 +956,10 @@
     }
 
     // ==========================================
-    // AUTO-BOLOS JIKA SESI TERLEWAT TANPA PRESENSI
+    // AUTO-BOLOS & KUNCI JADWAL ANTI-CHEAT
     // ==========================================
     async function checkAutoBolos() {
-      if (!state.onboarded) return;
+      if (!state.isLoggedIn) return;
       const todayName = DAY_INDEX_TO_NAME[new Date().getDay()];
       const todayCourses = state.jadwalByDay[todayName] || [];
       const now = new Date();
@@ -729,19 +968,18 @@
       let autoCount = 0;
 
       for (const course of todayCourses) {
-        if (state.mutedCourses[course.id]) continue; // Dilewati jika sakelar makul dimatikan (dosen kosong)
-        if (state.todayLog[course.id]) continue; // Sudah ada status Hadir/Izin/Alpa
+        if (state.mutedCourses[course.id]) continue;
+        if (state.todayLog[course.id]) continue;
 
         const [, endStr] = course.jam.split("-").map(s => s.trim());
         if (!endStr) continue;
         const [eh, em] = endStr.split(":").map(Number);
         const endMins = eh * 60 + em;
 
-        // Pastikan waktu selesai makul terjadi SETELAH user mendaftar hari ini (mencegah penalti retroaktif)
         const courseEndTimestamp = new Date();
         courseEndTimestamp.setHours(eh, em, 0, 0);
 
-        if (nowMins > endMins && courseEndTimestamp.getTime() > (state.onboardedAt || 0)) {
+        if (nowMins > endMins && courseEndTimestamp.getTime() > (state.loggedInAt || 0)) {
           state.todayLog[course.id] = {
             status: "Alpa",
             ringkasan: "Otomatis tercatat Bolos (melewati jam kuliah)"
@@ -773,9 +1011,6 @@
       }
     }
 
-    // ==========================================
-    // VALIDASI KUNCI JADWAL ANTI-TITIP ABSEN
-    // ==========================================
     function checkHadirEligibility(course, dayName) {
       const realToday = DAY_INDEX_TO_NAME[new Date().getDay()];
       if (dayName !== realToday) {
@@ -795,7 +1030,6 @@
         const startMins = sh * 60 + sm;
         const endMins = eh * 60 + em;
 
-        // Toleransi buka 15 menit sebelum jam masuk sampai jam selesai makul
         if (nowMins < startMins - 15) {
           return {
             allowed: false,
@@ -841,19 +1075,17 @@
         let notifId = 100;
         const leadMins = Number(state.leadMinutes) || 60;
 
-        // 1. Custom Alarm Mingguan per Makul
         Object.keys(state.jadwalByDay).forEach(hari => {
           const weekday = HARI_TO_CAPACITOR_WEEKDAY[hari];
           if (!weekday) return;
 
           (state.jadwalByDay[hari] || []).forEach(course => {
-            if (state.mutedCourses[course.id]) return; // Skip makul yang dimatikan
+            if (state.mutedCourses[course.id]) return;
 
             const startPart = course.jam.split("-")[0].trim();
             const [hh, mm] = startPart.split(":").map(Number);
             if (isNaN(hh) || isNaN(mm)) return;
 
-            // Alarm Utama (Custom Lead Minutes)
             let m1 = (hh * 60 + mm) - leadMins;
             if (m1 < 0) m1 += 1440;
             notifications.push({
@@ -863,7 +1095,6 @@
               schedule: { on: { weekday, hour: Math.floor(m1 / 60), minute: m1 % 60 }, allowWhileIdle: true }
             });
 
-            // Double Alarm (Last Call 10 menit sebelum masuk)
             if (state.doubleAlarm && leadMins > 15) {
               let m2 = (hh * 60 + mm) - 10;
               if (m2 < 0) m2 += 1440;
@@ -877,7 +1108,6 @@
           });
         });
 
-        // 2. Custom Multi-Day & Custom-Hour Alarm Presentasi
         state.presentations.filter(p => !p.done).forEach(pres => {
           const daysBeforeList = pres.daysBefore || [1];
           const [ah, am] = (pres.alarmTime || "21:00").split(":").map(Number);
@@ -911,7 +1141,7 @@
     // UI RENDERERS
     // ==========================================
     function updateHeaderUI() {
-      const firstName = state.nama.split(" ")[0];
+      const firstName = state.nama ? state.nama.split(" ")[0] : "Santri";
       document.getElementById("greetingName").textContent = `Halo, ${firstName} 👋`;
       document.getElementById("badgeKelas").textContent = state.kelas;
       document.getElementById("alarmSummaryLabel").textContent =
@@ -929,7 +1159,6 @@
       document.getElementById("statPercent").textContent = `${percent}%`;
       document.getElementById("progressRing").setAttribute("stroke-dasharray", `${percent}, 100`);
 
-      // Update Kuota Nyawa Bolos
       const maxB = Number(state.maxBolos) || 4;
       const sisa = Math.max(0, maxB - alpa);
       const pctSisa = Math.round((sisa / maxB) * 100);
@@ -1288,7 +1517,6 @@
 
               <div class="flex items-center gap-2">
                 ${badgeHTML}
-                <!-- Toggle Alarm per Makul -->
                 <button onclick="toggleCourseMute(event, '${item.id}', '${item.makul}')" title="Aktif/Nonaktifkan Alarm Makul"
                   class="w-7 h-7 rounded-full flex items-center justify-center transition ${
                     isMuted
@@ -1424,7 +1652,7 @@
     }
 
     // ==========================================
-    // HISTORY MODAL (TAP-TO-INSPECT)
+    // HISTORY MODAL
     // ==========================================
     function openHistoryModal() {
       const container = document.getElementById("historyListContainer");
@@ -1466,69 +1694,6 @@
       const modal = document.getElementById("historyModal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
-    }
-
-    // ==========================================
-    // SETTINGS / ONBOARDING & CUSTOM ALARM
-    // ==========================================
-    function setLeadMinutes(mins) {
-      document.getElementById("inputLeadMinutes").value = mins;
-    }
-
-    function openOnboarding(isFirstTime = false) {
-      document.getElementById("inputNama").value = state.nama;
-      document.getElementById("inputKelas").value = state.kelas;
-      document.getElementById("inputMaxBolos").value = state.maxBolos || 4;
-      document.getElementById("inputLeadMinutes").value = state.leadMinutes || 60;
-      document.getElementById("inputDoubleAlarm").checked = state.doubleAlarm !== false;
-
-      const closeBtn = document.getElementById("btnCloseOnboarding");
-      if (state.onboarded && !isFirstTime) {
-        closeBtn.classList.remove("hidden");
-        closeBtn.classList.add("flex");
-      } else {
-        closeBtn.classList.add("hidden");
-      }
-
-      const modal = document.getElementById("onboardingModal");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      lucide.createIcons();
-    }
-
-    function closeOnboarding() {
-      const modal = document.getElementById("onboardingModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
-
-    async function saveProfile() {
-      const namaVal = document.getElementById("inputNama").value.trim();
-      const kelasVal = document.getElementById("inputKelas").value;
-      const maxBolosVal = Math.max(1, Number(document.getElementById("inputMaxBolos").value) || 4);
-      const leadMinsVal = Math.max(5, Number(document.getElementById("inputLeadMinutes").value) || 60);
-      const doubleAlarmVal = document.getElementById("inputDoubleAlarm").checked;
-
-      if (!namaVal) {
-        showToast("Nama lengkap wajib diisi!");
-        return;
-      }
-
-      if (!state.onboarded) {
-        state.onboardedAt = Date.now();
-      }
-
-      state.nama = namaVal;
-      state.kelas = kelasVal;
-      state.maxBolos = maxBolosVal;
-      state.leadMinutes = leadMinsVal;
-      state.doubleAlarm = doubleAlarmVal;
-      state.onboarded = true;
-
-      saveLocalState();
-      closeOnboarding();
-      await syncWithServer(true);
-      await checkAutoBolos();
     }
 
     function showToast(msg) {
