@@ -35,10 +35,6 @@
   <style>
     :root {
       --bg-obsidian: #040806;
-      --tg-glass: rgba(18, 28, 23, 0.64);
-      --tg-glass-elevated: rgba(24, 36, 30, 0.82);
-      --tg-border: rgba(255, 255, 255, 0.09);
-      --tg-specular: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     * {
@@ -58,50 +54,67 @@
 
     /* Telegram iOS Liquid Glass Surfaces */
     .tg-glass {
-      background: var(--tg-glass);
+      background: rgba(14, 22, 18, 0.78);
       backdrop-filter: blur(24px) saturate(180%);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border: 1px solid var(--tg-border);
-      box-shadow: var(--tg-specular), 0 8px 24px rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11), 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
     .tg-glass-strong {
-      background: var(--tg-glass-elevated);
-      backdrop-filter: blur(32px) saturate(200%);
-      -webkit-backdrop-filter: blur(32px) saturate(200%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 16px 40px rgba(0, 0, 0, 0.65);
+      background: rgba(13, 21, 17, 0.95);
+      backdrop-filter: blur(36px) saturate(200%);
+      -webkit-backdrop-filter: blur(36px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 20px 48px rgba(0, 0, 0, 0.8);
     }
 
     .tg-pill {
-      background: rgba(24, 36, 30, 0.72);
-      backdrop-filter: blur(22px) saturate(190%);
-      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      background: rgba(18, 28, 23, 0.86);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
       border: 1px solid rgba(255, 255, 255, 0.11);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 16px rgba(0, 0, 0, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 16px rgba(0, 0, 0, 0.4);
     }
 
     .tg-dock {
-      background: rgba(16, 24, 20, 0.80);
-      backdrop-filter: blur(30px) saturate(210%);
-      -webkit-backdrop-filter: blur(30px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 14px 36px rgba(0, 0, 0, 0.72);
+      background: rgba(14, 22, 18, 0.90);
+      backdrop-filter: blur(32px) saturate(210%);
+      -webkit-backdrop-filter: blur(32px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 14px 36px rgba(0, 0, 0, 0.78);
     }
 
-    .tg-active-tab {
-      background: rgba(255, 255, 255, 0.10);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    /* Lensa Kaca Geser Ala Telegram iOS */
+    .tg-dock-slider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 25%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
     }
 
-    /* Telegram Bot Inline Button Style */
+    .tg-dock-slider.dragging {
+      transition: none;
+      background: linear-gradient(180deg, rgba(34, 197, 94, 0.24) 0%, rgba(255, 255, 255, 0.09) 100%);
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+
     .tg-inline-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      background: rgba(20, 31, 25, 0.95);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 8px 20px rgba(0, 0, 0, 0.55);
     }
     .tg-inline-btn:active {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(30, 46, 38, 0.98);
     }
 
     .safe-top {
@@ -153,7 +166,7 @@
 
   <div id="app" class="max-w-[480px] mx-auto min-h-screen relative overflow-x-hidden shadow-2xl flex flex-col justify-between pb-28">
     
-    <!-- Ambient Emerald Mesh Glow (Mengikuti Background Logo APK) -->
+    <!-- Ambient Emerald Mesh Glow -->
     <div class="fixed inset-0 max-w-[480px] mx-auto pointer-events-none overflow-hidden z-0">
       <div class="absolute -top-28 -left-24 w-96 h-96 rounded-full bg-[#0A6836]/30 blur-[95px]"></div>
       <div class="absolute top-1/3 -right-28 w-80 h-80 rounded-full bg-[#15803D]/22 blur-[100px]"></div>
@@ -161,11 +174,10 @@
     </div>
 
     <!-- Main Content Wrapper -->
-    <div class="relative z-10 px-4 safe-top">
+    <div id="mainContentWrapper" class="relative z-10 px-4 safe-top">
       
       <!-- Telegram iOS Floating Glass Top Navigation Bar -->
       <header class="flex items-center justify-between gap-2 mb-5">
-        <!-- Left Floating Pill: Avatar & Nama -->
         <button onclick="switchMainTab('akun')" class="tg-pill rounded-full py-1.5 pl-1.5 pr-3.5 flex items-center gap-2.5 min-w-0 active:scale-[0.98] transition">
           <div id="headerAvatarBox" class="w-8 h-8 rounded-full bg-[#0A6836] text-white flex items-center justify-center text-xs font-semibold overflow-hidden shrink-0">
             FM
@@ -179,10 +191,9 @@
           </div>
         </button>
 
-        <!-- Center/Right Floating Controls -->
         <div class="flex items-center gap-2 shrink-0">
           <div class="tg-pill rounded-full px-3 py-2 flex items-center gap-1.5">
-            <img src="logo-mahad.png" onerror="this.style.display='none'" alt="Logo" class="w-4 h-4 rounded-full object-contain" />
+            <img src="logo-mahad.png" onerror="this.style.display='none'" alt="Logo" class="w-4 h-4 rounded-full object-cover" />
             <span id="badgeKelas" class="text-[12px] font-semibold text-white">IV A</span>
           </div>
 
@@ -197,7 +208,6 @@
       <!-- ========================================================= -->
       <main id="view-beranda" class="space-y-4">
         
-        <!-- Pinned Class Announcement (Ala Pinned Message Telegram) -->
         <div id="classNoticeBanner" class="hidden tg-glass rounded-2xl px-3.5 py-3 border-l-2 border-l-emerald-500">
           <div class="flex items-center justify-between gap-2.5">
             <div class="min-w-0">
@@ -213,7 +223,6 @@
           </div>
         </div>
 
-        <!-- Compact Status Strip + Story Trigger -->
         <div class="tg-glass rounded-2xl px-4 py-3 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <div class="text-left">
@@ -230,7 +239,6 @@
           </button>
         </div>
 
-        <!-- Section: Pengingat Presentasi -->
         <section>
           <div class="flex items-center justify-between px-1 mb-2">
             <div class="flex items-center gap-2">
@@ -252,24 +260,20 @@
           <div id="presentationContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.07]"></div>
         </section>
 
-        <!-- Section: Jadwal Kuliah (Telegram Obrolan List Style) -->
         <section>
           <div class="flex items-center justify-between px-1 mb-2">
             <h3 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-400">Jadwal Kuliah</h3>
             <span id="activeDayLabel" class="text-[11px] font-medium text-emerald-400">Hari Ini</span>
           </div>
 
-          <!-- Horizontal Day Pills -->
           <div id="dayTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2.5"></div>
-
-          <!-- Telegram-style List Container -->
           <div id="scheduleContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.07]"></div>
         </section>
 
       </main>
 
       <!-- ========================================================= -->
-      <!-- VIEW 2: SANTRI TERAJIN (LEADERBOARD ALA TELEGRAM CONTACTS)  -->
+      <!-- VIEW 2: SANTRI TERAJIN                                    -->
       <!-- ========================================================= -->
       <main id="view-terajin" class="hidden space-y-4">
         
@@ -294,10 +298,7 @@
           </div>
         </div>
 
-        <!-- Top 3 Podium -->
         <div id="leaderboardPodium" class="grid grid-cols-3 gap-2 items-end"></div>
-
-        <!-- Full Ranked List (Telegram Chat List Style) -->
         <div id="leaderboardList" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.07]"></div>
 
       </main>
@@ -307,7 +308,6 @@
       <!-- ========================================================= -->
       <main id="view-rekap" class="hidden space-y-4">
         
-        <!-- Summary Card -->
         <section class="tg-glass rounded-2xl p-4">
           <div class="flex items-center justify-between mb-3.5">
             <div>
@@ -323,7 +323,6 @@
             </button>
           </div>
 
-          <!-- Quota Bar -->
           <div class="bg-black/30 rounded-xl p-3 mb-3.5 border border-white/[0.06]">
             <div class="flex items-center justify-between text-[11px] mb-1.5">
               <span class="font-medium text-zinc-300">Kuota Nyawa Bolos</span>
@@ -334,7 +333,6 @@
             </div>
           </div>
 
-          <!-- 3 Counters -->
           <div class="grid grid-cols-3 divide-x divide-white/[0.08] bg-black/25 rounded-xl py-2.5 text-center border border-white/[0.06]">
             <div>
               <p class="text-[11px] text-zinc-400">Hadir</p>
@@ -351,7 +349,6 @@
           </div>
         </section>
 
-        <!-- Grafik Kehadiran -->
         <section class="tg-glass rounded-2xl p-4">
           <div class="flex items-center justify-between mb-3">
             <div>
@@ -373,7 +370,6 @@
           </div>
         </section>
 
-        <!-- Riwayat & Catatan Materi -->
         <section>
           <div class="flex items-center justify-between px-1 mb-2">
             <h3 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-400">Riwayat & Catatan Materi</h3>
@@ -388,13 +384,12 @@
       </main>
 
       <!-- ========================================================= -->
-      <!-- VIEW 4: AKUN & PENGATURAN (TELEGRAM SETTINGS STYLE)       -->
+      <!-- VIEW 4: AKUN & PENGATURAN                                 -->
       <!-- ========================================================= -->
       <main id="view-akun" class="hidden space-y-4">
         
         <input type="file" id="avatarFileInput" accept="image/*" class="hidden" onchange="handleAvatarFileChange(event)" />
 
-        <!-- Telegram Profile Header -->
         <div class="flex flex-col items-center text-center pt-2 pb-1">
           <div onclick="triggerAvatarPicker()" class="cursor-pointer relative mb-3">
             <div id="profileAvatarBox" class="w-20 h-20 rounded-full bg-[#0A6836] border-2 border-white/15 text-white flex items-center justify-center text-2xl font-semibold overflow-hidden shadow-lg">
@@ -419,7 +414,6 @@
           </div>
         </div>
 
-        <!-- Panel Ketua Kelas -->
         <div id="ketuaControlCard" class="hidden tg-glass rounded-2xl p-4 border-l-2 border-l-emerald-500">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Kontrol Ketua Kelas</p>
           <p class="text-[12px] text-zinc-300 mb-3">Kirim pengumuman ke kelas atau tugaskan jadwal presentasi ke santri tertentu.</p>
@@ -435,7 +429,6 @@
           </div>
         </div>
 
-        <!-- Telegram Grouped Settings List -->
         <div>
           <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 px-1 mb-1.5">Pengaturan Presensi & Alarm</p>
           <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.07]">
@@ -471,20 +464,18 @@
           </button>
         </div>
 
-        <!-- 12 Tingkatan Streak -->
         <div>
           <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 px-1 mb-1.5">12 Tingkatan Streak</p>
           <div id="tiersListContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.07]"></div>
         </div>
 
-        <!-- Log Out -->
         <button onclick="logoutUser()" class="w-full py-3 tg-glass rounded-2xl text-rose-400 font-semibold text-[13px] flex items-center justify-center gap-1.5 active:scale-[0.99] transition">
           <i data-lucide="log-out" class="w-4 h-4"></i>
           Keluar Akun
         </button>
 
-        <div class="flex flex-col items-center justify-center pt-2 pb-4 opacity-60">
-          <img src="logo-mahad.png" onerror="this.style.display='none'" alt="Logo" class="w-7 h-7 object-contain mb-1" />
+        <div class="flex flex-col items-center justify-center pt-2 pb-4 opacity-85">
+          <img src="logo-mahad.png" onerror="this.style.display='none'" alt="Logo" class="w-9 h-9 rounded-full object-cover border border-white/15 mb-1.5" />
           <p class="text-[11px] text-zinc-400">Ma'had Aly Al-Iman Bulus Purworejo</p>
         </div>
       </main>
@@ -492,27 +483,29 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- TELEGRAM iOS FLOATING LIQUID GLASS TAB BAR                -->
+    <!-- TELEGRAM iOS FLOATING LIQUID GLASS TAB BAR (GESER KACA)   -->
     <!-- ========================================================= -->
-    <div class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto z-30 px-5 pb-4 pointer-events-none">
-      <nav id="bottomNavBar" class="tg-dock rounded-full p-1.5 pointer-events-auto">
-        <div class="grid grid-cols-4 gap-1">
-          <button onclick="switchMainTab('beranda')" id="nav-beranda" class="tg-active-tab flex flex-col items-center justify-center py-1.5 rounded-full text-emerald-400 transition active:scale-95 relative">
+    <div id="bottomNavWrapper" class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto z-30 px-5 pb-4 pointer-events-none">
+      <nav id="bottomNavBar" class="tg-dock rounded-full p-1.5 pointer-events-auto select-none touch-pan-y">
+        <div id="dockTrack" class="relative grid grid-cols-4">
+          <div id="dockGlassSlider" class="tg-dock-slider"></div>
+
+          <button onclick="switchMainTab('beranda')" id="nav-beranda" class="relative z-10 flex flex-col items-center justify-center py-1.5 rounded-full text-emerald-400 transition-colors">
             <i data-lucide="message-circle" class="w-5 h-5"></i>
             <span class="text-[10px] font-semibold mt-0.5">Beranda</span>
           </button>
 
-          <button onclick="switchMainTab('terajin')" id="nav-terajin" class="flex flex-col items-center justify-center py-1.5 rounded-full text-zinc-400 hover:text-zinc-200 transition active:scale-95">
+          <button onclick="switchMainTab('terajin')" id="nav-terajin" class="relative z-10 flex flex-col items-center justify-center py-1.5 rounded-full text-zinc-400 transition-colors">
             <i data-lucide="trophy" class="w-5 h-5"></i>
             <span class="text-[10px] font-medium mt-0.5">Terajin</span>
           </button>
 
-          <button onclick="switchMainTab('rekap')" id="nav-rekap" class="flex flex-col items-center justify-center py-1.5 rounded-full text-zinc-400 hover:text-zinc-200 transition active:scale-95">
+          <button onclick="switchMainTab('rekap')" id="nav-rekap" class="relative z-10 flex flex-col items-center justify-center py-1.5 rounded-full text-zinc-400 transition-colors">
             <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
             <span class="text-[10px] font-medium mt-0.5">Rekap</span>
           </button>
 
-          <button onclick="switchMainTab('akun')" id="nav-akun" class="flex flex-col items-center justify-center py-1.5 rounded-full text-zinc-400 hover:text-zinc-200 transition active:scale-95">
+          <button onclick="switchMainTab('akun')" id="nav-akun" class="relative z-10 flex flex-col items-center justify-center py-1.5 rounded-full text-zinc-400 transition-colors">
             <i data-lucide="settings" class="w-5 h-5"></i>
             <span class="text-[10px] font-medium mt-0.5">Akun</span>
           </button>
@@ -523,12 +516,12 @@
     <!-- ========================================== -->
     <!-- HALAMAN PERTAMA: SIGN IN & LOG IN SCREEN    -->
     <!-- ========================================== -->
-    <div id="authModal" class="fixed inset-0 max-w-[480px] mx-auto bg-[#040806] z-50 hidden flex-col justify-between p-6 safe-top safe-bottom overflow-y-auto">
+    <div id="authModal" class="fixed inset-0 w-full max-w-[480px] mx-auto bg-[#040806] z-50 hidden flex-col justify-between p-6 safe-top safe-bottom overflow-y-auto">
       <div class="relative z-10">
         <div class="flex flex-col items-center text-center mt-4 mb-7">
-          <div class="w-16 h-16 rounded-2xl tg-glass p-2 flex items-center justify-center mb-3">
-            <img src="logo-mahad.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" alt="Logo Ma'had Aly" class="w-full h-full object-contain" />
-            <div class="hidden w-full h-full rounded-xl bg-[#0A6836] text-white items-center justify-center">
+          <div class="w-16 h-16 rounded-full tg-glass p-1 overflow-hidden flex items-center justify-center mb-3">
+            <img src="logo-mahad.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" alt="Logo Ma'had Aly" class="w-full h-full rounded-full object-cover" />
+            <div class="hidden w-full h-full rounded-full bg-[#0A6836] text-white items-center justify-center">
               <i data-lucide="graduation-cap" class="w-7 h-7"></i>
             </div>
           </div>
@@ -595,7 +588,7 @@
     <!-- ========================================== -->
     <!-- MODAL PENGUMUMAN KELAS (KHUSUS KETUA)      -->
     <!-- ========================================== -->
-    <div id="noticeModal" class="fixed inset-0 max-w-[480px] mx-auto bg-black/65 backdrop-blur-md z-50 hidden flex-col justify-center p-5">
+    <div id="noticeModal" class="fixed inset-0 max-w-[480px] mx-auto bg-black/75 backdrop-blur-md z-50 hidden flex-col justify-center p-5">
       <div class="tg-glass-strong rounded-3xl p-5">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-[15px] font-semibold text-white">Pengumuman Kelas</h3>
@@ -605,7 +598,7 @@
         </div>
 
         <textarea id="inputClassNotice" rows="3" placeholder="Tulis pesan untuk disematkan di beranda kelas..."
-          class="w-full px-3.5 py-2.5 rounded-2xl bg-black/35 border border-white/10 text-[13px] text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500 mb-3.5"></textarea>
+          class="w-full px-3.5 py-2.5 rounded-2xl bg-black/45 border border-white/10 text-[13px] text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500 mb-3.5"></textarea>
 
         <div class="grid grid-cols-2 gap-2">
           <button onclick="saveClassNotice(true)" class="tg-inline-btn py-2.5 rounded-xl text-[12px] font-medium text-rose-400 transition">
@@ -721,12 +714,11 @@
     <!-- ========================================== -->
     <!-- TELEGRAM BOT INLINE-STYLE PRESENSI SHEET   -->
     <!-- ========================================== -->
-    <div id="bottomSheetBackdrop" onclick="closeBottomSheet()" class="fixed inset-0 bg-black/55 backdrop-blur-xs z-40 hidden transition-opacity"></div>
+    <div id="bottomSheetBackdrop" onclick="closeBottomSheet()" class="fixed inset-0 bg-black/75 backdrop-blur-md z-40 hidden transition-opacity"></div>
     
-    <div id="bottomSheet" class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto z-50 hidden px-3 pb-3">
+    <div id="bottomSheet" class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto z-50 hidden px-3 pb-4">
       <div class="animate-slide-up space-y-2">
         
-        <!-- Message Bubble Detail Makul -->
         <div class="tg-glass-strong rounded-3xl p-4">
           <div class="flex items-center justify-between mb-2">
             <span id="sheetStatusPill" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-400">
@@ -743,7 +735,7 @@
 
           <div id="ringkasanBox">
             <textarea id="inputRingkasan" rows="2" placeholder="Tulis ringkasan materi hari ini (min. 10 karakter)..."
-              class="w-full px-3.5 py-2.5 rounded-2xl bg-black/35 border border-white/10 text-[13px] text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500 transition"></textarea>
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-black/45 border border-white/10 text-[13px] text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-500 transition"></textarea>
           </div>
 
           <div id="lockNoticeBox" class="hidden bg-white/[0.04] border border-white/10 rounded-2xl p-3 mt-1">
@@ -757,7 +749,6 @@
           </div>
         </div>
 
-        <!-- Telegram Bot Inline Keyboard Buttons -->
         <div id="attendanceActionButtons" class="space-y-1.5">
           <button id="btnHadir" onclick="recordAttendance('Hadir')" class="w-full py-3.5 px-4 bg-[#16A34A] hover:bg-[#15803D] active:scale-[0.99] text-white font-semibold text-[13px] rounded-2xl flex items-center justify-center gap-2 transition">
             <i data-lucide="check-circle-2" class="w-4 h-4"></i>
@@ -783,9 +774,9 @@
     <!-- ========================================== -->
     <!-- BOTTOM SHEET DETAIL & CHECKLIST PRESENTASI -->
     <!-- ========================================== -->
-    <div id="presDetailBackdrop" onclick="closePresDetail()" class="fixed inset-0 bg-black/55 backdrop-blur-xs z-40 hidden"></div>
+    <div id="presDetailBackdrop" onclick="closePresDetail()" class="fixed inset-0 bg-black/75 backdrop-blur-md z-40 hidden"></div>
 
-    <div id="presDetailSheet" class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto z-50 hidden px-3 pb-3">
+    <div id="presDetailSheet" class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto z-50 hidden px-3 pb-4">
       <div class="animate-slide-up space-y-2">
         <div class="tg-glass-strong rounded-3xl p-4 max-h-[75vh] overflow-y-auto">
           <div class="flex items-center justify-between mb-2">
@@ -841,7 +832,6 @@
         </div>
 
         <div class="space-y-3.5">
-          <!-- Panel Khusus Ketua Kelas: Pilih Santri Tertentu -->
           <div id="presAssignStudentBox" class="hidden tg-glass rounded-2xl p-3.5 space-y-2.5 border-l-2 border-l-emerald-500">
             <label class="flex items-center justify-between cursor-pointer">
               <div>
@@ -983,6 +973,7 @@
     const HARI_LIST = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Sabtu"];
     const DAY_INDEX_TO_NAME = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
     const HARI_TO_CAPACITOR_WEEKDAY = { "Ahad": 1, "Senin": 2, "Selasa": 3, "Rabu": 4, "Kamis": 5, "Jumat": 6, "Sabtu": 7 };
+    const MAIN_TABS = ["beranda", "terajin", "rekap", "akun"];
 
     function getTodayDayName() {
       const today = DAY_INDEX_TO_NAME[new Date().getDay()];
@@ -1090,24 +1081,42 @@
     }
 
     // ==========================================
-    // TELEGRAM FLOATING DOCK NAVIGATION
+    // TELEGRAM FLOATING DOCK & SWIPE GESTURES
     // ==========================================
-    function switchMainTab(tabName) {
-      activeMainTab = tabName;
-      const tabs = ["beranda", "terajin", "rekap", "akun"];
-      tabs.forEach(t => {
-        const viewEl = document.getElementById(`view-${t}`);
+    function updateDockVisuals(tabIndex, customPercent = null) {
+      const slider = document.getElementById("dockGlassSlider");
+      if (slider) {
+        const pct = customPercent !== null ? customPercent : tabIndex * 100;
+        slider.style.transform = `translateX(${pct}%)`;
+      }
+
+      MAIN_TABS.forEach((t, idx) => {
         const navEl = document.getElementById(`nav-${t}`);
-        if (t === tabName) {
-          viewEl.classList.remove("hidden");
-          navEl.className = "tg-active-tab flex flex-col items-center justify-center py-1.5 rounded-full text-emerald-400 transition active:scale-95";
-          navEl.querySelector("span").className = "text-[10px] font-semibold mt-0.5";
-        } else {
-          viewEl.classList.add("hidden");
-          navEl.className = "flex flex-col items-center justify-center py-1.5 rounded-full text-zinc-400 hover:text-zinc-200 transition active:scale-95";
-          navEl.querySelector("span").className = "text-[10px] font-medium mt-0.5";
+        if (!navEl) return;
+        const isSelected = idx === tabIndex;
+        navEl.className = `relative z-10 flex flex-col items-center justify-center py-1.5 rounded-full transition-colors ${
+          isSelected ? "text-emerald-400" : "text-zinc-400"
+        }`;
+        const label = navEl.querySelector("span");
+        if (label) {
+          label.className = `text-[10px] mt-0.5 ${isSelected ? "font-semibold" : "font-medium"}`;
         }
       });
+    }
+
+    function switchMainTab(tabName) {
+      activeMainTab = tabName;
+      const activeIdx = Math.max(0, MAIN_TABS.indexOf(tabName));
+
+      MAIN_TABS.forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        if (viewEl) {
+          if (t === tabName) viewEl.classList.remove("hidden");
+          else viewEl.classList.add("hidden");
+        }
+      });
+
+      updateDockVisuals(activeIdx);
 
       if (tabName === "terajin") renderLeaderboard();
       if (tabName === "rekap") renderRekapChartsAndHistory();
@@ -1116,15 +1125,94 @@
       lucide.createIcons();
     }
 
+    function setupTelegramSwipeGestures() {
+      const dockTrack = document.getElementById("dockTrack");
+      const slider = document.getElementById("dockGlassSlider");
+      const appEl = document.getElementById("app");
+
+      if (dockTrack && slider) {
+        let isDraggingDock = false;
+
+        const handleDockMove = (clientX) => {
+          const rect = dockTrack.getBoundingClientRect();
+          const slotWidth = rect.width / 4;
+          const relX = Math.max(0, Math.min(rect.width - slotWidth, clientX - rect.left - slotWidth / 2));
+          const percent = (relX / slotWidth) * 100;
+          const nearestIdx = Math.max(0, Math.min(3, Math.round(relX / slotWidth)));
+          updateDockVisuals(nearestIdx, percent);
+          return nearestIdx;
+        };
+
+        dockTrack.addEventListener("touchstart", () => {
+          isDraggingDock = true;
+          slider.classList.add("dragging");
+        }, { passive: true });
+
+        dockTrack.addEventListener("touchmove", (e) => {
+          if (!isDraggingDock || !e.touches[0]) return;
+          handleDockMove(e.touches[0].clientX);
+        }, { passive: true });
+
+        dockTrack.addEventListener("touchend", (e) => {
+          if (!isDraggingDock) return;
+          isDraggingDock = false;
+          slider.classList.remove("dragging");
+          const touch = e.changedTouches[0];
+          if (touch) {
+            const targetIdx = handleDockMove(touch.clientX);
+            switchMainTab(MAIN_TABS[targetIdx]);
+          }
+        });
+      }
+
+      if (appEl) {
+        let startX = 0;
+        let startY = 0;
+        let ignoreSwipe = false;
+
+        appEl.addEventListener("touchstart", (e) => {
+          if (!state.isLoggedIn) return;
+          if (e.target.closest("#dayTabs") || e.target.closest("#dockTrack") || e.target.closest(".fixed.z-50")) {
+            ignoreSwipe = true;
+            return;
+          }
+          ignoreSwipe = false;
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }, { passive: true });
+
+        appEl.addEventListener("touchend", (e) => {
+          if (ignoreSwipe || !state.isLoggedIn) return;
+          const dx = e.changedTouches[0].clientX - startX;
+          const dy = e.changedTouches[0].clientY - startY;
+
+          if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            const curIdx = MAIN_TABS.indexOf(activeMainTab);
+            if (dx < 0 && curIdx < MAIN_TABS.length - 1) {
+              switchMainTab(MAIN_TABS[curIdx + 1]);
+            } else if (dx > 0 && curIdx > 0) {
+              switchMainTab(MAIN_TABS[curIdx - 1]);
+            }
+          }
+        }, { passive: true });
+      }
+    }
+
     // ==========================================
     // INITIALIZATION
     // ==========================================
     async function init() {
+      setupTelegramSwipeGestures();
+      updateDockVisuals(Math.max(0, MAIN_TABS.indexOf(activeMainTab)));
+
       if (!state.isLoggedIn) {
         openAuthModal();
         lucide.createIcons();
         return;
       }
+
+      document.getElementById("mainContentWrapper")?.classList.remove("hidden");
+      document.getElementById("bottomNavWrapper")?.classList.remove("hidden");
 
       updateHeaderUI();
       updateStatsUI();
@@ -1147,16 +1235,21 @@
     // AUTHENTICATION: SIGN IN & LOG IN
     // ==========================================
     function openAuthModal() {
+      document.getElementById("mainContentWrapper")?.classList.add("hidden");
+      document.getElementById("bottomNavWrapper")?.classList.add("hidden");
       const modal = document.getElementById("authModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
       switchAuthMode("login");
+      lucide.createIcons();
     }
 
     function closeAuthModal() {
       const modal = document.getElementById("authModal");
       modal.classList.add("hidden");
       modal.classList.remove("flex");
+      document.getElementById("mainContentWrapper")?.classList.remove("hidden");
+      document.getElementById("bottomNavWrapper")?.classList.remove("hidden");
     }
 
     function switchAuthMode(mode) {
@@ -2637,7 +2730,7 @@
     }
 
     // ==========================================
-    // JADWAL KULIAH & PRESENSI (TELEGRAM OBROLAN STYLE)
+    // JADWAL KULIAH & PRESENSI
     // ==========================================
     function renderDayTabs() {
       const todayName = getTodayDayName();
@@ -2702,7 +2795,6 @@
         const alarmBadgeText = alarmMins >= 60 && alarmMins % 60 === 0 ? `H-${alarmMins / 60}j` : `H-${alarmMins}m`;
         const startHour = item.jam.split("-")[0].trim();
 
-        // Status Circle Avatar (Kiri)
         let avatarCircle = `<div class="w-11 h-11 rounded-full bg-white/[0.07] text-zinc-300 flex items-center justify-center text-[13px] font-semibold shrink-0">${index + 1}</div>`;
         if (isLibur) {
           avatarCircle = `<div class="w-11 h-11 rounded-full bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0"><i data-lucide="calendar-off" class="w-4 h-4"></i></div>`;
@@ -2716,7 +2808,6 @@
           avatarCircle = `<div class="w-11 h-11 rounded-full bg-[#16A34A] text-white flex items-center justify-center shrink-0 shadow-sm"><i data-lucide="radio" class="w-4 h-4"></i></div>`;
         }
 
-        // Right Status Pill (Kanan, ala unread badge Telegram)
         let rightStatus = `<span class="text-[11px] text-zinc-500">${alarmBadgeText}</span>`;
         if (isLibur) {
           rightStatus = `<span class="text-[10px] font-semibold bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded-full">Libur</span>`;
