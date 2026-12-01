@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#03120B" />
+  <meta name="theme-color" content="#03140C" />
   <title>Ma'had Tracker — Ma'had Aly Al-Iman Bulus</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
@@ -21,8 +21,8 @@
           },
           colors: {
             mahad: {
-              bg: '#03120B',
-              surface: '#0A1E14',
+              bg: '#03140C',
+              surface: '#072215',
               emerald: '#16A34A',
               accent: '#22C55E',
             }
@@ -34,7 +34,7 @@
 
   <style>
     :root {
-      --bg-obsidian: #03120B;
+      --bg-obsidian: #03140C;
     }
 
     * {
@@ -43,7 +43,7 @@
     }
 
     body {
-      background-color: #020A06;
+      background-color: #020C07;
       color: #F4F4F5;
       font-variant-numeric: tabular-nums;
     }
@@ -52,7 +52,7 @@
       background-color: var(--bg-obsidian);
     }
 
-    /* Live Emerald Mesh Background (Ala Background Logo Tanpa Ikon) */
+    /* Live Background Ala IMG_0107 (Tanpa Ikon Tengah, Mengalir Pelan) */
     .live-emerald-bg {
       position: fixed;
       inset: 0;
@@ -60,9 +60,11 @@
       max-width: 480px;
       margin: 0 auto;
       background:
-        radial-gradient(circle at 80% 18%, rgba(16, 185, 129, 0.42), transparent 55%),
-        radial-gradient(circle at 22% 82%, rgba(5, 150, 105, 0.38), transparent 58%),
-        linear-gradient(155deg, #02140B 0%, #052817 48%, #021109 100%);
+        radial-gradient(ellipse 85% 60% at 86% 18%, rgba(16, 185, 129, 0.56), rgba(4, 92, 52, 0.25) 52%, transparent 76%),
+        radial-gradient(ellipse 80% 62% at 22% 84%, rgba(5, 150, 105, 0.52), rgba(3, 68, 39, 0.22) 55%, transparent 78%),
+        radial-gradient(circle at 15% 15%, rgba(2, 24, 14, 0.85), transparent 60%),
+        radial-gradient(circle at 88% 88%, rgba(2, 20, 12, 0.88), transparent 62%),
+        linear-gradient(155deg, #02170D 0%, #042E1A 52%, #02120A 100%);
       overflow: hidden;
       pointer-events: none;
       z-index: 0;
@@ -71,97 +73,107 @@
     .live-emerald-bg::before {
       content: "";
       position: absolute;
-      inset: -35%;
+      inset: -32%;
       background:
-        radial-gradient(ellipse 72% 46% at 76% 24%, rgba(34, 197, 94, 0.36), transparent 65%),
-        radial-gradient(ellipse 68% 48% at 25% 76%, rgba(16, 185, 129, 0.34), transparent 68%),
-        radial-gradient(circle at 55% 50%, rgba(6, 95, 70, 0.32), transparent 72%);
-      filter: blur(36px);
-      animation: iconGlowFlow 6.5s ease-in-out infinite alternate;
+        radial-gradient(ellipse 58% 36% at 78% 24%, rgba(52, 211, 153, 0.44), transparent 66%),
+        radial-gradient(ellipse 62% 38% at 28% 76%, rgba(16, 185, 129, 0.42), transparent 68%),
+        radial-gradient(ellipse 75% 26% at 54% 62%, rgba(34, 197, 94, 0.24), transparent 72%);
+      filter: blur(34px);
+      animation: logoMeshDrift 7.5s ease-in-out infinite alternate;
       will-change: transform, opacity;
     }
 
     .live-emerald-bg::after {
       content: "";
       position: absolute;
-      inset: -25%;
+      inset: -28%;
       background: linear-gradient(
-        130deg,
-        transparent 24%,
-        rgba(34, 197, 94, 0.22) 44%,
-        rgba(110, 231, 183, 0.14) 52%,
-        rgba(5, 150, 105, 0.16) 60%,
-        transparent 76%
+        135deg,
+        transparent 26%,
+        rgba(52, 211, 153, 0.12) 41%,
+        rgba(167, 243, 208, 0.20) 49%,
+        rgba(16, 185, 129, 0.14) 57%,
+        transparent 74%
       );
-      filter: blur(24px);
-      animation: iconRibbonSlide 5.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      filter: blur(22px);
+      animation: logoDiagonalStream 6.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
       will-change: transform, opacity;
     }
 
-    @keyframes iconGlowFlow {
+    @keyframes logoMeshDrift {
       0% {
-        transform: translate3d(-5%, -4%, 0) scale(1) rotate(0deg);
+        transform: translate3d(-4%, -3%, 0) scale(1) rotate(0deg);
         opacity: 0.88;
       }
       50% {
-        transform: translate3d(5%, 3%, 0) scale(1.08) rotate(3deg);
+        transform: translate3d(4%, 2%, 0) scale(1.07) rotate(2.5deg);
         opacity: 1;
       }
       100% {
-        transform: translate3d(-3%, 5%, 0) scale(1.03) rotate(-2deg);
+        transform: translate3d(-3%, 4%, 0) scale(1.03) rotate(-2deg);
         opacity: 0.92;
       }
     }
 
-    @keyframes iconRibbonSlide {
+    @keyframes logoDiagonalStream {
       0% {
-        transform: translate3d(-20%, -12%, 0) skewX(-10deg);
-        opacity: 0.55;
+        transform: translate3d(-16%, -10%, 0) skewX(-12deg);
+        opacity: 0.50;
       }
       50% {
-        transform: translate3d(18%, 10%, 0) skewX(-10deg);
-        opacity: 1;
+        transform: translate3d(16%, 10%, 0) skewX(-12deg);
+        opacity: 0.95;
       }
       100% {
-        transform: translate3d(-20%, -12%, 0) skewX(-10deg);
-        opacity: 0.55;
+        transform: translate3d(-16%, -10%, 0) skewX(-12deg);
+        opacity: 0.50;
       }
     }
 
-    /* Liquid Glass Surfaces (Jernih + Kilau Tepi) */
+    /* Ekstra Bening Liquid Glass (iOS Glass Style + Specular Rim) */
     .tg-glass {
       position: relative;
-      background: linear-gradient(155deg, rgba(16, 36, 25, 0.44) 0%, rgba(7, 17, 12, 0.36) 100%);
-      backdrop-filter: blur(18px) saturate(185%);
-      -webkit-backdrop-filter: blur(18px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 26px rgba(0, 0, 0, 0.36);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.09) 0%, rgba(16, 185, 129, 0.05) 48%, rgba(255, 255, 255, 0.03) 100%);
+      backdrop-filter: blur(22px) saturate(195%);
+      -webkit-backdrop-filter: blur(22px) saturate(195%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.34),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.07),
+        0 12px 30px rgba(0, 0, 0, 0.32);
     }
 
     .tg-glass-strong {
       position: relative;
-      background: linear-gradient(160deg, rgba(14, 31, 22, 0.92) 0%, rgba(6, 15, 10, 0.95) 100%);
-      backdrop-filter: blur(34px) saturate(205%);
-      -webkit-backdrop-filter: blur(34px) saturate(205%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 22px 50px rgba(0, 0, 0, 0.85);
+      background: linear-gradient(160deg, rgba(16, 38, 27, 0.86) 0%, rgba(6, 18, 12, 0.92) 100%);
+      backdrop-filter: blur(36px) saturate(210%);
+      -webkit-backdrop-filter: blur(36px) saturate(210%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        0 24px 52px rgba(0, 0, 0, 0.80);
     }
 
     .tg-pill {
       position: relative;
-      background: linear-gradient(165deg, rgba(18, 40, 28, 0.56) 0%, rgba(9, 20, 14, 0.48) 100%);
-      backdrop-filter: blur(18px) saturate(190%);
-      -webkit-backdrop-filter: blur(18px) saturate(190%);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 6px 18px rgba(0, 0, 0, 0.34);
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.12) 0%, rgba(16, 185, 129, 0.06) 55%, rgba(255, 255, 255, 0.04) 100%);
+      backdrop-filter: blur(20px) saturate(200%);
+      -webkit-backdrop-filter: blur(20px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        0 8px 20px rgba(0, 0, 0, 0.28);
     }
 
     .tg-dock {
-      background: linear-gradient(180deg, rgba(16, 35, 25, 0.68) 0%, rgba(8, 17, 12, 0.76) 100%);
-      backdrop-filter: blur(26px) saturate(210%);
-      -webkit-backdrop-filter: blur(26px) saturate(210%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 16px 38px rgba(0, 0, 0, 0.72);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(16, 185, 129, 0.07) 50%, rgba(6, 18, 12, 0.56) 100%);
+      backdrop-filter: blur(28px) saturate(215%);
+      -webkit-backdrop-filter: blur(28px) saturate(215%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.38),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+        0 18px 40px rgba(0, 0, 0, 0.65);
     }
 
     /* Kilau Cahaya Diagonal Halus Ala iOS Liquid Glass */
@@ -178,11 +190,11 @@
       height: 180%;
       background: linear-gradient(
         115deg,
-        transparent 20%,
-        rgba(255, 255, 255, 0.02) 42%,
-        rgba(110, 231, 183, 0.11) 50%,
-        rgba(255, 255, 255, 0.02) 58%,
-        transparent 80%
+        transparent 22%,
+        rgba(255, 255, 255, 0.03) 42%,
+        rgba(255, 255, 255, 0.18) 50%,
+        rgba(167, 243, 208, 0.08) 58%,
+        transparent 78%
       );
       transform: skewX(-18deg);
       animation: liquidSweep 7.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
@@ -204,17 +216,17 @@
       left: 0;
       width: 25%;
       border-radius: 9999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(22, 163, 74, 0.12) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 4px 14px rgba(0, 0, 0, 0.40);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(52, 211, 153, 0.14) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 16px rgba(0, 0, 0, 0.32);
       transition: transform 0.42s cubic-bezier(0.34, 1.38, 0.64, 1);
       pointer-events: none;
     }
 
     .tg-dock-slider.dragging {
       transition: none;
-      background: linear-gradient(180deg, rgba(34, 197, 94, 0.28) 0%, rgba(255, 255, 255, 0.12) 100%);
-      border-color: rgba(74, 222, 128, 0.45);
+      background: linear-gradient(180deg, rgba(52, 211, 153, 0.32) 0%, rgba(255, 255, 255, 0.16) 100%);
+      border-color: rgba(167, 243, 208, 0.55);
     }
 
     /* Animasi Ikon Ala iOS */
@@ -248,16 +260,16 @@
     }
 
     .tg-inline-btn {
-      background: rgba(14, 28, 20, 0.90);
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.11) 0%, rgba(10, 32, 20, 0.78) 100%);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 20px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 20px rgba(0, 0, 0, 0.45);
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
     }
     .tg-inline-btn:active {
       transform: scale(0.97);
-      background: rgba(22, 42, 31, 0.96);
+      background: rgba(255, 255, 255, 0.16);
     }
 
     .safe-top {
@@ -286,7 +298,7 @@
       100% { background-position: 400px 0; }
     }
     .skeleton {
-      background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.04) 75%);
+      background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.11) 50%, rgba(255,255,255,0.04) 75%);
       background-size: 800px 100%;
       animation: shimmer 1.4s infinite linear;
     }
@@ -309,7 +321,7 @@
 
   <div id="app" class="max-w-[480px] mx-auto min-h-screen relative overflow-x-hidden shadow-2xl flex flex-col justify-between pb-28">
     
-    <!-- Live Emerald Mesh Background (Ala Background Logo Tanpa Ikon) -->
+    <!-- Live Background Ala IMG_0107 -->
     <div class="live-emerald-bg"></div>
 
     <!-- Main Content Wrapper -->
@@ -324,9 +336,9 @@
           <div class="text-left min-w-0">
             <div class="flex items-center gap-1.5">
               <span id="greetingName" class="text-[13px] font-semibold text-white truncate">Farouq</span>
-              <span id="ketuaTopBadge" class="hidden text-[9px] font-semibold text-emerald-300 bg-emerald-500/20 px-1.5 py-0.5 rounded-full">Ketua</span>
+              <span id="ketuaTopBadge" class="hidden text-[9px] font-semibold text-emerald-200 bg-emerald-500/25 px-1.5 py-0.5 rounded-full">Ketua</span>
             </div>
-            <p id="userRankBadge" class="text-[11px] text-zinc-200/80 truncate leading-tight">LVL 01 • 0 Streak</p>
+            <p id="userRankBadge" class="text-[11px] text-zinc-200/85 truncate leading-tight">LVL 01 • 0 Streak</p>
           </div>
         </button>
 
@@ -336,7 +348,7 @@
             <span id="badgeKelas" class="text-[12px] font-semibold text-white">IV A</span>
           </div>
 
-          <button onclick="syncWithServer(true)" aria-label="Sync" class="tg-pill w-9 h-9 rounded-full flex items-center justify-center text-zinc-200 active:scale-95 transition">
+          <button onclick="syncWithServer(true)" aria-label="Sync" class="tg-pill w-9 h-9 rounded-full flex items-center justify-center text-zinc-100 active:scale-95 transition">
             <i id="syncIcon" data-lucide="refresh-cw" class="w-4 h-4"></i>
           </button>
         </div>
@@ -347,7 +359,7 @@
       <!-- ========================================================= -->
       <main id="view-beranda" class="space-y-4">
         
-        <div id="classNoticeBanner" class="hidden tg-glass glass-sheen rounded-2xl px-3.5 py-3 border-l-2 border-l-emerald-400">
+        <div id="classNoticeBanner" class="hidden tg-glass glass-sheen rounded-2xl px-3.5 py-3 border-l-2 border-l-emerald-300">
           <div class="flex items-center justify-between gap-2.5">
             <div class="min-w-0">
               <p class="text-[11px] font-semibold text-emerald-300 flex items-center gap-1.5">
@@ -367,9 +379,9 @@
             <div class="text-left">
               <div class="flex items-center gap-2">
                 <span id="homePercentBig" class="text-[17px] font-bold text-white">100%</span>
-                <span class="text-[11px] font-medium text-emerald-200 bg-emerald-500/20 px-2 py-0.5 rounded-full" id="homeQuotaSummary">Nyawa 4/4</span>
+                <span class="text-[11px] font-medium text-emerald-200 bg-emerald-500/25 px-2 py-0.5 rounded-full" id="homeQuotaSummary">Nyawa 4/4</span>
               </div>
-              <p class="text-[12px] text-zinc-200/80 mt-0.5" id="homeTodaySummary">Ma'had Aly Al-Iman Bulus</p>
+              <p class="text-[12px] text-zinc-200/85 mt-0.5" id="homeTodaySummary">Ma'had Aly Al-Iman Bulus</p>
             </div>
           </div>
           <button onclick="openWrappedModal()" class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-white bg-[#16A34A]/90 hover:bg-[#15803D] px-3.5 py-2 rounded-full transition active:scale-95">
@@ -381,8 +393,8 @@
         <section>
           <div class="flex items-center justify-between px-1 mb-2">
             <div class="flex items-center gap-2">
-              <h3 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-200/80">Presentasi</h3>
-              <span id="presCountBadge" class="text-[11px] font-semibold bg-emerald-500/20 text-emerald-200 px-2 py-0.5 rounded-full">0</span>
+              <h3 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-200/85">Presentasi</h3>
+              <span id="presCountBadge" class="text-[11px] font-semibold bg-emerald-500/25 text-emerald-200 px-2 py-0.5 rounded-full">0</span>
             </div>
             <div class="flex items-center gap-1.5">
               <button id="btnKetuaAddPres" onclick="openAddPresentationModal(true)" class="hidden items-center gap-1 text-[11px] font-semibold text-emerald-200 tg-pill px-2.5 py-1 rounded-full transition active:scale-95">
@@ -396,17 +408,17 @@
             </div>
           </div>
 
-          <div id="presentationContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.11]"></div>
+          <div id="presentationContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.14]"></div>
         </section>
 
         <section>
           <div class="flex items-center justify-between px-1 mb-2">
-            <h3 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-200/80">Jadwal Kuliah</h3>
+            <h3 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-200/85">Jadwal Kuliah</h3>
             <span id="activeDayLabel" class="text-[11px] font-medium text-emerald-300">Hari Ini</span>
           </div>
 
           <div id="dayTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2.5"></div>
-          <div id="scheduleContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.11]"></div>
+          <div id="scheduleContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.14]"></div>
         </section>
 
       </main>
@@ -420,12 +432,12 @@
           <div class="flex items-center justify-between mb-3">
             <div>
               <h2 class="text-[16px] font-semibold text-white">Santri Terajin</h2>
-              <p class="text-[12px] text-zinc-200/80">Urutan streak kehadiran beruntun</p>
+              <p class="text-[12px] text-zinc-200/85">Urutan streak kehadiran beruntun</p>
             </div>
             <i data-lucide="trophy" class="w-5 h-5 text-emerald-300 ios-icon-pop"></i>
           </div>
 
-          <div class="grid grid-cols-2 gap-1 bg-black/35 p-1 rounded-xl">
+          <div class="grid grid-cols-2 gap-1 bg-black/30 p-1 rounded-xl border border-white/10">
             <button type="button" id="lbTabClass" onclick="switchLeaderboardScope('class')"
               class="py-1.5 rounded-lg text-[12px] font-semibold transition bg-white/15 text-white">
               Kelas IV A
@@ -438,7 +450,7 @@
         </div>
 
         <div id="leaderboardPodium" class="grid grid-cols-3 gap-2 items-end"></div>
-        <div id="leaderboardList" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.11]"></div>
+        <div id="leaderboardList" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.14]"></div>
 
       </main>
 
@@ -455,7 +467,7 @@
                 <span id="rekapStreakText">0 Sesi Beruntun</span>
               </p>
               <h2 class="text-2xl font-bold text-white mt-0.5">
-                <span id="statPercent">100%</span> <span class="text-[12px] font-normal text-zinc-200/80">Kehadiran</span>
+                <span id="statPercent">100%</span> <span class="text-[12px] font-normal text-zinc-200/85">Kehadiran</span>
               </h2>
             </div>
 
@@ -465,17 +477,17 @@
             </button>
           </div>
 
-          <div class="bg-black/30 rounded-xl p-3 mb-3.5 border border-white/[0.10]">
+          <div class="bg-black/25 rounded-xl p-3 mb-3.5 border border-white/[0.14]">
             <div class="flex items-center justify-between text-[11px] mb-1.5">
               <span class="font-medium text-zinc-100">Kuota Nyawa Bolos</span>
               <span id="quotaText" class="font-semibold text-emerald-300">Sisa 4 dari 4x</span>
             </div>
-            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+            <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
               <div id="quotaBar" class="h-full bg-emerald-400 rounded-full transition-all duration-500" style="width: 100%"></div>
             </div>
           </div>
 
-          <div class="grid grid-cols-3 divide-x divide-white/[0.11] bg-black/25 rounded-xl py-2.5 text-center border border-white/[0.10]">
+          <div class="grid grid-cols-3 divide-x divide-white/[0.14] bg-black/25 rounded-xl py-2.5 text-center border border-white/[0.14]">
             <div>
               <p class="text-[11px] text-zinc-300/75">Hadir</p>
               <p id="statHadir" class="text-base font-semibold text-emerald-300 mt-0.5">0</p>
@@ -504,23 +516,23 @@
             </div>
           </div>
 
-          <div id="attendanceBarChart" class="h-32 flex items-end justify-between gap-1.5 pt-3 pb-1 px-1 border-b border-white/[0.11]"></div>
+          <div id="attendanceBarChart" class="h-32 flex items-end justify-between gap-1.5 pt-3 pb-1 px-1 border-b border-white/[0.14]"></div>
 
           <div class="mt-4">
-            <p class="text-[11px] font-semibold text-zinc-300/80 uppercase tracking-wider mb-2.5">Per Mata Kuliah</p>
+            <p class="text-[11px] font-semibold text-zinc-200/80 uppercase tracking-wider mb-2.5">Per Mata Kuliah</p>
             <div id="subjectChartList" class="space-y-2.5"></div>
           </div>
         </section>
 
         <section>
           <div class="flex items-center justify-between px-1 mb-2">
-            <h3 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-200/80">Riwayat & Catatan Materi</h3>
+            <h3 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-200/85">Riwayat & Catatan Materi</h3>
             <button onclick="copyRecapToClipboard()" class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-300 hover:underline">
               <i data-lucide="copy" class="w-3 h-3"></i>
               Salin Rekap
             </button>
           </div>
-          <div id="historyListContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.11]"></div>
+          <div id="historyListContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.14]"></div>
         </section>
 
       </main>
@@ -534,19 +546,19 @@
 
         <div class="flex flex-col items-center text-center pt-2 pb-1">
           <div onclick="triggerAvatarPicker()" class="cursor-pointer relative mb-3">
-            <div id="profileAvatarBox" class="w-20 h-20 rounded-full bg-[#0A6836] border-2 border-white/20 text-white flex items-center justify-center text-2xl font-semibold overflow-hidden shadow-lg">
+            <div id="profileAvatarBox" class="w-20 h-20 rounded-full bg-[#0A6836] border-2 border-white/25 text-white flex items-center justify-center text-2xl font-semibold overflow-hidden shadow-lg">
               FM
             </div>
-            <span class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#16A34A] border-2 border-[#03120B] text-white flex items-center justify-center">
+            <span class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#16A34A] border-2 border-[#03140C] text-white flex items-center justify-center">
               <i data-lucide="camera" class="w-3.5 h-3.5"></i>
             </span>
           </div>
 
           <h2 id="settingsUserName" class="text-lg font-semibold text-white">Farouq Maulana</h2>
-          <p id="settingsUserKelas" class="text-[12px] text-zinc-200/80 mt-0.5">Kelas IV A • Ma'had Aly Al-Iman Bulus</p>
+          <p id="settingsUserKelas" class="text-[12px] text-zinc-200/85 mt-0.5">Kelas IV A • Ma'had Aly Al-Iman Bulus</p>
 
           <div class="flex items-center gap-2 mt-2">
-            <span id="settingsRolePill" class="text-[11px] font-medium bg-emerald-500/20 text-emerald-200 px-2.5 py-0.5 rounded-full">Santri</span>
+            <span id="settingsRolePill" class="text-[11px] font-medium bg-emerald-500/25 text-emerald-200 px-2.5 py-0.5 rounded-full">Santri</span>
             <span id="profileRankFull" class="text-[11px] font-medium tg-pill text-zinc-100 px-2.5 py-0.5 rounded-full">LVL 01 — Muqaddimah</span>
           </div>
 
@@ -556,7 +568,7 @@
           </div>
         </div>
 
-        <div id="ketuaControlCard" class="hidden tg-glass glass-sheen rounded-2xl p-4 border-l-2 border-l-emerald-400">
+        <div id="ketuaControlCard" class="hidden tg-glass glass-sheen rounded-2xl p-4 border-l-2 border-l-emerald-300">
           <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300 mb-1">Kontrol Ketua Kelas</p>
           <p class="text-[12px] text-zinc-200/85 mb-3">Kirim pengumuman ke kelas atau tugaskan jadwal presentasi ke santri tertentu.</p>
           <div class="grid grid-cols-2 gap-2">
@@ -572,15 +584,15 @@
         </div>
 
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-200/80 px-1 mb-1.5">Pengaturan Presensi & Alarm</p>
-          <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.11]">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-200/85 px-1 mb-1.5">Pengaturan Presensi & Alarm</p>
+          <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.14]">
             <div class="px-4 py-3 flex items-center justify-between">
               <div>
                 <p class="text-[13px] font-medium text-white">Maksimal Kuota Bolos</p>
                 <p class="text-[11px] text-zinc-300/75">Batas bolos per bulan</p>
               </div>
               <input id="inputMaxBolos" type="number" min="1" max="15" value="4"
-                class="w-16 px-2.5 py-1.5 rounded-lg bg-black/35 border border-white/15 text-center text-[13px] font-semibold text-white focus:outline-none focus:border-emerald-400" />
+                class="w-16 px-2.5 py-1.5 rounded-lg bg-black/30 border border-white/20 text-center text-[13px] font-semibold text-white focus:outline-none focus:border-emerald-300" />
             </div>
 
             <div class="px-4 py-3 flex items-center justify-between">
@@ -589,7 +601,7 @@
                 <p class="text-[11px] text-zinc-300/75">Default jika belum diatur pusat</p>
               </div>
               <input id="inputLeadMinutes" type="number" min="5" max="360" value="60"
-                class="w-16 px-2.5 py-1.5 rounded-lg bg-black/35 border border-white/15 text-center text-[13px] font-semibold text-white focus:outline-none focus:border-emerald-400" />
+                class="w-16 px-2.5 py-1.5 rounded-lg bg-black/30 border border-white/20 text-center text-[13px] font-semibold text-white focus:outline-none focus:border-emerald-300" />
             </div>
 
             <label class="px-4 py-3 flex items-center justify-between cursor-pointer">
@@ -607,8 +619,8 @@
         </div>
 
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-200/80 px-1 mb-1.5">12 Tingkatan Streak</p>
-          <div id="tiersListContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.11]"></div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-200/85 px-1 mb-1.5">12 Tingkatan Streak</p>
+          <div id="tiersListContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.14]"></div>
         </div>
 
         <button onclick="logoutUser()" class="w-full py-3 tg-glass rounded-2xl text-rose-300 font-semibold text-[13px] flex items-center justify-center gap-1.5 active:scale-[0.99] transition">
@@ -616,9 +628,9 @@
           Keluar Akun
         </button>
 
-        <div class="flex flex-col items-center justify-center pt-2 pb-4 opacity-90">
-          <img src="logo-mahad.png" onerror="this.style.display='none'" alt="Logo" class="w-9 h-9 rounded-full object-cover border border-white/20 mb-1.5" />
-          <p class="text-[11px] text-zinc-200/80">Ma'had Aly Al-Iman Bulus Purworejo</p>
+        <div class="flex flex-col items-center justify-center pt-2 pb-4 opacity-95">
+          <img src="logo-mahad.png" onerror="this.style.display='none'" alt="Logo" class="w-9 h-9 rounded-full object-cover border border-white/25 mb-1.5" />
+          <p class="text-[11px] text-zinc-200/85">Ma'had Aly Al-Iman Bulus Purworejo</p>
         </div>
       </main>
 
@@ -658,7 +670,7 @@
     <!-- ========================================== -->
     <!-- HALAMAN PERTAMA: SIGN IN & LOG IN SCREEN    -->
     <!-- ========================================== -->
-    <div id="authModal" class="fixed inset-0 w-full max-w-[480px] mx-auto bg-[#03120B] z-50 hidden flex-col justify-between p-6 safe-top safe-bottom overflow-y-auto">
+    <div id="authModal" class="fixed inset-0 w-full max-w-[480px] mx-auto bg-[#03140C] z-50 hidden flex-col justify-between p-6 safe-top safe-bottom overflow-y-auto">
       <div class="live-emerald-bg"></div>
 
       <div class="relative z-10">
@@ -684,7 +696,7 @@
           </button>
         </div>
 
-        <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.11]">
+        <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.14]">
           <div class="px-4 py-3">
             <label class="block text-[10px] font-semibold text-zinc-200/80 uppercase tracking-wider mb-1">Nama Lengkap</label>
             <input id="authNama" type="text" placeholder="Contoh: Farouq Maulana"
@@ -742,7 +754,7 @@
         </div>
 
         <textarea id="inputClassNotice" rows="3" placeholder="Tulis pesan untuk disematkan di beranda kelas..."
-          class="w-full px-3.5 py-2.5 rounded-2xl bg-black/40 border border-white/15 text-[13px] text-white placeholder-zinc-400/60 focus:outline-none focus:border-emerald-400 mb-3.5"></textarea>
+          class="w-full px-3.5 py-2.5 rounded-2xl bg-black/40 border border-white/20 text-[13px] text-white placeholder-zinc-400/60 focus:outline-none focus:border-emerald-300 mb-3.5"></textarea>
 
         <div class="grid grid-cols-2 gap-2">
           <button onclick="saveClassNotice(true)" class="tg-inline-btn py-2.5 rounded-xl text-[12px] font-medium text-rose-300">
@@ -782,7 +794,7 @@
           </button>
         </div>
 
-        <div id="storyPreviewContainer" class="checkerboard-bg rounded-2xl p-5 border border-white/15 transition-all">
+        <div id="storyPreviewContainer" class="checkerboard-bg rounded-2xl p-5 border border-white/20 transition-all">
           <div id="storyPreviewInner" class="text-white strava-shadow">
             
             <div class="flex items-center justify-between border-b border-white/25 pb-2.5 mb-3.5">
@@ -879,10 +891,10 @@
 
           <div id="ringkasanBox">
             <textarea id="inputRingkasan" rows="2" placeholder="Tulis ringkasan materi hari ini (min. 10 karakter)..."
-              class="w-full px-3.5 py-2.5 rounded-2xl bg-black/40 border border-white/15 text-[13px] text-white placeholder-zinc-400/60 focus:outline-none focus:border-emerald-400 transition"></textarea>
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-black/40 border border-white/20 text-[13px] text-white placeholder-zinc-400/60 focus:outline-none focus:border-emerald-300 transition"></textarea>
           </div>
 
-          <div id="lockNoticeBox" class="hidden bg-white/[0.06] border border-white/12 rounded-2xl p-3 mt-1">
+          <div id="lockNoticeBox" class="hidden bg-white/[0.06] border border-white/15 rounded-2xl p-3 mt-1">
             <div class="flex items-start gap-2.5">
               <i data-lucide="lock" class="w-4 h-4 text-zinc-300 shrink-0 mt-0.5"></i>
               <div>
@@ -938,7 +950,7 @@
           <p id="presDetailMeta" class="text-[12px] text-zinc-300/80 mt-0.5">-</p>
           <p id="presDetailReminder" class="text-[11px] text-emerald-300 mt-1">Alarm Aktif</p>
 
-          <div id="presDetailTargetsBox" class="hidden mt-3 bg-white/[0.06] border border-white/12 rounded-xl p-2.5">
+          <div id="presDetailTargetsBox" class="hidden mt-3 bg-white/[0.06] border border-white/15 rounded-xl p-2.5">
             <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-300/80">Pemakalah</p>
             <p id="presDetailTargetsText" class="text-[12px] font-medium text-white mt-0.5">-</p>
           </div>
@@ -966,7 +978,7 @@
     <!-- ========================================== -->
     <!-- MODAL UPLOAD PRESENTASI (TARGET TERTENTU)  -->
     <!-- ========================================== -->
-    <div id="addPresModal" class="fixed inset-0 max-w-[480px] mx-auto bg-[#021A0E] z-50 hidden flex-col justify-between p-5 safe-top safe-bottom overflow-y-auto">
+    <div id="addPresModal" class="fixed inset-0 max-w-[480px] mx-auto bg-[#03140C] z-50 hidden flex-col justify-between p-5 safe-top safe-bottom overflow-y-auto">
       <div class="live-emerald-bg"></div>
 
       <div class="relative z-10">
@@ -978,7 +990,7 @@
         </div>
 
         <div class="space-y-3.5">
-          <div id="presAssignStudentBox" class="hidden tg-glass rounded-2xl p-3.5 space-y-2.5 border-l-2 border-l-emerald-400">
+          <div id="presAssignStudentBox" class="hidden tg-glass rounded-2xl p-3.5 space-y-2.5 border-l-2 border-l-emerald-300">
             <label class="flex items-center justify-between cursor-pointer">
               <div>
                 <p class="text-[13px] font-medium text-white">Tugaskan ke Santri Tertentu</p>
@@ -987,7 +999,7 @@
               <input id="presEnableAssign" type="checkbox" onchange="toggleAssignMembersList()" class="w-5 h-5 accent-emerald-500 rounded" />
             </label>
 
-            <div id="presMembersPickerWrapper" class="hidden pt-2 border-t border-white/[0.11]">
+            <div id="presMembersPickerWrapper" class="hidden pt-2 border-t border-white/[0.14]">
               <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-300/80 mb-2">
                 Anggota Kelas <span id="presPickerKelasLabel">IV A</span>:
               </p>
@@ -995,7 +1007,7 @@
             </div>
           </div>
 
-          <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.11]">
+          <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.14]">
             <div class="px-4 py-3">
               <label class="block text-[10px] font-semibold text-zinc-200/80 uppercase tracking-wider mb-1">Mata Kuliah</label>
               <select id="presMakul" class="w-full bg-transparent text-[14px] text-white focus:outline-none"></select>
@@ -1007,7 +1019,7 @@
                 class="w-full bg-transparent text-[14px] text-white placeholder-zinc-400/60 focus:outline-none" />
             </div>
 
-            <div class="grid grid-cols-2 divide-x divide-white/[0.11]">
+            <div class="grid grid-cols-2 divide-x divide-white/[0.14]">
               <div class="px-4 py-3">
                 <label class="block text-[10px] font-semibold text-zinc-200/80 uppercase tracking-wider mb-1">Tanggal</label>
                 <input id="presTanggal" type="date" class="w-full bg-transparent text-[13px] text-white focus:outline-none" />
@@ -1041,7 +1053,7 @@
             </div>
           </div>
 
-          <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.11]">
+          <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.14]">
             <div class="px-4 py-3">
               <label class="block text-[10px] font-semibold text-zinc-200/80 uppercase tracking-wider mb-1">Checklist Persiapan</label>
               <input id="presChecklistInput" type="text" value="Susun makalah, Print 2 rangkap, Kirim PDF ke grup"
@@ -1681,7 +1693,7 @@
       const buildPodiumCard = (user, rank) => {
         if (!user) return `<div></div>`;
         const isFirst = rank === 1;
-        const padClass = isFirst ? "pt-4 pb-3.5 border-emerald-400/40" : "pt-3 pb-3";
+        const padClass = isFirst ? "pt-4 pb-3.5 border-emerald-300/45" : "pt-3 pb-3";
         const badgeBg = rank === 1 ? "bg-emerald-400 text-zinc-950" : "bg-white/15 text-zinc-100";
         const firstName = user.nama.split(" ")[0];
 
@@ -1715,7 +1727,7 @@
               <span class="w-5 text-center text-[12px] font-semibold shrink-0 ${rank === 1 ? 'text-emerald-300' : 'text-zinc-300/70'}">
                 ${rank}
               </span>
-              <div class="w-10 h-10 rounded-full bg-[#0A6836]/70 text-white flex items-center justify-center text-xs font-semibold overflow-hidden shrink-0 border border-white/15">
+              <div class="w-10 h-10 rounded-full bg-[#0A6836]/75 text-white flex items-center justify-center text-xs font-semibold overflow-hidden shrink-0 border border-white/15">
                 ${renderAvatarContent(u.avatar, u.nama)}
               </div>
               <div class="min-w-0">
@@ -1776,7 +1788,7 @@
         return `
           <div class="flex-1 flex flex-col items-center h-full justify-end">
             <span class="text-[9px] text-zinc-300/75 mb-1">${totalDay > 0 ? totalDay : ''}</span>
-            <div class="w-full max-w-[18px] h-20 bg-white/[0.08] rounded-md overflow-hidden flex flex-col-reverse">
+            <div class="w-full max-w-[18px] h-20 bg-white/[0.10] rounded-md overflow-hidden flex flex-col-reverse">
               ${hPct > 0 ? `<div style="height:${hPct}%" class="bg-emerald-400 w-full transition-all duration-500"></div>` : ''}
               ${iPct > 0 ? `<div style="height:${iPct}%" class="bg-amber-400 w-full transition-all duration-500"></div>` : ''}
               ${aPct > 0 ? `<div style="height:${aPct}%" class="bg-rose-400 w-full transition-all duration-500"></div>` : ''}
@@ -1818,7 +1830,7 @@
                   ${val.total > 0 ? `${val.hadir}/${val.total} (${pct}%)` : 'Belum mulai'}
                 </span>
               </div>
-              <div class="w-full h-1.5 bg-white/[0.09] rounded-full overflow-hidden">
+              <div class="w-full h-1.5 bg-white/[0.10] rounded-full overflow-hidden">
                 <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${val.total > 0 ? pct : 0}%"></div>
               </div>
             </div>
@@ -2586,7 +2598,7 @@
         container.innerHTML = `
           <div onclick="openAddPresentationModal(false)" class="cursor-pointer px-4 py-3.5 flex items-center justify-between hover:bg-white/[0.05] transition">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-white/[0.08] text-zinc-200 flex items-center justify-center shrink-0">
+              <div class="w-10 h-10 rounded-full bg-white/[0.10] text-zinc-100 flex items-center justify-center shrink-0">
                 <i data-lucide="presentation" class="w-4 h-4"></i>
               </div>
               <div>
@@ -2612,7 +2624,7 @@
         return `
           <div onclick="openPresDetail('${p.id}')" class="cursor-pointer px-3.5 py-3 flex items-center justify-between hover:bg-white/[0.05] active:bg-white/[0.08] transition">
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-300/25 text-emerald-200 flex items-center justify-center shrink-0">
+              <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-300/30 text-emerald-200 flex items-center justify-center shrink-0">
                 <i data-lucide="presentation" class="w-4 h-4"></i>
               </div>
               <div class="min-w-0">
@@ -2662,7 +2674,7 @@
           membersListEl.innerHTML = members.map(m => `
             <label class="cursor-pointer">
               <input type="checkbox" value="${m.nama}" class="peer sr-only pres-target-member">
-              <div class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/[0.08] border border-white/15 text-zinc-200 peer-checked:bg-[#16A34A] peer-checked:text-white peer-checked:border-emerald-400 transition">
+              <div class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/[0.08] border border-white/15 text-zinc-200 peer-checked:bg-[#16A34A] peer-checked:text-white peer-checked:border-emerald-300 transition">
                 ${m.nama}
               </div>
             </label>
@@ -2815,10 +2827,10 @@
         <div onclick="togglePresChecklistItem(${idx})"
           class="cursor-pointer flex items-center gap-3 px-3 py-2.5 rounded-xl border transition ${
             chk.done
-            ? "bg-emerald-500/15 border-emerald-400/30"
-            : "bg-white/[0.05] border-white/[0.12]"
+            ? "bg-emerald-500/15 border-emerald-300/35"
+            : "bg-white/[0.06] border-white/[0.14]"
           }">
-          <div class="w-4 h-4 rounded flex items-center justify-center ${chk.done ? "bg-emerald-400 text-zinc-950" : "border border-zinc-400/60"}">
+          <div class="w-4 h-4 rounded flex items-center justify-center ${chk.done ? "bg-emerald-400 text-zinc-950" : "border border-zinc-400/70"}">
             ${chk.done ? '<i data-lucide="check" class="w-3 h-3 ios-icon-pop"></i>' : ''}
           </div>
           <span class="text-[12px] font-medium ${chk.done ? "line-through text-zinc-400" : "text-zinc-100"}">${chk.text}</span>
@@ -2899,7 +2911,7 @@
             class="px-3.5 py-1.5 rounded-full text-[12px] font-medium whitespace-nowrap transition flex items-center gap-1.5 ${
               isActive 
               ? 'bg-[#16A34A] text-white font-semibold' 
-              : 'tg-pill text-zinc-200/85 hover:text-white'
+              : 'tg-pill text-zinc-100/85 hover:text-white'
             }">
             ${hari}
             ${isToday ? `<span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-white' : 'bg-emerald-300'}"></span>` : ''}
@@ -2941,7 +2953,7 @@
       if (courses.length === 0) {
         container.innerHTML = `
           <div class="p-6 text-center">
-            <p class="text-[13px] font-medium text-zinc-200">Tidak Ada Jadwal</p>
+            <p class="text-[13px] font-medium text-zinc-100">Tidak Ada Jadwal</p>
             <p class="text-[11px] text-zinc-300/75 mt-1">Kelas ${state.kelas} libur pada hari ${activeDay}.</p>
           </div>
         `;
@@ -2958,7 +2970,7 @@
         const alarmBadgeText = alarmMins >= 60 && alarmMins % 60 === 0 ? `H-${alarmMins / 60}j` : `H-${alarmMins}m`;
         const startHour = item.jam.split("-")[0].trim();
 
-        let avatarCircle = `<div class="w-11 h-11 rounded-full bg-white/[0.10] border border-white/15 text-zinc-100 flex items-center justify-center text-[13px] font-semibold shrink-0">${index + 1}</div>`;
+        let avatarCircle = `<div class="w-11 h-11 rounded-full bg-white/[0.12] border border-white/20 text-white flex items-center justify-center text-[13px] font-semibold shrink-0">${index + 1}</div>`;
         if (isLibur) {
           avatarCircle = `<div class="w-11 h-11 rounded-full bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0"><i data-lucide="calendar-off" class="w-4 h-4"></i></div>`;
         } else if (loggedStatus === "Hadir") {
@@ -2971,7 +2983,7 @@
           avatarCircle = `<div class="w-11 h-11 rounded-full bg-[#16A34A] text-white flex items-center justify-center shrink-0 shadow-sm"><i data-lucide="radio" class="w-4 h-4"></i></div>`;
         }
 
-        let rightStatus = `<span class="text-[11px] text-zinc-300/75">${alarmBadgeText}</span>`;
+        let rightStatus = `<span class="text-[11px] text-zinc-300/80">${alarmBadgeText}</span>`;
         if (isLibur) {
           rightStatus = `<span class="text-[10px] font-semibold bg-sky-500/25 text-sky-200 px-2 py-0.5 rounded-full">Libur</span>`;
         } else if (loggedStatus === "Hadir") {
@@ -2986,11 +2998,11 @@
 
         const subPreview = (loggedStatus === "Hadir" && logged?.ringkasan)
           ? `<p class="text-[12px] text-emerald-200 truncate mt-0.5">"${logged.ringkasan}"</p>`
-          : `<p class="text-[12px] text-zinc-200/80 truncate mt-0.5">${item.dosen}</p>`;
+          : `<p class="text-[12px] text-zinc-200/85 truncate mt-0.5">${item.dosen}</p>`;
 
         return `
           <div onclick="openBottomSheetById('${activeDay}', '${item.id}')"
-            class="cursor-pointer px-3.5 py-3 flex items-center justify-between hover:bg-white/[0.05] active:bg-white/[0.08] transition ${isMuted || isLibur ? 'opacity-60' : ''}">
+            class="cursor-pointer px-3.5 py-3 flex items-center justify-between hover:bg-white/[0.06] active:bg-white/[0.09] transition ${isMuted || isLibur ? 'opacity-60' : ''}">
             
             <div class="flex items-center gap-3 min-w-0">
               ${avatarCircle}
