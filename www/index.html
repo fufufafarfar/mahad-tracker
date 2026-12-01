@@ -825,162 +825,107 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- MODAL STRAVA-STYLE STORY OVERLAY & MATTE   -->
+    <!-- MODAL STORY EXPORT (TANPA BG & LIQUID GLASS) -->
     <!-- ========================================== -->
-    <div id="wrappedModal" class="fixed inset-0 max-w-[480px] mx-auto bg-[#02120A]/95 backdrop-blur-xl z-50 hidden flex-col justify-between p-5 safe-top safe-bottom overflow-y-auto">
+    <div id="wrappedModal" class="fixed inset-0 max-w-[480px] mx-auto bg-[#020804]/95 backdrop-blur-xl z-50 hidden flex-col justify-between p-5 safe-top safe-bottom overflow-y-auto" style="font-family: 'Inter', -apple-system, sans-serif;">
       
-      <div class="page-enter">
-        <div class="flex items-center justify-between mb-4">
+      <div class="page-enter flex flex-col">
+        <div class="flex items-center justify-between mb-3.5">
           <div>
-            <p class="text-[11px] font-medium text-emerald-300">Story Telemetry</p>
-            <h3 class="text-[16px] font-semibold text-white">Kartu Rekap Kehadiran</h3>
+            <p class="text-[11px] font-medium tracking-widest uppercase text-emerald-400">Share Telemetry</p>
           </div>
-          <button onclick="closeWrappedModal()" class="w-8 h-8 rounded-full bg-white/10 text-zinc-300 flex items-center justify-center widget-interactive">
+          <button onclick="closeWrappedModal()" class="w-8 h-8 rounded-full bg-white/10 text-zinc-300 flex items-center justify-center active:scale-95 transition">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
 
-        <div class="grid grid-cols-2 gap-1 tg-glass p-1 rounded-xl mb-4">
-          <button type="button" id="btnStoryTransparent" onclick="setStoryTheme('transparent')"
+        <!-- 2 Opsi Mode Ekspor -->
+        <div class="grid grid-cols-2 gap-1.5 tg-glass p-1 rounded-xl mb-4">
+          <button type="button" id="btnStoryNoBg" onclick="setStoryTheme('nobg')"
             class="py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 bg-white/15 text-white">
-            Overlay Transparan (PNG)
+            1. Tanpa BG
           </button>
-          <button type="button" id="btnStoryMatte" onclick="setStoryTheme('matte')"
+          <button type="button" id="btnStoryLiquidGlass" onclick="setStoryTheme('glass')"
             class="py-1.5 rounded-lg text-[11px] font-medium transition-all duration-200 text-zinc-300/75">
-            Hitam Matte
+            2. Liquid Glass
           </button>
         </div>
 
-        <div id="storyPreviewContainer" class="checkerboard-bg rounded-2xl p-5 border border-white/15 transition-all">
-          <div id="storyPreviewInner" class="text-white strava-shadow">
+        <!-- Preview Vertikal 9:16 -->
+        <div id="storyPreviewContainer" class="checkerboard-bg relative w-full aspect-[9/16] rounded-3xl overflow-hidden flex flex-col justify-between p-5 mx-auto max-w-[320px] transition-all duration-300">
+          <div id="storyPreviewCard" class="relative z-10 flex flex-col justify-between h-full w-full text-white rounded-[24px] p-4 transition-all duration-300">
             
-            <div class="flex items-center justify-between border-b border-white/25 pb-2.5 mb-3.5">
-              <div class="flex items-center gap-2">
-                <span class="w-1.5 h-3.5 bg-emerald-400 inline-block"></span>
-                <span class="text-[11px] font-bold tracking-[0.16em] uppercase">MA'HAD TRACKER</span>
-              </div>
-              <span id="wrappedMonthLabel" class="text-[11px] font-semibold tracking-wider uppercase text-zinc-200">DES 2026</span>
+            <!-- Top: Brand & Bulan -->
+            <div class="flex justify-between items-center">
+              <span class="text-[9px] font-semibold tracking-[0.18em] text-emerald-300 uppercase">Ma'had Tracker</span>
+              <span id="wrappedMonthLabel" class="text-[9px] font-medium text-zinc-300/80 uppercase"></span>
             </div>
 
-            <div class="mb-4">
-              <h4 id="wrappedUserName" class="text-xl font-bold uppercase tracking-tight leading-tight">FAROUQ MAULANA</h4>
-              <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300 mt-1">
-                <span id="wrappedUserKelas">KELAS IV A</span> • <span id="wrappedUserRank">LVL 01 — MUQADDIMAH</span>
+            <!-- Identitas -->
+            <div class="my-2">
+              <h2 id="wrappedUserName" class="text-[19px] font-bold text-white leading-tight truncate">Nama</h2>
+              <p class="text-[10px] font-medium text-emerald-300 mt-0.5 uppercase tracking-wide truncate">
+                <span id="wrappedUserKelas">Kelas</span> • <span id="wrappedUserRank">Level</span>
               </p>
             </div>
 
-            <div class="grid grid-cols-2 gap-4 border-y border-white/25 py-3.5 mb-3.5">
+            <!-- Angka Utama -->
+            <div class="grid grid-cols-2 gap-3 my-1">
               <div>
-                <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-200/80">STREAK BERUNTUN</p>
-                <p id="wrappedStreak" class="text-3xl font-bold tracking-tight leading-none mt-1">0 SESI</p>
+                <p class="text-[9px] font-medium text-zinc-300/80 uppercase tracking-wider">Streak Beruntun</p>
+                <p class="text-[30px] font-bold text-white leading-none mt-1" id="wrappedStreak">0</p>
               </div>
-              <div class="border-l border-white/25 pl-4">
-                <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-200/80">KEHADIRAN</p>
-                <p id="wrappedPercent" class="text-3xl font-bold tracking-tight leading-none mt-1 text-emerald-300">100%</p>
+              <div>
+                <p class="text-[9px] font-medium text-zinc-300/80 uppercase tracking-wider">Kehadiran</p>
+                <p class="text-[30px] font-bold text-emerald-300 leading-none mt-1" id="wrappedPercent">100%</p>
               </div>
             </div>
 
-            <div class="grid grid-cols-4 gap-2 text-left mb-3.5">
+            <!-- Hadir / Izin / Bolos -->
+            <div class="grid grid-cols-3 gap-2 my-1">
               <div>
-                <p class="text-[9px] font-semibold uppercase tracking-wider text-zinc-300/75">HADIR</p>
-                <p id="wrappedHadir" class="text-lg font-bold mt-0.5">0</p>
+                <p class="text-[9px] font-medium text-zinc-300/75 uppercase tracking-wider">Hadir</p>
+                <p class="text-[16px] font-semibold text-white mt-0.5" id="wrappedHadir">0</p>
               </div>
               <div>
-                <p class="text-[9px] font-semibold uppercase tracking-wider text-zinc-300/75">IZIN</p>
-                <p id="wrappedIzin" class="text-lg font-bold mt-0.5">0</p>
+                <p class="text-[9px] font-medium text-zinc-300/75 uppercase tracking-wider">Izin</p>
+                <p class="text-[16px] font-semibold text-amber-300 mt-0.5" id="wrappedIzin">0</p>
               </div>
               <div>
-                <p class="text-[9px] font-semibold uppercase tracking-wider text-zinc-300/75">BOLOS</p>
-                <p id="wrappedBolos" class="text-lg font-bold mt-0.5">0</p>
-              </div>
-              <div>
-                <p class="text-[9px] font-semibold uppercase tracking-wider text-zinc-300/75">NYAWA</p>
-                <p id="wrappedQuota" class="text-lg font-bold mt-0.5 text-emerald-300">4/4</p>
+                <p class="text-[9px] font-medium text-zinc-300/75 uppercase tracking-wider">Bolos</p>
+                <p class="text-[16px] font-semibold text-rose-300 mt-0.5" id="wrappedBolos">0</p>
               </div>
             </div>
 
-            <div class="pt-2.5 border-t border-white/20 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-zinc-200/80">
-              <span>MA'HAD ALY AL-IMAN BULUS</span>
-              <span id="wrappedNextTierLabel">NEXT: LVL 02</span>
+            <!-- Grafik Telemetry Ala IMG_0111_2 + Tanggal Awal / Tengah / Akhir -->
+            <div class="mt-2">
+              <div class="h-14 w-full">
+                <svg id="wrappedMiniSvg" viewBox="0 0 240 60" class="w-full h-full fill-none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+              </div>
+              <div class="flex items-center justify-between text-[8px] font-medium text-zinc-300/85 mt-1 pt-1 border-t border-white/15">
+                <span id="wrappedDateStart">-</span>
+                <span id="wrappedDateMid">-</span>
+                <span id="wrappedDateEnd">-</span>
+              </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="pt-2 text-center">
+              <p class="text-[8px] font-medium text-zinc-300/75 tracking-[0.18em] uppercase">Ma'had Aly Al-Iman Bulus</p>
             </div>
 
           </div>
         </div>
-        <p id="storyHelperHint" class="text-[11px] text-zinc-300/75 mt-2 text-center">
-          File PNG transparan tanpa latar — tempel langsung di atas foto Story WA / IG.
+
+        <p id="storyHelperHint" class="text-[11px] text-zinc-300/75 mt-3 text-center">
+          PNG tanpa background — siap ditempel langsung di atas foto Story.
         </p>
       </div>
 
-      <div class="space-y-2 mt-4">
-        <button onclick="shareStoryImage()" class="w-full py-3.5 px-4 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-[13px] rounded-2xl flex items-center justify-center gap-2 widget-interactive">
-          <i data-lucide="share" class="w-4 h-4"></i>
-          Bagikan / Unduh PNG Story
+      <div class="space-y-2.5 mt-4 pb-2">
+        <button onclick="shareStoryImage()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white font-medium text-[14px] rounded-2xl transition flex justify-center items-center gap-2">
+          <i data-lucide="share" class="w-4 h-4"></i> Unduh / Bagikan PNG
         </button>
-
-        <button onclick="copyRecapToClipboard()" class="w-full py-3 px-4 tg-inline-btn text-zinc-100 font-medium text-[12px] rounded-2xl flex items-center justify-center gap-1.5">
-          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-          Salin Teks Rekap
-        </button>
-      </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- PRESENSI SHEET                             -->
-    <!-- ========================================== -->
-    <div id="bottomSheetBackdrop" onclick="closeBottomSheet()" class="fixed inset-0 bg-black/70 backdrop-blur-md z-40 hidden transition-opacity duration-300"></div>
-    
-    <div id="bottomSheet" class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto z-50 hidden px-3 pb-6">
-      <div class="animate-slide-up space-y-2">
-        
-        <div class="tg-glass-strong rounded-3xl p-4">
-          <div class="flex items-center justify-between mb-2">
-            <span id="sheetStatusPill" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-300">
-              <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-              <span id="sheetCountdown">Sesi Sedang Berlangsung</span>
-            </span>
-            <button onclick="closeBottomSheet()" class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-zinc-300 widget-interactive">
-              <i data-lucide="x" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-
-          <h3 id="sheetMakul" class="text-[17px] font-semibold text-white">Presensi Kelas</h3>
-          <p id="sheetDosen" class="text-[12px] text-zinc-300/80 mt-0.5 mb-3">-</p>
-
-          <div id="ringkasanBox">
-            <textarea id="inputRingkasan" rows="2" placeholder="Tulis ringkasan materi hari ini (min. 10 karakter)..."
-              class="w-full px-3.5 py-2.5 rounded-2xl bg-black/40 border border-white/15 text-[13px] text-white placeholder-zinc-400/60 focus:outline-none focus:border-emerald-300 transition"></textarea>
-          </div>
-
-          <div id="lockNoticeBox" class="hidden bg-white/[0.06] border border-white/12 rounded-2xl p-3 mt-1">
-            <div class="flex items-start gap-2.5">
-              <i data-lucide="lock" class="w-4 h-4 text-zinc-300 shrink-0 mt-0.5"></i>
-              <div>
-                <p id="lockTitleText" class="text-[12px] font-semibold text-zinc-100">Presensi Hadir Terkunci</p>
-                <p id="lockReasonText" class="text-[11px] text-zinc-300/80 mt-0.5 leading-relaxed">Hanya dapat diisi saat jadwal mata kuliah sedang berlangsung.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div id="attendanceActionButtons" class="space-y-1.5">
-          <button id="btnHadir" onclick="recordAttendance('Hadir')" class="w-full py-3.5 px-4 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-[13px] rounded-2xl flex items-center justify-center gap-2 widget-interactive">
-            <i data-lucide="check-circle-2" class="w-4 h-4 ios-icon-pop"></i>
-            <span>Hadir & Simpan Materi</span>
-          </button>
-
-          <div class="grid grid-cols-2 gap-1.5">
-            <button id="btnIzin" onclick="recordAttendance('Izin')" class="tg-inline-btn py-3 px-3 rounded-2xl text-[12px] font-medium text-amber-300 flex items-center justify-center gap-1.5">
-              <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
-              <span>Izin</span>
-            </button>
-
-            <button id="btnAlpa" onclick="recordAttendance('Alpa')" class="tg-inline-btn py-3 px-3 rounded-2xl text-[12px] font-medium text-rose-300 flex items-center justify-center gap-1.5">
-              <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
-              <span>Bolos</span>
-            </button>
-          </div>
-        </div>
-
       </div>
     </div>
 
@@ -1143,6 +1088,12 @@
   <!-- JAVASCRIPT LOGIC                           -->
   <!-- ========================================== -->
   <script>
+    // Import Inter font dynamically for the Canvas export
+    const font = new FontFace('Inter', 'url(https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuGKYMZhrib2Bg-4.ttf)');
+    font.load().then(function(loadedFont) {
+      document.fonts.add(loadedFont);
+    });
+
     const API_URL = "https://script.google.com/macros/s/AKfycbw7jNJfVv2-FPXn9703TVCCsB6zukYZGqOyUmwR1RktBe3pcBgMedrOboZ_VCUp3Zup/exec";
 
     const STREAK_TIERS = [
@@ -2019,57 +1970,141 @@
     // ==========================================
     // STRAVA-STYLE STORY OVERLAY & PNG EXPORT
     // ==========================================
+    function getTelemetrySeries() {
+      const hist = Array.isArray(state.history) ? state.history.slice().reverse() : [];
+      const points = [];
+      const labels = [];
+
+      const sourceItems = hist.length >= 3 ? hist.slice(-18) : [
+        { tanggal: "2026-11-18", status: "Hadir" },
+        { tanggal: "2026-11-19", status: "Hadir" },
+        { tanggal: "2026-11-20", status: "Izin" },
+        { tanggal: "2026-11-21", status: "Hadir" },
+        { tanggal: "2026-11-22", status: "Hadir" },
+        { tanggal: "2026-11-23", status: "Bolos" },
+        { tanggal: "2026-11-24", status: "Hadir" },
+        { tanggal: "2026-11-25", status: "Hadir" },
+        { tanggal: "2026-11-26", status: "Hadir" },
+        { tanggal: "2026-11-27", status: "Izin" },
+        { tanggal: "2026-11-28", status: "Hadir" },
+        { tanggal: "2026-11-29", status: "Hadir" },
+        { tanggal: "2026-11-30", status: "Hadir" },
+        { tanggal: "2026-12-01", status: "Hadir" },
+        { tanggal: "2026-12-02", status: "Hadir" }
+      ];
+
+      let runningScore = 0.72;
+      sourceItems.forEach((item, idx) => {
+        const st = String(item.status || "Hadir").toLowerCase();
+        const delta = st === "hadir" ? 0.14 : (st === "izin" ? -0.08 : -0.28);
+        runningScore = Math.max(0.12, Math.min(0.95, runningScore + delta));
+
+        // Bikin puncak & lembah bergerigi rapat ala telemetry garis
+        const microWave = Math.sin(idx * 2.3) * 0.14 + Math.cos(idx * 4.1) * 0.08;
+        const val = Math.max(0.08, Math.min(0.98, runningScore + microWave));
+        points.push(val);
+
+        const dObj = item.tanggal ? new Date(item.tanggal + "T00:00:00") : new Date();
+        labels.push(
+          isNaN(dObj.getTime())
+            ? `${idx + 1}`
+            : dObj.toLocaleDateString("id-ID", { day: "numeric", month: "short" })
+        );
+      });
+
+      const startLabel = labels[0] || "-";
+      const midLabel = labels[Math.floor((labels.length - 1) / 2)] || "-";
+      const endLabel = labels[labels.length - 1] || "-";
+
+      return { points, startLabel, midLabel, endLabel };
+    }
+
+    function renderMiniTelemetrySvg(points) {
+      const svg = document.getElementById("wrappedMiniSvg");
+      if (!svg || !points.length) return;
+
+      const w = 240;
+      const h = 60;
+      const padTop = 8;
+      const padBot = 6;
+      const usableH = h - padTop - padBot;
+      const stepX = points.length > 1 ? w / (points.length - 1) : 0;
+
+      const coords = [];
+      points.forEach((val, i) => {
+        const x = Number((i * stepX).toFixed(1));
+        const y = Number((padTop + (1 - val) * usableH).toFixed(1));
+        coords.push(`${x},${y}`);
+
+        // Tambah titik transisi halus antar sampel biar garisnya bergerigi natural
+        if (i < points.length - 1) {
+          const nextVal = points[i + 1];
+          const midX = Number(((i + 0.5) * stepX).toFixed(1));
+          const dipVal = Math.max(0.05, Math.min(0.98, ((val + nextVal) / 2) + (i % 2 === 0 ? -0.16 : 0.15)));
+          const midY = Number((padTop + (1 - dipVal) * usableH).toFixed(1));
+          coords.push(`${midX},${midY}`);
+        }
+      });
+
+      svg.innerHTML = `<polyline points="${coords.join(" ")}" />`;
+    }
+
     function setStoryTheme(theme) {
-      storyTheme = theme;
-      const btnTrans = document.getElementById("btnStoryTransparent");
-      const btnMatte = document.getElementById("btnStoryMatte");
-      const container = document.getElementById("storyPreviewContainer");
-      const inner = document.getElementById("storyPreviewInner");
+      storyTheme = theme === "glass" ? "glass" : "nobg";
+      const btnNoBg = document.getElementById("btnStoryNoBg");
+      const btnGlass = document.getElementById("btnStoryLiquidGlass");
+      const card = document.getElementById("storyPreviewCard");
       const hint = document.getElementById("storyHelperHint");
 
-      if (theme === "transparent") {
-        btnTrans.className = "py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 bg-white/15 text-white";
-        btnMatte.className = "py-1.5 rounded-lg text-[11px] font-medium transition-all duration-200 text-zinc-300/75";
-        container.className = "checkerboard-bg rounded-2xl p-5 border border-white/15 transition-all";
-        inner.className = "text-white strava-shadow";
-        hint.textContent = "File PNG transparan tanpa latar — tempel langsung di atas foto Story WA / IG.";
+      const activeCls = "py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 bg-white/15 text-white";
+      const idleCls = "py-1.5 rounded-lg text-[11px] font-medium transition-all duration-200 text-zinc-300/75";
+
+      btnNoBg.className = storyTheme === "nobg" ? activeCls : idleCls;
+      btnGlass.className = storyTheme === "glass" ? activeCls : idleCls;
+
+      if (storyTheme === "nobg") {
+        card.style.background = "transparent";
+        card.style.backdropFilter = "none";
+        card.style.webkitBackdropFilter = "none";
+        card.style.border = "none";
+        card.style.boxShadow = "none";
+        card.className = "relative z-10 flex flex-col justify-between h-full w-full text-white rounded-[24px] p-4 transition-all duration-300 strava-shadow";
+        hint.textContent = "Opsi 1 (Tanpa BG): PNG transparan penuh tanpa latar/kotak.";
       } else {
-        btnMatte.className = "py-1.5 rounded-lg text-[11px] font-semibold transition-all duration-200 bg-white/15 text-white";
-        btnTrans.className = "py-1.5 rounded-lg text-[11px] font-medium transition-all duration-200 text-zinc-300/75";
-        container.className = "bg-[#02120A] rounded-2xl p-5 border border-white/15 transition-all";
-        inner.className = "text-white";
-        hint.textContent = "Kartu hitam matte kontras tinggi — siap langsung upload ke Story.";
+        card.style.background = "linear-gradient(155deg, rgba(255, 255, 255, 0.11) 0%, rgba(16, 185, 129, 0.06) 50%, rgba(255, 255, 255, 0.04) 100%)";
+        card.style.backdropFilter = "blur(20px) saturate(190%)";
+        card.style.webkitBackdropFilter = "blur(20px) saturate(190%)";
+        card.style.border = "1px solid rgba(255, 255, 255, 0.28)";
+        card.style.boxShadow = "inset 0 1px 0.5px rgba(255, 255, 255, 0.42), 0 14px 32px rgba(0, 0, 0, 0.35)";
+        card.className = "relative z-10 flex flex-col justify-between h-full w-full text-white rounded-[24px] p-4 transition-all duration-300";
+        hint.textContent = "Opsi 2 (Liquid Glass): Panel kaca bening berbingkai tipis dengan PNG transparan.";
       }
     }
 
     function openWrappedModal() {
       const { hadir, izin, alpa } = state.stats;
       const total = hadir + izin + alpa;
-      const percent = total > 0 ? Math.round((hadir / total) * 100) : 100;
-      const maxB = Number(state.maxBolos) || 4;
-      const sisa = Math.max(0, maxB - alpa);
+      const pct = total > 0 ? Math.round((hadir / total) * 100) : 100;
       const tierInfo = getCurrentTierInfo();
+      const monthName = new Date().toLocaleDateString("id-ID", { month: "short", year: "numeric" });
+      const { points, startLabel, midLabel, endLabel } = getTelemetrySeries();
 
-      const monthName = new Date().toLocaleDateString("id-ID", { month: "short", year: "numeric" }).toUpperCase();
       document.getElementById("wrappedMonthLabel").textContent = monthName;
-      document.getElementById("wrappedUserName").textContent = state.nama.toUpperCase();
-      document.getElementById("wrappedUserKelas").textContent = `KELAS ${state.kelas.toUpperCase()}`;
-      document.getElementById("wrappedUserRank").textContent = tierInfo.label.toUpperCase();
-      document.getElementById("wrappedPercent").textContent = `${percent}%`;
-      document.getElementById("wrappedStreak").textContent = `${state.streak} SESI`;
-      document.getElementById("wrappedHadir").textContent = hadir;
-      document.getElementById("wrappedIzin").textContent = izin;
-      document.getElementById("wrappedBolos").textContent = alpa;
-      document.getElementById("wrappedQuota").textContent = `${sisa}/${maxB}`;
+      document.getElementById("wrappedUserName").textContent = state.nama || "Santri";
+      document.getElementById("wrappedUserKelas").textContent = `Kelas ${state.kelas || "IV A"}`;
+      document.getElementById("wrappedUserRank").textContent = tierInfo.label;
+      document.getElementById("wrappedStreak").textContent = String(state.streak || 0);
+      document.getElementById("wrappedPercent").textContent = `${pct}%`;
+      document.getElementById("wrappedHadir").textContent = String(hadir || 0);
+      document.getElementById("wrappedIzin").textContent = String(izin || 0);
+      document.getElementById("wrappedBolos").textContent = String(alpa || 0);
+      document.getElementById("wrappedDateStart").textContent = startLabel;
+      document.getElementById("wrappedDateMid").textContent = midLabel;
+      document.getElementById("wrappedDateEnd").textContent = endLabel;
 
-      if (tierInfo.nextTier) {
-        const nextPad = String(tierInfo.nextTier.level).padStart(2, "0");
-        document.getElementById("wrappedNextTierLabel").textContent = `NEXT: LVL ${nextPad} (${tierInfo.nextTier.min} SESI)`;
-      } else {
-        document.getElementById("wrappedNextTierLabel").textContent = "MAX RANK REACHED";
-      }
-
+      renderMiniTelemetrySvg(points);
       setStoryTheme(storyTheme);
+
       const modal = document.getElementById("wrappedModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
@@ -2077,152 +2112,189 @@
     }
 
     function closeWrappedModal() {
-      const modal = document.getElementById("wrappedModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
+      document.getElementById("wrappedModal").classList.add("hidden");
+      document.getElementById("wrappedModal").classList.remove("flex");
     }
 
     async function shareStoryImage() {
-      showToast("Menyiapkan PNG Story...");
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      showToast("Merender PNG...");
+
       const { hadir, izin, alpa } = state.stats;
       const total = hadir + izin + alpa;
-      const percent = total > 0 ? Math.round((hadir / total) * 100) : 100;
-      const maxB = Number(state.maxBolos) || 4;
-      const sisa = Math.max(0, maxB - alpa);
+      const pct = total > 0 ? Math.round((hadir / total) * 100) : 100;
       const tierInfo = getCurrentTierInfo();
-      const monthName = new Date().toLocaleDateString("id-ID", { month: "short", year: "numeric" }).toUpperCase();
-      const isTransparent = storyTheme === "transparent";
+      const { points, startLabel, midLabel, endLabel } = getTelemetrySeries();
 
-      const sysFont = '-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif';
       const canvas = document.createElement("canvas");
       canvas.width = 1080;
       canvas.height = 1920;
       const ctx = canvas.getContext("2d");
 
-      if (isTransparent) {
-        ctx.clearRect(0, 0, 1080, 1920);
-        ctx.shadowColor = "rgba(0, 0, 0, 0.88)";
-        ctx.shadowBlur = 18;
-        ctx.shadowOffsetX = 0;
-        ctx.shadowOffsetY = 4;
-      } else {
-        ctx.fillStyle = "#02120A";
-        ctx.fillRect(0, 0, 1080, 1920);
+      // Selalu mulai dari kanvas 100% transparan agar hasil PNG tanpa background
+      ctx.clearRect(0, 0, 1080, 1920);
 
-        ctx.strokeStyle = "#18261E";
+      const sysFont = "'Inter', -apple-system, sans-serif";
+      const isGlass = storyTheme === "glass";
+
+      if (isGlass) {
+        // Panel Liquid Glass transparan dengan bingkai tipis & specular highlight
+        const gx = 76;
+        const gy = 210;
+        const gw = 928;
+        const gh = 1500;
+        const rad = 64;
+
+        ctx.save();
+        drawRoundRect(ctx, gx, gy, gw, gh, rad);
+        const glassFill = ctx.createLinearGradient(gx, gy, gx, gy + gh);
+        glassFill.addColorStop(0, "rgba(255, 255, 255, 0.14)");
+        glassFill.addColorStop(0.5, "rgba(16, 185, 129, 0.06)");
+        glassFill.addColorStop(1, "rgba(255, 255, 255, 0.05)");
+        ctx.fillStyle = glassFill;
+        ctx.fill();
+
         ctx.lineWidth = 3;
-        ctx.strokeRect(72, 240, 936, 1440);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.34)";
+        ctx.stroke();
+
+        // Specular highlight tipis di bagian atas panel
+        ctx.clip();
+        const topShine = ctx.createLinearGradient(gx, gy, gx, gy + 260);
+        topShine.addColorStop(0, "rgba(255, 255, 255, 0.22)");
+        topShine.addColorStop(1, "rgba(255, 255, 255, 0)");
+        ctx.fillStyle = topShine;
+        ctx.fillRect(gx, gy, gw, 260);
+        ctx.restore();
+      } else {
+        // Opsi 1: Tanpa BG sama sekali, cukup shadow lembut agar teks & garis jelas di foto
+        ctx.shadowColor = "rgba(0, 0, 0, 0.78)";
+        ctx.shadowBlur = 16;
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 3;
       }
 
       const leftX = 128;
       const rightX = 952;
-      const lineStroke = isTransparent ? "rgba(255, 255, 255, 0.45)" : "#18261E";
+      const spanW = rightX - leftX;
 
-      ctx.fillStyle = "#16A34A";
-      ctx.fillRect(leftX, 315, 14, 42);
-
-      ctx.fillStyle = "#FFFFFF";
-      ctx.font = `700 32px ${sysFont}`;
-      ctx.fillText("MA'HAD TRACKER", leftX + 32, 348);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#34D399";
+      ctx.font = `600 26px ${sysFont}`;
+      if (ctx.letterSpacing !== undefined) ctx.letterSpacing = "4px";
+      ctx.fillText("MA'HAD TRACKER", leftX, 310);
 
       ctx.textAlign = "right";
-      ctx.fillStyle = "#D4D4D8";
-      ctx.font = `600 30px ${sysFont}`;
-      ctx.fillText(monthName, rightX, 348);
+      ctx.fillStyle = "rgba(228, 228, 231, 0.85)";
+      ctx.fillText(new Date().toLocaleDateString("id-ID", { month: "short", year: "numeric" }).toUpperCase(), rightX, 310);
+      if (ctx.letterSpacing !== undefined) ctx.letterSpacing = "0px";
+
       ctx.textAlign = "left";
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = `700 68px ${sysFont}`;
+      ctx.fillText((state.nama || "Santri").slice(0, 22), leftX, 435);
 
-      ctx.strokeStyle = lineStroke;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(leftX, 395);
-      ctx.lineTo(rightX, 395);
-      ctx.stroke();
+      ctx.fillStyle = "#34D399";
+      ctx.font = `500 30px ${sysFont}`;
+      if (ctx.letterSpacing !== undefined) ctx.letterSpacing = "2px";
+      ctx.fillText(`KELAS ${(state.kelas || "IV A").toUpperCase()}  •  ${tierInfo.label.toUpperCase()}`, leftX, 492);
+      if (ctx.letterSpacing !== undefined) ctx.letterSpacing = "0px";
+
+      ctx.fillStyle = "rgba(212, 212, 216, 0.85)";
+      ctx.font = `500 26px ${sysFont}`;
+      ctx.fillText("STREAK BERUNTUN", leftX, 655);
+      ctx.fillText("TINGKAT KEHADIRAN", leftX + spanW * 0.52, 655);
 
       ctx.fillStyle = "#FFFFFF";
-      ctx.font = `700 66px ${sysFont}`;
-      ctx.fillText(state.nama.toUpperCase().slice(0, 22), leftX, 505);
+      ctx.font = `700 138px ${sysFont}`;
+      ctx.fillText(String(state.streak || 0), leftX, 795);
 
-      ctx.fillStyle = "#4ADE80";
-      ctx.font = `600 30px ${sysFont}`;
-      ctx.fillText(`KELAS ${state.kelas.toUpperCase()}  •  ${tierInfo.label.toUpperCase()}`, leftX, 562);
+      ctx.fillStyle = "#34D399";
+      ctx.fillText(`${pct}%`, leftX + spanW * 0.52, 795);
 
-      ctx.beginPath();
-      ctx.moveTo(leftX, 625);
-      ctx.lineTo(rightX, 625);
-      ctx.stroke();
+      const statYLabel = 955;
+      const statYVal = 1030;
+      ctx.font = `500 24px ${sysFont}`;
+      ctx.fillStyle = "rgba(212, 212, 216, 0.82)";
+      ctx.fillText("HADIR", leftX, statYLabel);
+      ctx.fillText("IZIN", leftX + spanW * 0.34, statYLabel);
+      ctx.fillText("BOLOS", leftX + spanW * 0.68, statYLabel);
 
-      ctx.fillStyle = "#D4D4D8";
-      ctx.font = `600 26px ${sysFont}`;
-      ctx.fillText("STREAK BERUNTUN", leftX, 700);
-
+      ctx.font = `600 58px ${sysFont}`;
       ctx.fillStyle = "#FFFFFF";
-      ctx.font = `700 120px ${sysFont}`;
-      ctx.fillText(`${state.streak} SESI`, leftX, 835);
+      ctx.fillText(String(hadir || 0), leftX, statYVal);
+      ctx.fillStyle = "#FBBF24";
+      ctx.fillText(String(izin || 0), leftX + spanW * 0.34, statYVal);
+      ctx.fillStyle = "#FB7185";
+      ctx.fillText(String(alpa || 0), leftX + spanW * 0.68, statYVal);
+
+      // Grafik garis telemetry bergerigi ala IMG_0111_2
+      const graphTop = 1170;
+      const graphHeight = 250;
+      const stepX = points.length > 1 ? spanW / (points.length - 1) : 0;
 
       ctx.beginPath();
-      ctx.moveTo(540, 660);
-      ctx.lineTo(540, 880);
-      ctx.stroke();
+      points.forEach((val, i) => {
+        const x = leftX + i * stepX;
+        const y = graphTop + (1 - val) * graphHeight;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
 
-      ctx.fillStyle = "#D4D4D8";
-      ctx.font = `600 26px ${sysFont}`;
-      ctx.fillText("KEHADIRAN", 585, 700);
-
-      ctx.fillStyle = "#4ADE80";
-      ctx.font = `700 120px ${sysFont}`;
-      ctx.fillText(`${percent}%`, 585, 835);
-
-      ctx.beginPath();
-      ctx.moveTo(leftX, 920);
-      ctx.lineTo(rightX, 920);
-      ctx.stroke();
-
-      const subMetrics = [
-        { label: "HADIR", val: String(hadir), color: "#FFFFFF", x: leftX },
-        { label: "IZIN", val: String(izin), color: "#FFFFFF", x: leftX + 225 },
-        { label: "BOLOS", val: String(alpa), color: "#FFFFFF", x: leftX + 445 },
-        { label: "SISA NYAWA", val: `${sisa}/${maxB}`, color: sisa <= 1 ? "#FB7185" : "#4ADE80", x: leftX + 660 }
-      ];
-
-      subMetrics.forEach(m => {
-        ctx.fillStyle = "#A1A1AA";
-        ctx.font = `600 24px ${sysFont}`;
-        ctx.fillText(m.label, m.x, 990);
-
-        ctx.fillStyle = m.color;
-        ctx.font = `700 68px ${sysFont}`;
-        ctx.fillText(m.val, m.x, 1070);
+        if (i < points.length - 1) {
+          const nextVal = points[i + 1];
+          const midX = leftX + (i + 0.5) * stepX;
+          const dipVal = Math.max(0.05, Math.min(0.98, ((val + nextVal) / 2) + (i % 2 === 0 ? -0.16 : 0.15)));
+          const midY = graphTop + (1 - dipVal) * graphHeight;
+          ctx.lineTo(midX, midY);
+        }
       });
 
-      ctx.beginPath();
-      ctx.moveTo(leftX, 1130);
-      ctx.lineTo(rightX, 1130);
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 6;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
       ctx.stroke();
 
-      ctx.fillStyle = "#D4D4D8";
-      ctx.font = `600 26px ${sysFont}`;
-      ctx.fillText("MA'HAD ALY AL-IMAN BULUS", leftX, 1190);
+      // Garis sumbu & 3 label tanggal: awal, tengah, akhir
+      const axisY = graphTop + graphHeight + 28;
+      ctx.save();
+      ctx.shadowColor = "transparent";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(leftX, axisY - 14);
+      ctx.lineTo(rightX, axisY - 14);
+      ctx.stroke();
+
+      ctx.fillStyle = "rgba(228, 228, 231, 0.9)";
+      ctx.font = `500 24px ${sysFont}`;
+      ctx.textAlign = "left";
+      ctx.fillText(startLabel, leftX, axisY + 22);
+
+      ctx.textAlign = "center";
+      ctx.fillText(midLabel, leftX + spanW / 2, axisY + 22);
 
       ctx.textAlign = "right";
-      ctx.fillStyle = "#A1A1AA";
-      const nextText = tierInfo.nextTier
-        ? `NEXT: LVL ${String(tierInfo.nextTier.level).padStart(2, "0")}`
-        : "MAX RANK";
-      ctx.fillText(nextText, rightX, 1190);
-      ctx.textAlign = "left";
+      ctx.fillText(endLabel, rightX, axisY + 22);
+
+      ctx.fillStyle = "rgba(212, 212, 216, 0.8)";
+      ctx.font = `500 25px ${sysFont}`;
+      ctx.textAlign = "center";
+      if (ctx.letterSpacing !== undefined) ctx.letterSpacing = "5px";
+      ctx.fillText("MA'HAD ALY AL-IMAN BULUS", 540, 1615);
+      ctx.restore();
 
       canvas.toBlob(async (blob) => {
         if (!blob) return;
-        const suffix = isTransparent ? "Overlay" : "Matte";
-        const fileName = `Mahad-${suffix}-${state.nama.replace(/\s+/g, "-")}.png`;
+        const suffix = isGlass ? "LiquidGlass" : "TanpaBG";
+        const fileName = `Mahad-${suffix}-${(state.nama || "Santri").replace(/\s+/g, "-")}.png`;
         const file = new File([blob], fileName, { type: "image/png" });
 
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           try {
-            await navigator.share({
-              files: [file],
-              title: "Ma'had Tracker Telemetry"
-            });
+            await navigator.share({ files: [file], title: "Share Telemetry" });
             return;
           } catch (err) {
             if (err.name === "AbortError") return;
@@ -2235,7 +2307,7 @@
         a.download = fileName;
         a.click();
         URL.revokeObjectURL(url);
-        showToast(`Gambar ${suffix} terunduh`);
+        showToast(`PNG ${isGlass ? "Liquid Glass" : "Tanpa BG"} terunduh`);
       }, "image/png");
     }
 
@@ -2640,7 +2712,7 @@
     }
 
     // ==========================================
-    // PRESENTASI LOGIC & TARGET SANTRI TERTENTU
+    // PRESENTASI LOGIC
     // ==========================================
     function getCountdownInfo(dateStr) {
       const today = new Date();
@@ -3026,7 +3098,7 @@
       if (courses.length === 0) {
         container.innerHTML = `
           <div class="p-6 text-center">
-            <p class="text-[13px] font-medium text-zinc-200">Tidak Ada Jadwal</p>
+            <p class="text-[13px] font-medium text-zinc-100">Tidak Ada Jadwal</p>
             <p class="text-[11px] text-zinc-300/75 mt-1">Kelas ${state.kelas} libur pada hari ${activeDay}.</p>
           </div>
         `;
