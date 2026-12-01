@@ -1,8 +1,11 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0F172A" />
   <title>Ma'had Tracker — Presensi & Jadwal</title>
   
   <!-- Tailwind CSS CDN -->
@@ -18,6 +21,7 @@
 
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -25,8 +29,8 @@
           },
           boxShadow: {
             'soft': '0 10px 40px -10px rgba(15, 23, 42, 0.06)',
-            'glow': '0 0 25px -5px rgba(16, 185, 129, 0.25)',
-            'violet-glow': '0 10px 25px -5px rgba(124, 58, 237, 0.22)',
+            'glow': '0 0 25px -5px rgba(16, 185, 129, 0.28)',
+            'violet-glow': '0 10px 25px -5px rgba(124, 58, 237, 0.25)',
           }
         }
       }
@@ -35,8 +39,14 @@
 
   <style>
     body {
-      background-color: #E2E8F0;
+      background-color: #0F172A;
       -webkit-tap-highlight-color: transparent;
+    }
+    .safe-top {
+      padding-top: max(1.75rem, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -50,47 +60,70 @@
       to { transform: translateY(0); opacity: 1; }
     }
     .animate-slide-up {
-      animation: slideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shimmer {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+    .skeleton {
+      background: linear-gradient(90deg, rgba(148,163,184,0.14) 25%, rgba(148,163,184,0.28) 50%, rgba(148,163,184,0.14) 75%);
+      background-size: 800px 100%;
+      animation: shimmer 1.4s infinite linear;
     }
   </style>
 </head>
-<body class="font-sans text-slate-800 antialiased selection:bg-emerald-500 selection:text-white">
+<body class="font-sans text-slate-800 dark:text-slate-100 antialiased selection:bg-emerald-500 selection:text-white">
 
-  <!-- Mobile App Shell (Max-width 480px) -->
-  <div id="app" class="max-w-[480px] mx-auto min-h-screen bg-slate-50 relative overflow-x-hidden shadow-2xl flex flex-col justify-between pb-24">
+  <!-- Mobile App Shell -->
+  <div id="app" class="max-w-[480px] mx-auto min-h-screen bg-slate-50 dark:bg-slate-950 relative overflow-x-hidden shadow-2xl flex flex-col justify-between pb-24 transition-colors duration-300">
     
-    <!-- Decorative Top Gradient Mesh -->
-    <div class="absolute top-0 inset-x-0 h-72 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-50 pointer-events-none"></div>
+    <!-- Top Dark Gradient Mesh (Menyatu dengan Status Bar iPhone/Android) -->
+    <div class="absolute top-0 inset-x-0 h-72 bg-gradient-to-b from-slate-900 via-slate-900 to-slate-50 dark:to-slate-950 pointer-events-none transition-colors duration-300"></div>
 
     <!-- Main Content Wrapper -->
-    <div class="relative z-10 px-5 pt-7">
+    <div class="relative z-10 px-5 safe-top">
       
-      <!-- 1. Top Header & Profile Trigger -->
+      <!-- 1. Top Header & Controls -->
       <header class="flex items-center justify-between mb-6">
         <div>
           <div class="flex items-center gap-2">
-            <p class="text-xs font-medium text-slate-400 tracking-wide uppercase">Ma'had Aly Al-Iman</p>
-            <span id="syncIndicator" class="hidden items-center gap-1 text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+            <p class="text-[11px] font-semibold text-slate-400 tracking-wider uppercase">Ma'had Aly Al-Iman</p>
+            <span id="syncIndicator" class="hidden items-center gap-1 text-[10px] font-semibold text-emerald-400 bg-emerald-500/15 px-2 py-0.5 rounded-full">
               <i data-lucide="refresh-cw" class="w-2.5 h-2.5 animate-spin"></i> Sync
             </span>
           </div>
           <h1 id="greetingName" class="text-xl font-bold text-white tracking-tight mt-0.5">Halo, Farouq 👋</h1>
         </div>
-        <button onclick="openOnboarding()" class="flex items-center gap-2 bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 px-3.5 py-2 rounded-2xl text-white transition active:scale-95">
-          <span id="badgeKelas" class="text-xs font-semibold tracking-wide">Kelas IV A</span>
-          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-emerald-400"></i>
-        </button>
+
+        <div class="flex items-center gap-2">
+          <!-- Dark Mode Toggle -->
+          <button onclick="toggleDarkMode()" aria-label="Mode Gelap" class="w-9 h-9 rounded-2xl bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 flex items-center justify-center text-slate-200 transition active:scale-95">
+            <i id="darkIcon" data-lucide="moon" class="w-4 h-4"></i>
+          </button>
+
+          <!-- Profile & Custom Alarm Settings -->
+          <button onclick="openOnboarding()" class="flex items-center gap-2 bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/15 px-3 py-2 rounded-2xl text-white transition active:scale-95">
+            <span id="badgeKelas" class="text-xs font-semibold tracking-wide">IV A</span>
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-emerald-400"></i>
+          </button>
+        </div>
       </header>
 
-      <!-- 2. Glassmorphism Rekap Bulanan Card -->
-      <section class="bg-white/95 backdrop-blur-xl rounded-3xl p-5 shadow-soft border border-white mb-6">
-        <div class="flex items-center justify-between mb-4">
+      <!-- 2. Glassmorphism Rekap Bulanan & Kuota Nyawa Bolos (Tap to Inspect History) -->
+      <section onclick="openHistoryModal()" class="cursor-pointer bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl rounded-3xl p-5 shadow-soft border border-white dark:border-slate-800 mb-6 transition active:scale-[0.99]">
+        <div class="flex items-center justify-between mb-3.5">
           <div>
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              Rekap Bulan Ini
-            </span>
-            <h2 class="text-2xl font-extrabold text-slate-900 mt-2 tracking-tight">
+            <div class="flex items-center gap-1.5">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-2.5 py-1 rounded-full">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                Rekap Bulan Ini
+              </span>
+              <span class="text-[10px] font-medium text-slate-400 flex items-center gap-0.5">
+                Detail <i data-lucide="chevron-right" class="w-3 h-3"></i>
+              </span>
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-2 tracking-tight">
               <span id="statPercent">100%</span> <span class="text-xs font-medium text-slate-400">Kehadiran</span>
             </h2>
           </div>
@@ -98,7 +131,7 @@
           <!-- Circular Progress Ring -->
           <div class="relative w-16 h-16 flex items-center justify-center">
             <svg class="w-16 h-16 -rotate-90" viewBox="0 0 36 36">
-              <path class="text-slate-100" stroke-width="3.5" stroke="currentColor" fill="none"
+              <path class="text-slate-100 dark:text-slate-800" stroke-width="3.5" stroke="currentColor" fill="none"
                 d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
               <path id="progressRing" class="text-emerald-500 transition-all duration-700 ease-out" stroke-dasharray="100, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none"
                 d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
@@ -107,17 +140,31 @@
           </div>
         </div>
 
-        <!-- 3 Mini Counters -->
-        <div class="grid grid-cols-3 gap-2.5 pt-3 border-t border-slate-100">
-          <div class="bg-slate-50/80 rounded-2xl p-2.5 text-center">
-            <p class="text-[11px] font-medium text-slate-400">Hadir</p>
-            <p id="statHadir" class="text-base font-bold text-emerald-600 mt-0.5">0</p>
+        <!-- Kuota Nyawa Bolos Bar -->
+        <div class="bg-slate-50 dark:bg-slate-800/70 rounded-2xl p-3 mb-3.5 border border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between text-[11px] mb-1.5">
+            <span class="font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1">
+              <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-rose-500"></i>
+              Kuota Nyawa Bolos
+            </span>
+            <span id="quotaText" class="font-extrabold text-emerald-600 dark:text-emerald-400">Sisa 4 dari 4x</span>
           </div>
-          <div class="bg-slate-50/80 rounded-2xl p-2.5 text-center">
+          <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div id="quotaBar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 100%"></div>
+          </div>
+        </div>
+
+        <!-- 3 Mini Counters -->
+        <div class="grid grid-cols-3 gap-2.5 pt-2.5 border-t border-slate-100 dark:border-slate-800">
+          <div class="bg-slate-50/80 dark:bg-slate-800/50 rounded-2xl p-2 text-center">
+            <p class="text-[11px] font-medium text-slate-400">Hadir</p>
+            <p id="statHadir" class="text-base font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">0</p>
+          </div>
+          <div class="bg-slate-50/80 dark:bg-slate-800/50 rounded-2xl p-2 text-center">
             <p class="text-[11px] font-medium text-slate-400">Izin</p>
             <p id="statIzin" class="text-base font-bold text-amber-500 mt-0.5">0</p>
           </div>
-          <div class="bg-slate-50/80 rounded-2xl p-2.5 text-center">
+          <div class="bg-slate-50/80 dark:bg-slate-800/50 rounded-2xl p-2 text-center">
             <p class="text-[11px] font-medium text-slate-400">Bolos</p>
             <p id="statAlpa" class="text-base font-bold text-rose-500 mt-0.5">0</p>
           </div>
@@ -128,11 +175,11 @@
       <section class="mb-6">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
-            <h3 class="text-sm font-bold text-slate-900">Pengingat Presentasi</h3>
-            <span id="presCountBadge" class="text-[10px] font-extrabold bg-violet-100 text-violet-700 px-2 py-0.5 rounded-full">0</span>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Pengingat Presentasi</h3>
+            <span id="presCountBadge" class="text-[10px] font-extrabold bg-violet-100 dark:bg-violet-500/20 text-violet-700 dark:text-violet-300 px-2 py-0.5 rounded-full">0</span>
           </div>
-          <button onclick="openAddPresentationModal()" class="inline-flex items-center gap-1 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 px-3 py-1.5 rounded-full shadow-sm transition active:scale-95">
-            <i data-lucide="plus" class="w-3.5 h-3.5 text-violet-400"></i>
+          <button onclick="openAddPresentationModal()" class="inline-flex items-center gap-1 text-xs font-bold text-white bg-slate-900 dark:bg-violet-600 hover:opacity-90 px-3 py-1.5 rounded-full shadow-sm transition active:scale-95">
+            <i data-lucide="plus" class="w-3.5 h-3.5 text-violet-400 dark:text-white"></i>
             Tambah Jadwal
           </button>
         </div>
@@ -141,18 +188,16 @@
       </section>
 
       <!-- 4. Day Selector Pills (Ahad - Sabtu) -->
-      <section class="mb-5">
+      <section class="mb-4">
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-sm font-bold text-slate-900">Jadwal Kuliah</h3>
-          <div class="flex items-center gap-1.5">
-            <button onclick="syncWithServer(true)" class="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white border border-slate-200 px-2.5 py-1 rounded-full transition active:scale-95">
-              <i data-lucide="refresh-cw" class="w-3 h-3"></i>
-            </button>
-            <button onclick="triggerSimulatedNotif()" class="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full transition active:scale-95">
-              <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
-              Tes Notif
-            </button>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Jadwal Kuliah</h3>
+            <p id="alarmSummaryLabel" class="text-[10px] font-medium text-slate-400 mt-0.5">Alarm aktif: 60 menit sebelum masuk</p>
           </div>
+          <button onclick="syncWithServer(true)" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-1.5 rounded-full transition active:scale-95">
+            <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+            Sync
+          </button>
         </div>
 
         <div id="dayTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
@@ -165,38 +210,58 @@
 
     <!-- Bottom Floating Helper Info -->
     <div class="px-5 mt-8 text-center">
-      <p class="text-[11px] text-slate-400">Ketuk kartu makul untuk presensi, atau ketuk kartu presentasi untuk detail.</p>
+      <p class="text-[11px] text-slate-400">Tombol Hadir hanya terbuka saat jam mata kuliah berlangsung & wajib menyertakan ringkasan materi.</p>
     </div>
 
     <!-- ========================================== -->
-    <!-- ACTION BOTTOM SHEET (Notif Presensi)       -->
+    <!-- ACTION BOTTOM SHEET (Presensi Anti-Cheat)  -->
     <!-- ========================================== -->
-    <div id="bottomSheetBackdrop" onclick="closeBottomSheet()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 hidden transition-opacity"></div>
+    <div id="bottomSheetBackdrop" onclick="closeBottomSheet()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden transition-opacity"></div>
     
     <div id="bottomSheet" class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto z-50 hidden">
-      <div class="bg-white/95 backdrop-blur-xl rounded-t-[32px] p-6 shadow-[0_-10px_40px_rgba(0,0,0,0.12)] border-t border-white animate-slide-up">
-        <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto mb-5"></div>
+      <div class="bg-white dark:bg-slate-900 rounded-t-[32px] p-6 safe-bottom shadow-[0_-10px_40px_rgba(0,0,0,0.2)] border-t border-slate-100 dark:border-slate-800 animate-slide-up max-h-[90vh] overflow-y-auto">
+        <div class="w-10 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mx-auto mb-5"></div>
 
-        <div class="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200/70 text-amber-700 px-3 py-1 rounded-full text-xs font-semibold mb-3">
+        <div id="sheetStatusPill" class="inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/70 dark:border-emerald-500/20 text-emerald-700 dark:text-emerald-300 px-3 py-1 rounded-full text-xs font-semibold mb-3">
           <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-          <span id="sheetCountdown">Konfirmasi Kehadiran</span>
+          <span id="sheetCountdown">Sesi Sedang Berlangsung</span>
         </div>
 
-        <h3 id="sheetMakul" class="text-xl font-extrabold text-slate-900 tracking-tight">Presensi Kelas</h3>
-        <p id="sheetDosen" class="text-xs font-medium text-slate-500 mt-1 mb-6">-</p>
+        <h3 id="sheetMakul" class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Presensi Kelas</h3>
+        <p id="sheetDosen" class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 mb-4">-</p>
+
+        <!-- Kotak Input Ringkasan Materi (Muncul jika jadwal cocok untuk Hadir) -->
+        <div id="ringkasanBox" class="mb-5">
+          <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">
+            Ringkasan Materi Kuliah <span class="text-rose-500">*</span>
+          </label>
+          <textarea id="inputRingkasan" rows="2" placeholder="Tulis poin materi hari ini (min. 10 karakter), misal: Pembagian hadits mutawatir & ahad..."
+            class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 transition"></textarea>
+        </div>
+
+        <!-- Peringatan Jika Tombol Hadir Terkunci di Luar Jadwal -->
+        <div id="lockNoticeBox" class="hidden mb-5 bg-rose-50 dark:bg-rose-500/10 border border-rose-200/70 dark:border-rose-500/20 rounded-2xl p-3.5">
+          <div class="flex items-start gap-2.5">
+            <i data-lucide="lock" class="w-4 h-4 text-rose-500 shrink-0 mt-0.5"></i>
+            <div>
+              <p class="text-xs font-bold text-rose-700 dark:text-rose-300">Presensi Hadir Terkunci</p>
+              <p id="lockReasonText" class="text-[11px] text-rose-600/90 dark:text-rose-300/80 mt-0.5 leading-relaxed">Hanya dapat diisi saat jadwal mata kuliah sedang berlangsung.</p>
+            </div>
+          </div>
+        </div>
 
         <div class="space-y-2.5">
-          <button onclick="recordAttendance('Hadir')" class="w-full py-4 px-5 bg-emerald-500 hover:bg-emerald-600 active:scale-[0.98] text-white font-bold text-sm rounded-2xl shadow-glow flex items-center justify-center gap-2 transition">
+          <button id="btnHadir" onclick="recordAttendance('Hadir')" class="w-full py-4 px-5 bg-emerald-500 hover:bg-emerald-600 active:scale-[0.98] text-white font-bold text-sm rounded-2xl shadow-glow flex items-center justify-center gap-2 transition">
             <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-            Klik Hadir Sekarang
+            <span>Klik Hadir & Simpan Materi</span>
           </button>
 
-          <button onclick="recordAttendance('Izin')" class="w-full py-3.5 px-5 bg-amber-100/80 hover:bg-amber-200/80 active:scale-[0.98] text-amber-900 font-semibold text-sm rounded-2xl flex items-center justify-center gap-2 transition">
+          <button id="btnIzin" onclick="recordAttendance('Izin')" class="w-full py-3.5 px-5 bg-amber-100/80 dark:bg-amber-500/15 hover:bg-amber-200/80 active:scale-[0.98] text-amber-900 dark:text-amber-300 font-semibold text-sm rounded-2xl flex items-center justify-center gap-2 transition">
             <i data-lucide="file-text" class="w-4 h-4"></i>
-            Izin Berhalangan
+            <span>Izin Berhalangan</span>
           </button>
 
-          <button onclick="recordAttendance('Alpa')" class="w-full py-2.5 px-4 bg-transparent hover:bg-slate-100 text-slate-400 hover:text-rose-500 font-medium text-xs rounded-xl transition">
+          <button id="btnAlpa" onclick="recordAttendance('Alpa')" class="w-full py-2.5 px-4 bg-transparent hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-rose-500 font-medium text-xs rounded-xl transition">
             Tidak Berangkat (Masuk Hitungan Bolos)
           </button>
         </div>
@@ -204,25 +269,31 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- BOTTOM SHEET DETAIL / AKSI PRESENTASI      -->
+    <!-- BOTTOM SHEET DETAIL & CHECKLIST PRESENTASI -->
     <!-- ========================================== -->
-    <div id="presDetailBackdrop" onclick="closePresDetail()" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 hidden"></div>
+    <div id="presDetailBackdrop" onclick="closePresDetail()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden"></div>
 
     <div id="presDetailSheet" class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto z-50 hidden">
-      <div class="bg-white/95 backdrop-blur-xl rounded-t-[32px] p-6 shadow-[0_-10px_40px_rgba(0,0,0,0.12)] border-t border-white animate-slide-up">
-        <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto mb-5"></div>
+      <div class="bg-white dark:bg-slate-900 rounded-t-[32px] p-6 safe-bottom shadow-[0_-10px_40px_rgba(0,0,0,0.2)] border-t border-slate-100 dark:border-slate-800 animate-slide-up max-h-[88vh] overflow-y-auto">
+        <div class="w-10 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mx-auto mb-5"></div>
 
         <div class="flex items-center justify-between mb-3">
-          <span class="inline-flex items-center gap-1.5 bg-violet-50 border border-violet-200/70 text-violet-700 px-3 py-1 rounded-full text-xs font-bold">
+          <span class="inline-flex items-center gap-1.5 bg-violet-50 dark:bg-violet-500/15 border border-violet-200/70 dark:border-violet-500/20 text-violet-700 dark:text-violet-300 px-3 py-1 rounded-full text-xs font-bold">
             <i data-lucide="presentation" class="w-3.5 h-3.5"></i>
-            Pengingat Presentasi
+            Agenda Presentasi
           </span>
           <span id="presDetailReminder" class="text-[11px] font-semibold text-slate-400">Alarm Aktif</span>
         </div>
 
-        <p id="presDetailMakul" class="text-xs font-bold text-violet-600 uppercase tracking-wider">Makul</p>
-        <h3 id="presDetailJudul" class="text-lg font-extrabold text-slate-900 tracking-tight mt-0.5">Judul Makalah</h3>
-        <p id="presDetailMeta" class="text-xs font-medium text-slate-500 mt-1.5 mb-6">-</p>
+        <p id="presDetailMakul" class="text-xs font-bold text-violet-600 dark:text-violet-400 uppercase tracking-wider">Makul</p>
+        <h3 id="presDetailJudul" class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight mt-0.5">Judul Makalah</h3>
+        <p id="presDetailMeta" class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 mb-5">-</p>
+
+        <!-- Checklist Persiapan -->
+        <div class="mb-6">
+          <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Checklist Persiapan</p>
+          <div id="presChecklistContainer" class="space-y-2"></div>
+        </div>
 
         <div class="space-y-2.5">
           <button onclick="markPresentationDone()" class="w-full py-4 px-5 bg-violet-600 hover:bg-violet-700 active:scale-[0.98] text-white font-bold text-sm rounded-2xl shadow-violet-glow flex items-center justify-center gap-2 transition">
@@ -230,7 +301,7 @@
             Tandai Sudah Presentasi
           </button>
 
-          <button onclick="deletePresentation()" class="w-full py-3 px-4 bg-rose-50 hover:bg-rose-100 text-rose-600 font-semibold text-xs rounded-2xl flex items-center justify-center gap-1.5 transition">
+          <button onclick="deletePresentation()" class="w-full py-3 px-4 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 text-rose-600 dark:text-rose-400 font-semibold text-xs rounded-2xl flex items-center justify-center gap-1.5 transition">
             <i data-lucide="trash-2" class="w-4 h-4"></i>
             Hapus Pengingat Ini
           </button>
@@ -239,137 +310,194 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- MODAL UPLOAD / TAMBAH PENGINGAT PRESENTASI -->
+    <!-- MODAL UPLOAD PRESENTASI (CUSTOM ALARM)     -->
     <!-- ========================================== -->
-    <div id="addPresModal" class="fixed inset-0 max-w-[480px] mx-auto bg-slate-50 z-50 hidden flex-col justify-between p-6 overflow-y-auto">
+    <div id="addPresModal" class="fixed inset-0 max-w-[480px] mx-auto bg-slate-50 dark:bg-slate-950 z-50 hidden flex-col justify-between p-6 safe-top safe-bottom overflow-y-auto">
       <div>
-        <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center justify-between mb-5">
           <div class="w-11 h-11 rounded-2xl bg-violet-600 text-white flex items-center justify-center shadow-violet-glow">
             <i data-lucide="presentation" class="w-5 h-5"></i>
           </div>
-          <button onclick="closeAddPresentationModal()" class="w-9 h-9 rounded-full bg-slate-200/70 hover:bg-slate-200 flex items-center justify-center text-slate-600 transition">
+          <button onclick="closeAddPresentationModal()" class="w-9 h-9 rounded-full bg-slate-200/70 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 transition">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
 
-        <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Tambah Pengingat Presentasi</h2>
-        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Upload jadwal presentasi makalahmu agar sistem mengirim alarm persiapan sebelum hari-H.</p>
+        <h2 class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Tambah Pengingat Presentasi</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Atur hari pengingat dan jam alarm sesuai waktu luangmu.</p>
 
-        <div class="space-y-4 mt-6">
+        <div class="space-y-4 mt-5">
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Mata Kuliah</label>
-            <select id="presMakul" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 transition">
-              <option value="Tafsir Sofwah">Tafsir Sofwah</option>
-              <option value="Tafsir Muqaran">Tafsir Muqaran</option>
-              <option value="Ulumul Qur'an">Ulumul Qur'an</option>
-              <option value="Tafsir Maudhu'i">Tafsir Maudhu'i</option>
-              <option value="Madzahibut Tafsir">Madzahibut Tafsir</option>
-              <option value="Fiqih">Fiqih</option>
-              <option value="Ushul Fikih">Ushul Fikih</option>
-              <option value="Qadlaya">Qadlaya</option>
-              <option value="Filsafat">Filsafat</option>
-            </select>
+            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Mata Kuliah</label>
+            <select id="presMakul" class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-600"></select>
           </div>
 
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Judul Makalah / Pembahasan</label>
+            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Judul Makalah / Pembahasan</label>
             <input id="presJudul" type="text" placeholder="Misal: Kaidah Tafsir Bil Ma'tsur"
-              class="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 transition" />
+              class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-600" />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Tanggal Presentasi</label>
+              <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Tanggal Presentasi</label>
               <input id="presTanggal" type="date"
-                class="w-full px-3.5 py-3.5 rounded-2xl bg-white border border-slate-200 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 transition" />
+                class="w-full px-3.5 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-600" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Alarm Pengingat</label>
-              <select id="presReminder" class="w-full px-3 py-3.5 rounded-2xl bg-white border border-slate-200 text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 transition">
-                <option value="H-1 & 2 Jam Sebelum">H-1 & 2 Jam Sblm</option>
-                <option value="H-2 & H-1 Malam">H-2 & H-1 Malam</option>
-                <option value="3 Jam Sebelum Kelas">3 Jam Sblm Kelas</option>
-              </select>
+              <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Jam Alarm Bunyi</label>
+              <input id="presJamAlarm" type="time" value="21:00"
+                class="w-full px-3.5 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-600" />
+            </div>
+          </div>
+
+          <!-- Multi-Select Hari Pengingat -->
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Pilih Hari Pengingat (Bisa Lebih dari 1)</label>
+            <div class="grid grid-cols-4 gap-2" id="presDaysGroup">
+              <label class="cursor-pointer">
+                <input type="checkbox" value="3" class="peer sr-only" checked>
+                <div class="text-center py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 transition">H-3</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="checkbox" value="2" class="peer sr-only">
+                <div class="text-center py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 transition">H-2</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="checkbox" value="1" class="peer sr-only" checked>
+                <div class="text-center py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 transition">H-1</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="checkbox" value="0" class="peer sr-only" checked>
+                <div class="text-center py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 peer-checked:bg-violet-600 peer-checked:text-white peer-checked:border-violet-600 transition">Hari-H</div>
+              </label>
             </div>
           </div>
 
           <div>
-            <label class="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Catatan / Kelompok (Opsional)</label>
-            <input id="presCatatan" type="text" placeholder="Misal: Kelompok 2 • Print 2 rangkap"
-              class="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-600 transition" />
+            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Checklist Tugas (Pisahkan dengan koma)</label>
+            <input id="presChecklistInput" type="text" value="Susun makalah, Print 2 rangkap, Kirim PDF ke grup"
+              class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-600" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Catatan / Kelompok (Opsional)</label>
+            <input id="presCatatan" type="text" placeholder="Misal: Kelompok 2 • Moderator: Ahmad"
+              class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-violet-600" />
           </div>
         </div>
       </div>
 
-      <button onclick="saveNewPresentation()" class="w-full py-4 bg-violet-600 hover:bg-violet-700 active:scale-[0.98] text-white font-bold text-sm rounded-2xl shadow-violet-glow mt-8 transition">
-        Simpan Pengingat Presentasi
+      <button onclick="saveNewPresentation()" class="w-full py-4 bg-violet-600 hover:bg-violet-700 active:scale-[0.98] text-white font-bold text-sm rounded-2xl shadow-violet-glow mt-7 transition">
+        Simpan & Jadwalkan Alarm
       </button>
     </div>
 
     <!-- ========================================== -->
-    <!-- ONBOARDING / SETUP MODAL (Awal Masuk)      -->
+    <!-- MODAL RIWAYAT PRESENSI & RINGKASAN MATERI  -->
     <!-- ========================================== -->
-    <div id="onboardingModal" class="fixed inset-0 max-w-[480px] mx-auto bg-slate-50 z-50 hidden flex-col justify-between p-6 overflow-y-auto">
-      <div>
-        <div class="w-12 h-12 rounded-2xl bg-slate-900 text-emerald-400 flex items-center justify-center mb-6 shadow-lg">
-          <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+    <div id="historyModal" class="fixed inset-0 max-w-[480px] mx-auto bg-slate-50 dark:bg-slate-950 z-50 hidden flex-col p-6 safe-top safe-bottom overflow-y-auto">
+      <div class="flex items-center justify-between mb-5">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">Riwayat & Catatan Materi</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Rekam jejak kehadiran bulan ini</p>
         </div>
-        <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Atur Profil & Jadwal</h2>
-        <p class="text-sm text-slate-500 mt-1.5 leading-relaxed">Masukkan nama dan kelasmu agar pengingat 1 jam sebelum Ma'had Aly dan rekap presensi tersinkron ke Google Sheets.</p>
+        <button onclick="closeHistoryModal()" class="w-9 h-9 rounded-full bg-slate-200/70 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
 
-        <div class="space-y-4 mt-7">
+      <div id="historyListContainer" class="space-y-3 pb-6"></div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL PENGATURAN & CUSTOM ALARM MAKUL      -->
+    <!-- ========================================== -->
+    <div id="onboardingModal" class="fixed inset-0 max-w-[480px] mx-auto bg-slate-50 dark:bg-slate-950 z-50 hidden flex-col justify-between p-6 safe-top safe-bottom overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between mb-5">
+          <div class="w-11 h-11 rounded-2xl bg-slate-900 dark:bg-emerald-500 text-emerald-400 dark:text-slate-950 flex items-center justify-center shadow-lg">
+            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+          </div>
+          <button id="btnCloseOnboarding" onclick="closeOnboarding()" class="hidden w-9 h-9 rounded-full bg-slate-200/70 dark:bg-slate-800 items-center justify-center text-slate-600 dark:text-slate-300">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">Profil & Custom Alarm</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sesuaikan kelas, kuota bolos, dan waktu pengingat berangkat.</p>
+
+        <div class="space-y-4 mt-6">
           <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Nama Lengkap</label>
+            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Nama Lengkap</label>
             <input id="inputNama" type="text" placeholder="Contoh: Farouq Maulana" value="Farouq Maulana"
-              class="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition" />
+              class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
 
-          <div>
-            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Pilih Kelas</label>
-            <select id="inputKelas" class="w-full px-4 py-3.5 rounded-2xl bg-white border border-slate-200 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition">
-              <option value="IV A" selected>Kelas IV A (Semester Genap)</option>
-              <option value="IV B">Kelas IV B (Semester Genap)</option>
-              <option value="III A">Kelas III A</option>
-              <option value="III B">Kelas III B</option>
-              <option value="II A">Kelas II A</option>
-              <option value="II B">Kelas II B</option>
-              <option value="I A">Kelas I A</option>
-              <option value="I B">Kelas I B</option>
-            </select>
-          </div>
-
-          <div class="bg-emerald-50/80 border border-emerald-200/70 rounded-2xl p-4">
-            <div class="flex items-start gap-3">
-              <i data-lucide="bell-ring" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Sistem otomatis menjadwalkan alarm pengingat <strong>1 jam sebelum setiap mata kuliah</strong> dimulai sesuai kelasmu.
-              </p>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Pilih Kelas</label>
+              <select id="inputKelas" class="w-full px-3.5 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="IV A" selected>Kelas IV A</option>
+                <option value="IV B">Kelas IV B</option>
+                <option value="III A">Kelas III A</option>
+                <option value="III B">Kelas III B</option>
+                <option value="II A">Kelas II A</option>
+                <option value="II B">Kelas II B</option>
+                <option value="I A">Kelas I A</option>
+                <option value="I B">Kelas I B</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Maks. Kuota Bolos</label>
+              <input id="inputMaxBolos" type="number" min="1" max="15" value="4"
+                class="w-full px-3.5 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
           </div>
+
+          <!-- Custom Lead Time Pengingat Makul -->
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Ingatkan Sebelum Makul (Menit)</label>
+            <div class="grid grid-cols-4 gap-2 mb-2">
+              <button type="button" onclick="setLeadMinutes(15)" class="lead-preset py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">15m</button>
+              <button type="button" onclick="setLeadMinutes(30)" class="lead-preset py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">30m</button>
+              <button type="button" onclick="setLeadMinutes(60)" class="lead-preset py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">60m</button>
+              <button type="button" onclick="setLeadMinutes(90)" class="lead-preset py-2.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">90m</button>
+            </div>
+            <input id="inputLeadMinutes" type="number" min="5" max="180" value="60" placeholder="Atau ketik menit custom..."
+              class="w-full px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <!-- Double Alarm Toggle -->
+          <label class="flex items-center justify-between bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 cursor-pointer">
+            <div>
+              <p class="text-xs font-bold text-slate-900 dark:text-white">Double Alarm (Last Call)</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Bunyikan peringatan kedua 10 menit sebelum masuk</p>
+            </div>
+            <input id="inputDoubleAlarm" type="checkbox" checked class="w-5 h-5 accent-emerald-500 rounded-lg" />
+          </label>
         </div>
       </div>
 
-      <button onclick="saveProfile()" class="w-full py-4 bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-bold text-sm rounded-2xl shadow-lg mt-8 transition">
+      <button onclick="saveProfile()" class="w-full py-4 bg-slate-900 dark:bg-emerald-500 hover:opacity-95 active:scale-[0.98] text-white dark:text-slate-950 font-bold text-sm rounded-2xl shadow-lg mt-7 transition">
         Simpan & Sinkronisasi
       </button>
     </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300">
-      <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-slate-800 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl border border-slate-700/60 flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 max-w-[90%]">
+      <i data-lucide="info" class="w-4 h-4 text-emerald-400 shrink-0"></i>
       <span id="toastMsg">Tersimpan!</span>
     </div>
 
   </div>
 
   <!-- ========================================== -->
-  <!-- JAVASCRIPT LOGIC (Terhubung ke GAS API)    -->
+  <!-- JAVASCRIPT LOGIC V2                        -->
   <!-- ========================================== -->
   <script>
-    // URL Google Apps Script Web App Kamu
     const API_URL = "https://script.google.com/macros/s/AKfycbw7jNJfVv2-FPXn9703TVCCsB6zukYZGqOyUmwR1RktBe3pcBgMedrOboZ_VCUp3Zup/exec";
 
-    // Fallback Jadwal IV A saat pertama kali dibuka sebelum sync selesai
     const JADWAL_FALLBACK = {
       "Ahad": [
         { id: "ahd-1", jam: "14:00 - 15:40", makul: "Fiqih", dosen: "K. M. Sakho Alitugas B., Lc.", kode: "19 | H" }
@@ -406,54 +534,119 @@
       return HARI_LIST.includes(today) ? today : "Ahad";
     }
 
-    let activeDay = getTodayDayName();
-    let selectedCourse = null;
-    let selectedPresId = null;
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now - offset).toISOString().split("T")[0];
+    }
 
     function getFutureDateISO(daysAhead) {
       const d = new Date();
       d.setDate(d.getDate() + daysAhead);
-      return d.toISOString().split("T")[0];
+      const offset = d.getTimezoneOffset() * 60000;
+      return new Date(d - offset).toISOString().split("T")[0];
     }
 
-    let state = JSON.parse(localStorage.getItem("mahad_tracker_live_v1")) || {
+    let activeDay = getTodayDayName();
+    let selectedCourse = null;
+    let selectedPresId = null;
+    let isInitialLoading = false;
+
+    let state = JSON.parse(localStorage.getItem("mahad_tracker_v2_final")) || {
       nama: "Farouq Maulana",
       kelas: "IV A",
       onboarded: false,
+      onboardedAt: Date.now(),
+      darkMode: false,
+      maxBolos: 4,
+      leadMinutes: 60,
+      doubleAlarm: true,
+      mutedCourses: {}, // { [id_makul]: true }
       jadwalByDay: JADWAL_FALLBACK,
       stats: { hadir: 0, izin: 0, alpa: 0 },
-      presensiLog: {},
+      todayLog: {}, // { [id_makul]: { status, ringkasan } }
+      todayLogDate: getTodayISO(),
+      history: [],
+      peerCounts: {},
       presentations: []
     };
 
+    // Reset log harian lokal jika sudah berganti hari
+    if (state.todayLogDate !== getTodayISO()) {
+      state.todayLog = {};
+      state.todayLogDate = getTodayISO();
+    }
+
     function saveLocalState() {
-      localStorage.setItem("mahad_tracker_live_v1", JSON.stringify(state));
+      localStorage.setItem("mahad_tracker_v2_final", JSON.stringify(state));
+      updateHeaderUI();
       updateStatsUI();
       renderPresentations();
       renderSchedule();
       updatePresMakulDropdown();
     }
 
-    function init() {
+    // ==========================================
+    // INITIALIZATION & DARK MODE
+    // ==========================================
+    function applyDarkMode() {
+      const html = document.documentElement;
+      const icon = document.getElementById("darkIcon");
+      if (state.darkMode) {
+        html.classList.add("dark");
+        icon.setAttribute("data-lucide", "sun");
+      } else {
+        html.classList.remove("dark");
+        icon.setAttribute("data-lucide", "moon");
+      }
+      lucide.createIcons();
+    }
+
+    function toggleDarkMode() {
+      state.darkMode = !state.darkMode;
+      saveLocalState();
+      applyDarkMode();
+    }
+
+    async function init() {
+      applyDarkMode();
       if (!state.onboarded) {
-        openOnboarding();
+        openOnboarding(true);
       }
       updateHeaderUI();
       updateStatsUI();
       updatePresMakulDropdown();
-      renderPresentations();
       renderDayTabs();
+
+      if (state.onboarded) {
+        isInitialLoading = true;
+        renderSkeletons();
+        await syncWithServer(false);
+        isInitialLoading = false;
+        await checkAutoBolos();
+      }
+
+      renderPresentations();
       renderSchedule();
       lucide.createIcons();
-
-      // Tarik data terbaru dari Google Sheets di background
-      if (state.onboarded) {
-        syncWithServer(false);
-      }
     }
 
     // ==========================================
-    // SINKRONISASI API KE GOOGLE APPS SCRIPT
+    // SKELETON SHIMMER LOADING
+    // ==========================================
+    function renderSkeletons() {
+      document.getElementById("presentationContainer").innerHTML = `
+        <div class="h-24 rounded-3xl skeleton"></div>
+      `;
+      document.getElementById("scheduleContainer").innerHTML = `
+        <div class="h-24 rounded-3xl skeleton"></div>
+        <div class="h-24 rounded-3xl skeleton"></div>
+        <div class="h-24 rounded-3xl skeleton"></div>
+      `;
+    }
+
+    // ==========================================
+    // SINKRONISASI SERVER (GOOGLE APPS SCRIPT)
     // ==========================================
     function setSyncing(isLoading) {
       const el = document.getElementById("syncIndicator");
@@ -474,7 +667,6 @@
         const data = await res.json();
 
         if (data.status === "success") {
-          // Kelompokkan jadwal berdasarkan hari
           if (data.jadwal && data.jadwal.length > 0) {
             const grouped = {};
             HARI_LIST.forEach(h => grouped[h] = []);
@@ -486,7 +678,10 @@
           }
 
           state.stats = data.stats || { hadir: 0, izin: 0, alpa: 0 };
-          state.presensiLog = data.todayLog || {};
+          state.todayLog = data.todayLog || {};
+          state.todayLogDate = getTodayISO();
+          state.history = data.history || [];
+          state.peerCounts = data.peerCounts || {};
           state.presentations = data.presentations || [];
 
           saveLocalState();
@@ -497,18 +692,19 @@
           }
         }
       } catch (err) {
-        console.warn("Mode offline / gagal sync:", err);
+        console.warn("Mode offline:", err);
         if (showSuccessToast) {
           showToast("Offline: Menampilkan data tersimpan");
         }
       } finally {
         setSyncing(false);
+        renderPresentations();
+        renderSchedule();
       }
     }
 
     async function postToServer(payload) {
       try {
-        // Menggunakan text/plain agar Google Apps Script tidak terkena preflight CORS
         await fetch(API_URL, {
           method: "POST",
           redirect: "follow",
@@ -521,7 +717,112 @@
     }
 
     // ==========================================
-    // ALARM & NOTIFIKASI NATIVE (CAPACITOR APK)
+    // AUTO-BOLOS JIKA SESI TERLEWAT TANPA PRESENSI
+    // ==========================================
+    async function checkAutoBolos() {
+      if (!state.onboarded) return;
+      const todayName = DAY_INDEX_TO_NAME[new Date().getDay()];
+      const todayCourses = state.jadwalByDay[todayName] || [];
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+
+      let autoCount = 0;
+
+      for (const course of todayCourses) {
+        if (state.mutedCourses[course.id]) continue; // Dilewati jika sakelar makul dimatikan (dosen kosong)
+        if (state.todayLog[course.id]) continue; // Sudah ada status Hadir/Izin/Alpa
+
+        const [, endStr] = course.jam.split("-").map(s => s.trim());
+        if (!endStr) continue;
+        const [eh, em] = endStr.split(":").map(Number);
+        const endMins = eh * 60 + em;
+
+        // Pastikan waktu selesai makul terjadi SETELAH user mendaftar hari ini (mencegah penalti retroaktif)
+        const courseEndTimestamp = new Date();
+        courseEndTimestamp.setHours(eh, em, 0, 0);
+
+        if (nowMins > endMins && courseEndTimestamp.getTime() > (state.onboardedAt || 0)) {
+          state.todayLog[course.id] = {
+            status: "Alpa",
+            ringkasan: "Otomatis tercatat Bolos (melewati jam kuliah)"
+          };
+          state.stats.alpa += 1;
+          state.history.unshift({
+            tanggal: getTodayISO(),
+            makul: course.makul,
+            status: "Alpa",
+            ringkasan: "Otomatis tercatat Bolos (melewati jam kuliah)"
+          });
+          autoCount++;
+
+          await postToServer({
+            action: "record_attendance",
+            nama: state.nama,
+            kelas: state.kelas,
+            id_makul: course.id,
+            makul: course.makul,
+            status: "Alpa",
+            ringkasan: "Otomatis tercatat Bolos (melewati jam kuliah)"
+          });
+        }
+      }
+
+      if (autoCount > 0) {
+        saveLocalState();
+        showToast(`${autoCount} makul terlewat otomatis masuk hitungan Bolos!`);
+      }
+    }
+
+    // ==========================================
+    // VALIDASI KUNCI JADWAL ANTI-TITIP ABSEN
+    // ==========================================
+    function checkHadirEligibility(course, dayName) {
+      const realToday = DAY_INDEX_TO_NAME[new Date().getDay()];
+      if (dayName !== realToday) {
+        return {
+          allowed: false,
+          reason: `Sekarang hari ${realToday}, bukan jadwal hari ${dayName}.`
+        };
+      }
+
+      try {
+        const [startStr, endStr] = course.jam.split("-").map(s => s.trim());
+        const now = new Date();
+        const nowMins = now.getHours() * 60 + now.getMinutes();
+
+        const [sh, sm] = startStr.split(":").map(Number);
+        const [eh, em] = endStr.split(":").map(Number);
+        const startMins = sh * 60 + sm;
+        const endMins = eh * 60 + em;
+
+        // Toleransi buka 15 menit sebelum jam masuk sampai jam selesai makul
+        if (nowMins < startMins - 15) {
+          return {
+            allowed: false,
+            reason: `Kelas belum dimulai. Tombol Hadir baru terbuka pukul ${formatMinsToTime(startMins - 15)} WIB.`
+          };
+        }
+        if (nowMins > endMins) {
+          return {
+            allowed: false,
+            reason: `Waktu kuliah (${course.jam}) sudah berakhir.`
+          };
+        }
+
+        return { allowed: true, reason: "Sesi aktif" };
+      } catch {
+        return { allowed: false, reason: "Format jam tidak valid." };
+      }
+    }
+
+    function formatMinsToTime(totalMins) {
+      const h = String(Math.floor(totalMins / 60)).padStart(2, "0");
+      const m = String(totalMins % 60).padStart(2, "0");
+      return `${h}:${m}`;
+    }
+
+    // ==========================================
+    // CUSTOM NATIVE ALARMS (CAPACITOR)
     // ==========================================
     async function scheduleNativeAlarms() {
       try {
@@ -531,61 +832,78 @@
         const perm = await LocalNotifications.requestPermissions();
         if (perm.display !== "granted") return;
 
-        // Bersihkan jadwal notif lama agar tidak dobel
         const pending = await LocalNotifications.getPending();
         if (pending.notifications && pending.notifications.length > 0) {
           await LocalNotifications.cancel({ notifications: pending.notifications });
         }
 
-        const notificationsToSchedule = [];
+        const notifications = [];
         let notifId = 100;
+        const leadMins = Number(state.leadMinutes) || 60;
 
-        // 1. Alarm Mingguan: 1 Jam Sebelum Setiap Makul
+        // 1. Custom Alarm Mingguan per Makul
         Object.keys(state.jadwalByDay).forEach(hari => {
           const weekday = HARI_TO_CAPACITOR_WEEKDAY[hari];
           if (!weekday) return;
 
           (state.jadwalByDay[hari] || []).forEach(course => {
-            const startPart = course.jam.split("-")[0].trim(); // misal "14:00"
+            if (state.mutedCourses[course.id]) return; // Skip makul yang dimatikan
+
+            const startPart = course.jam.split("-")[0].trim();
             const [hh, mm] = startPart.split(":").map(Number);
             if (isNaN(hh) || isNaN(mm)) return;
 
-            let totalMinutes = (hh * 60 + mm) - 60; // Mundur 1 jam (60 menit)
-            if (totalMinutes < 0) totalMinutes += 1440;
-            const alarmHour = Math.floor(totalMinutes / 60);
-            const alarmMinute = totalMinutes % 60;
-
-            notificationsToSchedule.push({
+            // Alarm Utama (Custom Lead Minutes)
+            let m1 = (hh * 60 + mm) - leadMins;
+            if (m1 < 0) m1 += 1440;
+            notifications.push({
               id: notifId++,
-              title: `1 Jam Lagi: ${course.makul} 📚`,
+              title: `${leadMins} Menit Lagi: ${course.makul} 📚`,
               body: `Kelas ${state.kelas} mulai pukul ${startPart} (${course.dosen}). Siap-siap berangkat!`,
-              schedule: {
-                on: { weekday: weekday, hour: alarmHour, minute: alarmMinute },
-                allowWhileIdle: true
-              }
+              schedule: { on: { weekday, hour: Math.floor(m1 / 60), minute: m1 % 60 }, allowWhileIdle: true }
             });
+
+            // Double Alarm (Last Call 10 menit sebelum masuk)
+            if (state.doubleAlarm && leadMins > 15) {
+              let m2 = (hh * 60 + mm) - 10;
+              if (m2 < 0) m2 += 1440;
+              notifications.push({
+                id: notifId++,
+                title: `LAST CALL: ${course.makul} (10 Menit Lagi) ⏰`,
+                body: `Segera masuk kelas sebelum dianggap bolos!`,
+                schedule: { on: { weekday, hour: Math.floor(m2 / 60), minute: m2 % 60 }, allowWhileIdle: true }
+              });
+            }
           });
         });
 
-        // 2. Alarm Pengingat Presentasi (H-1 pukul 19:30)
+        // 2. Custom Multi-Day & Custom-Hour Alarm Presentasi
         state.presentations.filter(p => !p.done).forEach(pres => {
-          const targetDate = new Date(pres.tanggal + "T19:30:00");
-          targetDate.setDate(targetDate.getDate() - 1); // H-1 malam
-          if (targetDate > new Date()) {
-            notificationsToSchedule.push({
-              id: notifId++,
-              title: `Besok Presentasi: ${pres.makul} 🎤`,
-              body: `Makalah: "${pres.judul}". Cek lagi bahan presentasimu malam ini!`,
-              schedule: { at: targetDate, allowWhileIdle: true }
-            });
-          }
+          const daysBeforeList = pres.daysBefore || [1];
+          const [ah, am] = (pres.alarmTime || "21:00").split(":").map(Number);
+
+          daysBeforeList.forEach(daysBefore => {
+            const targetDate = new Date(`${pres.tanggal}T00:00:00`);
+            targetDate.setDate(targetDate.getDate() - Number(daysBefore));
+            targetDate.setHours(ah || 21, am || 0, 0, 0);
+
+            if (targetDate > new Date()) {
+              const labelHari = daysBefore === 0 ? "HARI INI" : `H-${daysBefore}`;
+              notifications.push({
+                id: notifId++,
+                title: `[${labelHari}] Presentasi ${pres.makul} 🎤`,
+                body: `Makalah: "${pres.judul}". Cek checklist persiapanmu sekarang!`,
+                schedule: { at: targetDate, allowWhileIdle: true }
+              });
+            }
+          });
         });
 
-        if (notificationsToSchedule.length > 0) {
-          await LocalNotifications.schedule({ notifications: notificationsToSchedule });
+        if (notifications.length > 0) {
+          await LocalNotifications.schedule({ notifications });
         }
       } catch (e) {
-        console.log("Notif native hanya aktif di APK:", e);
+        console.log("Notif native aktif di APK/IPA:", e);
       }
     }
 
@@ -595,7 +913,9 @@
     function updateHeaderUI() {
       const firstName = state.nama.split(" ")[0];
       document.getElementById("greetingName").textContent = `Halo, ${firstName} 👋`;
-      document.getElementById("badgeKelas").textContent = `Kelas ${state.kelas}`;
+      document.getElementById("badgeKelas").textContent = state.kelas;
+      document.getElementById("alarmSummaryLabel").textContent =
+        `Alarm aktif: ${state.leadMinutes} menit sebelum masuk${state.doubleAlarm ? " + Last Call" : ""}`;
     }
 
     function updateStatsUI() {
@@ -608,6 +928,21 @@
       document.getElementById("statAlpa").textContent = alpa;
       document.getElementById("statPercent").textContent = `${percent}%`;
       document.getElementById("progressRing").setAttribute("stroke-dasharray", `${percent}, 100`);
+
+      // Update Kuota Nyawa Bolos
+      const maxB = Number(state.maxBolos) || 4;
+      const sisa = Math.max(0, maxB - alpa);
+      const pctSisa = Math.round((sisa / maxB) * 100);
+
+      const quotaText = document.getElementById("quotaText");
+      const quotaBar = document.getElementById("quotaBar");
+      quotaText.textContent = sisa === 0 ? "Nyawa Bolos Habis! (0x)" : `Sisa ${sisa} dari ${maxB}x`;
+      quotaBar.style.width = `${pctSisa}%`;
+
+      quotaBar.className = "h-full rounded-full transition-all duration-500 " +
+        (sisa <= 1 ? "bg-rose-500" : sisa === 2 ? "bg-amber-500" : "bg-emerald-500");
+      quotaText.className = "font-extrabold " +
+        (sisa <= 1 ? "text-rose-500" : sisa === 2 ? "text-amber-500" : "text-emerald-600 dark:text-emerald-400");
     }
 
     function updatePresMakulDropdown() {
@@ -623,21 +958,24 @@
       }
     }
 
+    // ==========================================
+    // PRESENTASI LOGIC & RENDER
+    // ==========================================
     function getCountdownInfo(dateStr) {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
       const target = new Date(dateStr + "T00:00:00");
       const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
 
-      if (diffDays < 0) return { label: "Terlewat", badgeClass: "bg-slate-100 text-slate-500" };
+      if (diffDays < 0) return { label: "Terlewat", badgeClass: "bg-slate-100 text-slate-600" };
       if (diffDays === 0) return { label: "Hari Ini!", badgeClass: "bg-rose-100 text-rose-700 animate-pulse" };
       if (diffDays === 1) return { label: "Besok (H-1)", badgeClass: "bg-amber-100 text-amber-800" };
-      return { label: `H-${diffDays}`, badgeClass: "bg-violet-100 text-violet-700" };
+      return { label: `H-${diffDays}`, badgeClass: "bg-white/20 text-white" };
     }
 
     function formatIndoDate(dateStr) {
       const date = new Date(dateStr + "T00:00:00");
-      return date.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "short", year: "numeric" });
+      return date.toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
     }
 
     function renderPresentations() {
@@ -650,9 +988,9 @@
 
       if (activeList.length === 0) {
         container.innerHTML = `
-          <div onclick="openAddPresentationModal()" class="cursor-pointer bg-white/70 border border-dashed border-slate-300 rounded-3xl p-4 text-center hover:bg-white transition">
-            <p class="text-xs font-semibold text-slate-500">Belum ada jadwal presentasi aktif</p>
-            <p class="text-[11px] text-violet-600 font-bold mt-0.5">+ Ketuk untuk pasang pengingat</p>
+          <div onclick="openAddPresentationModal()" class="cursor-pointer bg-white/70 dark:bg-slate-900/70 border border-dashed border-slate-300 dark:border-slate-800 rounded-3xl p-4 text-center hover:bg-white dark:hover:bg-slate-900 transition">
+            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Belum ada jadwal presentasi aktif</p>
+            <p class="text-[11px] text-violet-600 dark:text-violet-400 font-bold mt-0.5">+ Ketuk untuk pasang pengingat custom</p>
           </div>
         `;
         return;
@@ -660,6 +998,10 @@
 
       container.innerHTML = activeList.map(p => {
         const info = getCountdownInfo(p.tanggal);
+        const list = p.checklist || [];
+        const doneCount = list.filter(c => c.done).length;
+        const checklistBadge = list.length > 0 ? `• ${doneCount}/${list.length} tugas siap` : "";
+
         return `
           <div onclick="openPresDetail('${p.id}')"
             class="cursor-pointer bg-gradient-to-r from-violet-600 to-indigo-600 rounded-3xl p-4 text-white shadow-violet-glow relative overflow-hidden transition active:scale-[0.99]">
@@ -680,7 +1022,7 @@
             <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-white/15 text-[11px] text-violet-100">
               <span class="flex items-center gap-1 font-medium">
                 <i data-lucide="calendar" class="w-3 h-3"></i>
-                ${formatIndoDate(p.tanggal)}
+                ${formatIndoDate(p.tanggal)} ${checklistBadge}
               </span>
               <span class="font-semibold text-white/90">${p.reminder}</span>
             </div>
@@ -694,7 +1036,7 @@
     function openAddPresentationModal() {
       document.getElementById("presJudul").value = "";
       document.getElementById("presCatatan").value = "";
-      document.getElementById("presTanggal").value = getFutureDateISO(1);
+      document.getElementById("presTanggal").value = getFutureDateISO(2);
       const modal = document.getElementById("addPresModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
@@ -711,28 +1053,45 @@
       const makul = document.getElementById("presMakul").value;
       const judul = document.getElementById("presJudul").value.trim();
       const tanggal = document.getElementById("presTanggal").value;
-      const reminder = document.getElementById("presReminder").value;
+      const alarmTime = document.getElementById("presJamAlarm").value || "21:00";
       const catatan = document.getElementById("presCatatan").value.trim();
+
+      const checkedBoxes = Array.from(document.querySelectorAll("#presDaysGroup input:checked"));
+      const daysBefore = checkedBoxes.map(cb => Number(cb.value));
+
+      const rawChecklist = document.getElementById("presChecklistInput").value;
+      const checklist = rawChecklist
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean)
+        .map(text => ({ text, done: false }));
 
       if (!judul || !tanggal) {
         showToast("Isi judul makalah dan tanggal dulu!");
         return;
       }
 
+      const dayLabels = daysBefore.length > 0
+        ? daysBefore.map(d => d === 0 ? "Hari-H" : `H-${d}`).join(", ") + ` (${alarmTime})`
+        : `H-1 (${alarmTime})`;
+
       const newItem = {
         id: "pres-" + Date.now(),
         makul,
         judul,
         tanggal,
-        reminder,
+        alarmTime,
+        daysBefore: daysBefore.length > 0 ? daysBefore : [1],
+        reminder: dayLabels,
         catatan,
+        checklist,
         done: false
       };
 
       state.presentations.push(newItem);
       saveLocalState();
       closeAddPresentationModal();
-      showToast("Pengingat presentasi disimpan!");
+      showToast("Pengingat presentasi & alarm disimpan!");
       scheduleNativeAlarms();
 
       await postToServer({
@@ -752,10 +1111,50 @@
       document.getElementById("presDetailJudul").textContent = item.judul;
       document.getElementById("presDetailReminder").textContent = `Alarm: ${item.reminder}`;
       document.getElementById("presDetailMeta").textContent = `${formatIndoDate(item.tanggal)}${item.catatan ? " • " + item.catatan : ""}`;
-      
+
+      renderPresChecklist(item);
+
       document.getElementById("presDetailBackdrop").classList.remove("hidden");
       document.getElementById("presDetailSheet").classList.remove("hidden");
       lucide.createIcons();
+    }
+
+    function renderPresChecklist(item) {
+      const container = document.getElementById("presChecklistContainer");
+      const list = item.checklist || [];
+      if (list.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400">Tidak ada sub-tugas.</p>`;
+        return;
+      }
+      container.innerHTML = list.map((chk, idx) => `
+        <div onclick="togglePresChecklistItem(${idx})"
+          class="cursor-pointer flex items-center gap-3 p-3 rounded-2xl border transition ${
+            chk.done
+            ? "bg-emerald-50/60 dark:bg-emerald-500/10 border-emerald-200/60 dark:border-emerald-500/20"
+            : "bg-slate-50 dark:bg-slate-800/70 border-slate-200/70 dark:border-slate-700"
+          }">
+          <div class="w-5 h-5 rounded-lg flex items-center justify-center ${chk.done ? "bg-emerald-500 text-white" : "border-2 border-slate-300 dark:border-slate-600"}">
+            ${chk.done ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+          </div>
+          <span class="text-xs font-semibold ${chk.done ? "line-through text-slate-400" : "text-slate-700 dark:text-slate-200"}">${chk.text}</span>
+        </div>
+      `).join("");
+      lucide.createIcons();
+    }
+
+    async function togglePresChecklistItem(idx) {
+      const item = state.presentations.find(p => p.id === selectedPresId);
+      if (!item || !item.checklist[idx]) return;
+
+      item.checklist[idx].done = !item.checklist[idx].done;
+      renderPresChecklist(item);
+      saveLocalState();
+
+      await postToServer({
+        action: "update_presentation_checklist",
+        id: item.id,
+        checklist: item.checklist
+      });
     }
 
     function closePresDetail() {
@@ -773,10 +1172,7 @@
         showToast("Mantap! Presentasi ditandai selesai.");
         scheduleNativeAlarms();
 
-        await postToServer({
-          action: "done_presentation",
-          id: targetId
-        });
+        await postToServer({ action: "done_presentation", id: targetId });
       }
     }
 
@@ -788,14 +1184,11 @@
       showToast("Pengingat presentasi dihapus.");
       scheduleNativeAlarms();
 
-      await postToServer({
-        action: "delete_presentation",
-        id: targetId
-      });
+      await postToServer({ action: "delete_presentation", id: targetId });
     }
 
     // ==========================================
-    // JADWAL KULIAH & PRESENSI LOGIC
+    // JADWAL KULIAH, RADAR KELAS, & PRESENSI
     // ==========================================
     function renderDayTabs() {
       const todayName = getTodayDayName();
@@ -807,11 +1200,11 @@
           <button onclick="selectDay('${hari}')"
             class="px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all flex items-center gap-1.5 ${
               isActive 
-              ? 'bg-slate-900 text-white shadow-md scale-[1.02]' 
-              : 'bg-white text-slate-500 border border-slate-200/70 hover:bg-slate-100'
+              ? 'bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 shadow-md scale-[1.02]' 
+              : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200/70 dark:border-slate-800'
             }">
             ${hari}
-            ${isToday ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>' : ''}
+            ${isToday ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 dark:bg-slate-950"></span>' : ''}
           </button>
         `;
       }).join("");
@@ -823,34 +1216,26 @@
       renderSchedule();
     }
 
-    function getTimeStatus(jamRange, dayName) {
-      if (dayName !== DAY_INDEX_TO_NAME[new Date().getDay()]) return "upcoming";
-      try {
-        const [startStr, endStr] = jamRange.split("-").map(s => s.trim());
-        const now = new Date();
-        const nowMins = now.getHours() * 60 + now.getMinutes();
-
-        const [sh, sm] = startStr.split(":").map(Number);
-        const [eh, em] = endStr.split(":").map(Number);
-        const startMins = sh * 60 + sm;
-        const endMins = eh * 60 + em;
-
-        if (nowMins > endMins) return "past";
-        if (nowMins >= startMins - 60 && nowMins <= endMins) return "active";
-        return "upcoming";
-      } catch {
-        return "upcoming";
-      }
+    function toggleCourseMute(event, courseId, courseName) {
+      event.stopPropagation();
+      state.mutedCourses[courseId] = !state.mutedCourses[courseId];
+      saveLocalState();
+      scheduleNativeAlarms();
+      showToast(state.mutedCourses[courseId]
+        ? `Alarm ${courseName} dimatikan sementara`
+        : `Alarm ${courseName} diaktifkan kembali`
+      );
     }
 
     function renderSchedule() {
       const container = document.getElementById("scheduleContainer");
       const courses = state.jadwalByDay[activeDay] || [];
+      const realToday = DAY_INDEX_TO_NAME[new Date().getDay()];
 
       if (courses.length === 0) {
         container.innerHTML = `
-          <div class="bg-white rounded-3xl p-6 text-center border border-slate-100 shadow-soft">
-            <p class="text-sm font-bold text-slate-700">Tidak Ada Jadwal</p>
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 text-center border border-slate-100 dark:border-slate-800 shadow-soft">
+            <p class="text-sm font-bold text-slate-700 dark:text-slate-200">Tidak Ada Jadwal</p>
             <p class="text-xs text-slate-400 mt-1">Kelas ${state.kelas} libur pada hari ${activeDay}.</p>
           </div>
         `;
@@ -858,47 +1243,70 @@
       }
 
       container.innerHTML = courses.map(item => {
-        const loggedStatus = state.presensiLog[item.id];
-        const timeStatus = getTimeStatus(item.jam, activeDay);
-        const isActive = timeStatus === "active" && !loggedStatus;
-        const isPast = timeStatus === "past" && !loggedStatus;
+        const logged = activeDay === realToday ? state.todayLog[item.id] : null;
+        const loggedStatus = logged?.status;
+        const eligibility = checkHadirEligibility(item, activeDay);
+        const isMuted = !!state.mutedCourses[item.id];
+        const peers = activeDay === realToday ? (state.peerCounts[item.id] || 0) : 0;
 
         let badgeHTML = "";
         if (loggedStatus === "Hadir") {
-          badgeHTML = `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-100/80 px-2.5 py-0.5 rounded-full">✓ Hadir</span>`;
+          badgeHTML = `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100/80 dark:bg-emerald-500/20 px-2.5 py-0.5 rounded-full">✓ Hadir</span>`;
         } else if (loggedStatus === "Izin") {
-          badgeHTML = `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 bg-amber-100/80 px-2.5 py-0.5 rounded-full">• Izin</span>`;
+          badgeHTML = `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 dark:text-amber-300 bg-amber-100/80 dark:bg-amber-500/20 px-2.5 py-0.5 rounded-full">• Izin</span>`;
         } else if (loggedStatus === "Alpa") {
-          badgeHTML = `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 bg-rose-100/80 px-2.5 py-0.5 rounded-full">✕ Bolos</span>`;
-        } else if (isActive) {
-          badgeHTML = `<span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 animate-ping"></span>Segera / Aktif</span>`;
-        } else if (isPast) {
-          badgeHTML = `<span class="text-[11px] font-medium text-slate-400">Selesai</span>`;
+          badgeHTML = `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-rose-700 dark:text-rose-300 bg-rose-100/80 dark:bg-rose-500/20 px-2.5 py-0.5 rounded-full">✕ Bolos</span>`;
+        } else if (eligibility.allowed) {
+          badgeHTML = `<span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-500/15 px-2.5 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>Buka Presensi</span>`;
         } else {
-          badgeHTML = `<span class="text-[11px] font-medium text-slate-400">${item.kode || ""}</span>`;
+          badgeHTML = `<span class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400"><i data-lucide="lock" class="w-3 h-3"></i> ${item.kode || "Terkunci"}</span>`;
         }
+
+        const ringkasanPreview = (loggedStatus === "Hadir" && logged?.ringkasan)
+          ? `<div class="mt-2.5 px-3 py-2 rounded-xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-100 dark:border-emerald-500/20 text-[11px] text-emerald-800 dark:text-emerald-200 italic">"${logged.ringkasan}"</div>`
+          : "";
+
+        const radarHTML = peers > 0
+          ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-500/10 px-2 py-0.5 rounded-full mt-2">
+              <i data-lucide="users" class="w-3 h-3"></i> ${peers} anak ${state.kelas} sudah Hadir
+             </span>`
+          : "";
 
         return `
           <div onclick="openBottomSheetById('${activeDay}', '${item.id}')"
             class="cursor-pointer rounded-3xl p-4 transition-all active:scale-[0.99] ${
-              isActive 
-              ? 'bg-white ring-2 ring-blue-500 shadow-soft' 
-              : isPast 
-                ? 'bg-white/60 border border-slate-200/50 opacity-75' 
-                : 'bg-white border border-slate-100 shadow-soft hover:border-slate-300'
-            }">
+              eligibility.allowed && !loggedStatus
+              ? 'bg-white dark:bg-slate-900 ring-2 ring-emerald-500 shadow-soft' 
+              : 'bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-soft'
+            } ${isMuted ? 'opacity-60' : ''}">
+            
             <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold ${isActive ? 'text-blue-600' : 'text-slate-400'} flex items-center gap-1.5">
+              <span class="text-xs font-bold ${eligibility.allowed && !loggedStatus ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'} flex items-center gap-1.5">
                 <i data-lucide="clock" class="w-3.5 h-3.5"></i>
                 ${item.jam}
               </span>
-              ${badgeHTML}
+
+              <div class="flex items-center gap-2">
+                ${badgeHTML}
+                <!-- Toggle Alarm per Makul -->
+                <button onclick="toggleCourseMute(event, '${item.id}', '${item.makul}')" title="Aktif/Nonaktifkan Alarm Makul"
+                  class="w-7 h-7 rounded-full flex items-center justify-center transition ${
+                    isMuted
+                    ? 'bg-slate-100 dark:bg-slate-800 text-slate-400'
+                    : 'bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                  }">
+                  <i data-lucide="${isMuted ? 'bell-off' : 'bell'}" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
             </div>
-            <h4 class="text-base font-extrabold text-slate-900">${item.makul}</h4>
-            <p class="text-xs font-medium text-slate-500 mt-1 flex items-center gap-1.5">
+
+            <h4 class="text-base font-extrabold text-slate-900 dark:text-white">${item.makul}</h4>
+            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5">
               <i data-lucide="user" class="w-3.5 h-3.5 text-slate-400"></i>
               ${item.dosen}
             </p>
+            ${radarHTML}
+            ${ringkasanPreview}
           </div>
         `;
       }).join("");
@@ -910,24 +1318,41 @@
       const course = (state.jadwalByDay[day] || []).find(c => c.id === id);
       if (!course) return;
       selectedCourse = course;
-      document.getElementById("sheetMakul").textContent = `Presensi: ${course.makul}`;
-      document.getElementById("sheetDosen").textContent = `${course.jam} • ${course.dosen}`;
-      document.getElementById("sheetCountdown").textContent = "Konfirmasi Kehadiran Kelas";
-      
+
+      const eligibility = checkHadirEligibility(course, day);
+      const existing = day === DAY_INDEX_TO_NAME[new Date().getDay()] ? state.todayLog[course.id] : null;
+
+      document.getElementById("sheetMakul").textContent = course.makul;
+      document.getElementById("sheetDosen").textContent = `${day} • ${course.jam} • ${course.dosen}`;
+      document.getElementById("inputRingkasan").value = existing?.ringkasan || "";
+
+      const btnHadir = document.getElementById("btnHadir");
+      const ringkasanBox = document.getElementById("ringkasanBox");
+      const lockNoticeBox = document.getElementById("lockNoticeBox");
+      const statusPill = document.getElementById("sheetStatusPill");
+
+      if (eligibility.allowed) {
+        btnHadir.disabled = false;
+        btnHadir.classList.remove("opacity-40", "cursor-not-allowed", "shadow-none");
+        btnHadir.classList.add("shadow-glow");
+        ringkasanBox.classList.remove("hidden");
+        lockNoticeBox.classList.add("hidden");
+        statusPill.className = "inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200/70 text-emerald-700 dark:text-emerald-300 px-3 py-1 rounded-full text-xs font-semibold mb-3";
+        document.getElementById("sheetCountdown").textContent = "Jadwal Sesuai • Presensi Terbuka";
+      } else {
+        btnHadir.disabled = true;
+        btnHadir.classList.add("opacity-40", "cursor-not-allowed", "shadow-none");
+        btnHadir.classList.remove("shadow-glow");
+        ringkasanBox.classList.add("hidden");
+        lockNoticeBox.classList.remove("hidden");
+        document.getElementById("lockReasonText").textContent = eligibility.reason;
+        statusPill.className = "inline-flex items-center gap-1.5 bg-rose-50 dark:bg-rose-500/10 border border-rose-200/70 text-rose-700 dark:text-rose-300 px-3 py-1 rounded-full text-xs font-semibold mb-3";
+        document.getElementById("sheetCountdown").textContent = "Di Luar Jam Kuliah";
+      }
+
       document.getElementById("bottomSheetBackdrop").classList.remove("hidden");
       document.getElementById("bottomSheet").classList.remove("hidden");
-    }
-
-    function triggerSimulatedNotif() {
-      const list = state.jadwalByDay[activeDay] || [];
-      const target = list[0] || { id: "sim-1", jam: "14:00 - 15:40", makul: "Fiqih", dosen: "Pengampu Makul" };
-      selectedCourse = target;
-      document.getElementById("sheetMakul").textContent = `Waktunya ${target.makul}!`;
-      document.getElementById("sheetDosen").textContent = `${target.jam} • ${target.dosen}`;
-      document.getElementById("sheetCountdown").textContent = "Pengingat: Kelas dimulai 1 jam lagi";
-
-      document.getElementById("bottomSheetBackdrop").classList.remove("hidden");
-      document.getElementById("bottomSheet").classList.remove("hidden");
+      lucide.createIcons();
     }
 
     function closeBottomSheet() {
@@ -938,13 +1363,50 @@
     async function recordAttendance(status) {
       if (!selectedCourse) return;
 
-      const prevStatus = state.presensiLog[selectedCourse.id];
+      const realToday = DAY_INDEX_TO_NAME[new Date().getDay()];
+      if (activeDay !== realToday) {
+        showToast(`Hanya bisa mengisi presensi untuk hari ini (${realToday})!`);
+        return;
+      }
+
+      let ringkasan = "";
+      if (status === "Hadir") {
+        const eligibility = checkHadirEligibility(selectedCourse, activeDay);
+        if (!eligibility.allowed) {
+          showToast(eligibility.reason);
+          return;
+        }
+        ringkasan = document.getElementById("inputRingkasan").value.trim();
+        if (ringkasan.length < 10) {
+          showToast("Wajib isi ringkasan materi minimal 10 karakter!");
+          document.getElementById("inputRingkasan").focus();
+          return;
+        }
+      } else if (status === "Izin") {
+        ringkasan = "Izin berhalangan hadir";
+      } else {
+        ringkasan = "Tidak berangkat";
+      }
+
+      const prevStatus = state.todayLog[selectedCourse.id]?.status;
       if (prevStatus) {
         state.stats[prevStatus.toLowerCase()] = Math.max(0, state.stats[prevStatus.toLowerCase()] - 1);
       }
 
-      state.presensiLog[selectedCourse.id] = status;
+      state.todayLog[selectedCourse.id] = { status, ringkasan };
+      state.todayLogDate = getTodayISO();
       state.stats[status.toLowerCase()] += 1;
+
+      if (status === "Hadir" && !prevStatus) {
+        state.peerCounts[selectedCourse.id] = (state.peerCounts[selectedCourse.id] || 0) + 1;
+      }
+
+      state.history.unshift({
+        tanggal: getTodayISO(),
+        makul: selectedCourse.makul,
+        status,
+        ringkasan
+      });
 
       saveLocalState();
       closeBottomSheet();
@@ -956,35 +1418,117 @@
         kelas: state.kelas,
         id_makul: selectedCourse.id,
         makul: selectedCourse.makul,
-        status: status
+        status,
+        ringkasan
       });
     }
 
-    // Onboarding Logic
-    function openOnboarding() {
+    // ==========================================
+    // HISTORY MODAL (TAP-TO-INSPECT)
+    // ==========================================
+    function openHistoryModal() {
+      const container = document.getElementById("historyListContainer");
+      if (!state.history || state.history.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 text-center border border-slate-100 dark:border-slate-800">
+            <p class="text-sm font-bold text-slate-700 dark:text-slate-200">Belum Ada Riwayat Bulan Ini</p>
+            <p class="text-xs text-slate-400 mt-1">Catatan presensi dan ringkasan materimu akan muncul di sini.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = state.history.map(h => {
+          const badgeColor = h.status === "Hadir"
+            ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300"
+            : h.status === "Izin"
+              ? "bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300"
+              : "bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300";
+
+          return `
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-100 dark:border-slate-800 shadow-soft">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[11px] font-semibold text-slate-400">${formatIndoDate(h.tanggal)}</span>
+                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${badgeColor}">${h.status}</span>
+              </div>
+              <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">${h.makul}</h4>
+              ${h.ringkasan ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 italic">"${h.ringkasan}"</p>` : ""}
+            </div>
+          `;
+        }).join("");
+      }
+
+      const modal = document.getElementById("historyModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      lucide.createIcons();
+    }
+
+    function closeHistoryModal() {
+      const modal = document.getElementById("historyModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // ==========================================
+    // SETTINGS / ONBOARDING & CUSTOM ALARM
+    // ==========================================
+    function setLeadMinutes(mins) {
+      document.getElementById("inputLeadMinutes").value = mins;
+    }
+
+    function openOnboarding(isFirstTime = false) {
       document.getElementById("inputNama").value = state.nama;
       document.getElementById("inputKelas").value = state.kelas;
+      document.getElementById("inputMaxBolos").value = state.maxBolos || 4;
+      document.getElementById("inputLeadMinutes").value = state.leadMinutes || 60;
+      document.getElementById("inputDoubleAlarm").checked = state.doubleAlarm !== false;
+
+      const closeBtn = document.getElementById("btnCloseOnboarding");
+      if (state.onboarded && !isFirstTime) {
+        closeBtn.classList.remove("hidden");
+        closeBtn.classList.add("flex");
+      } else {
+        closeBtn.classList.add("hidden");
+      }
+
       const modal = document.getElementById("onboardingModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
+      lucide.createIcons();
+    }
+
+    function closeOnboarding() {
+      const modal = document.getElementById("onboardingModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
     }
 
     async function saveProfile() {
       const namaVal = document.getElementById("inputNama").value.trim();
       const kelasVal = document.getElementById("inputKelas").value;
-      if (!namaVal) return;
+      const maxBolosVal = Math.max(1, Number(document.getElementById("inputMaxBolos").value) || 4);
+      const leadMinsVal = Math.max(5, Number(document.getElementById("inputLeadMinutes").value) || 60);
+      const doubleAlarmVal = document.getElementById("inputDoubleAlarm").checked;
+
+      if (!namaVal) {
+        showToast("Nama lengkap wajib diisi!");
+        return;
+      }
+
+      if (!state.onboarded) {
+        state.onboardedAt = Date.now();
+      }
 
       state.nama = namaVal;
       state.kelas = kelasVal;
+      state.maxBolos = maxBolosVal;
+      state.leadMinutes = leadMinsVal;
+      state.doubleAlarm = doubleAlarmVal;
       state.onboarded = true;
+
       saveLocalState();
-      updateHeaderUI();
-
-      const modal = document.getElementById("onboardingModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-
+      closeOnboarding();
       await syncWithServer(true);
+      await checkAutoBolos();
     }
 
     function showToast(msg) {
@@ -995,7 +1539,7 @@
       setTimeout(() => {
         toast.classList.remove("opacity-100", "translate-y-0");
         toast.classList.add("opacity-0", "-translate-y-2");
-      }, 2600);
+      }, 3000);
     }
 
     window.addEventListener("DOMContentLoaded", init);
