@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#030906" />
+  <meta name="theme-color" content="#03120B" />
   <title>Ma'had Tracker — Ma'had Aly Al-Iman Bulus</title>
   
   <script src="https://cdn.tailwindcss.com"></script>
@@ -21,8 +21,8 @@
           },
           colors: {
             mahad: {
-              bg: '#030906',
-              surface: '#0C1712',
+              bg: '#03120B',
+              surface: '#0A1E14',
               emerald: '#16A34A',
               accent: '#22C55E',
             }
@@ -34,7 +34,7 @@
 
   <style>
     :root {
-      --bg-obsidian: #030906;
+      --bg-obsidian: #03120B;
     }
 
     * {
@@ -43,7 +43,7 @@
     }
 
     body {
-      background-color: #020503;
+      background-color: #020A06;
       color: #F4F4F5;
       font-variant-numeric: tabular-nums;
     }
@@ -52,14 +52,17 @@
       background-color: var(--bg-obsidian);
     }
 
-    /* Live Emerald Mesh Background (Ala Icon APK) */
+    /* Live Emerald Mesh Background (Diperkuat Biar Mirip Background Icon) */
     .live-emerald-bg {
       position: fixed;
       inset: 0;
       width: 100%;
       max-width: 480px;
       margin: 0 auto;
-      background-color: #030906;
+      background:
+        radial-gradient(circle at 80% 18%, rgba(16, 185, 129, 0.42), transparent 55%),
+        radial-gradient(circle at 22% 82%, rgba(5, 150, 105, 0.38), transparent 58%),
+        linear-gradient(155deg, #02140B 0%, #052817 48%, #021109 100%);
       overflow: hidden;
       pointer-events: none;
       z-index: 0;
@@ -70,11 +73,11 @@
       position: absolute;
       inset: -35%;
       background:
-        radial-gradient(ellipse 68% 42% at 78% 22%, rgba(16, 185, 129, 0.34), transparent 68%),
-        radial-gradient(ellipse 64% 46% at 24% 78%, rgba(5, 150, 105, 0.30), transparent 70%),
-        radial-gradient(circle at 52% 48%, rgba(6, 78, 59, 0.24), transparent 72%);
-      filter: blur(42px);
-      animation: iconGlowFlow 7s ease-in-out infinite alternate;
+        radial-gradient(ellipse 72% 46% at 76% 24%, rgba(34, 197, 94, 0.36), transparent 65%),
+        radial-gradient(ellipse 68% 48% at 25% 76%, rgba(16, 185, 129, 0.34), transparent 68%),
+        radial-gradient(circle at 55% 50%, rgba(6, 95, 70, 0.32), transparent 72%);
+      filter: blur(36px);
+      animation: iconGlowFlow 6.5s ease-in-out infinite alternate;
       will-change: transform, opacity;
     }
 
@@ -83,81 +86,82 @@
       position: absolute;
       inset: -25%;
       background: linear-gradient(
-        132deg,
-        transparent 28%,
-        rgba(34, 197, 94, 0.14) 46%,
-        rgba(110, 231, 183, 0.08) 54%,
-        transparent 72%
+        130deg,
+        transparent 24%,
+        rgba(34, 197, 94, 0.22) 44%,
+        rgba(110, 231, 183, 0.14) 52%,
+        rgba(5, 150, 105, 0.16) 60%,
+        transparent 76%
       );
-      filter: blur(28px);
-      animation: iconRibbonSlide 6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      filter: blur(24px);
+      animation: iconRibbonSlide 5.5s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
       will-change: transform, opacity;
     }
 
     @keyframes iconGlowFlow {
       0% {
-        transform: translate3d(-4%, -3%, 0) scale(1) rotate(0deg);
-        opacity: 0.85;
+        transform: translate3d(-5%, -4%, 0) scale(1) rotate(0deg);
+        opacity: 0.88;
       }
       50% {
-        transform: translate3d(4%, 2%, 0) scale(1.06) rotate(3deg);
+        transform: translate3d(5%, 3%, 0) scale(1.08) rotate(3deg);
         opacity: 1;
       }
       100% {
-        transform: translate3d(-2%, 5%, 0) scale(1.02) rotate(-2deg);
-        opacity: 0.9;
+        transform: translate3d(-3%, 5%, 0) scale(1.03) rotate(-2deg);
+        opacity: 0.92;
       }
     }
 
     @keyframes iconRibbonSlide {
       0% {
-        transform: translate3d(-18%, -10%, 0) skewX(-8deg);
-        opacity: 0.45;
+        transform: translate3d(-20%, -12%, 0) skewX(-10deg);
+        opacity: 0.55;
       }
       50% {
-        transform: translate3d(16%, 8%, 0) skewX(-8deg);
-        opacity: 0.95;
+        transform: translate3d(18%, 10%, 0) skewX(-10deg);
+        opacity: 1;
       }
       100% {
-        transform: translate3d(-18%, -10%, 0) skewX(-8deg);
-        opacity: 0.45;
+        transform: translate3d(-20%, -12%, 0) skewX(-10deg);
+        opacity: 0.55;
       }
     }
 
-    /* Liquid Glass Surfaces (Bening + Kilau Tepi) */
+    /* Liquid Glass Surfaces (Lebih Bening Biar Hijau Icon Terlihat Tembus) */
     .tg-glass {
       position: relative;
-      background: linear-gradient(155deg, rgba(22, 42, 31, 0.54) 0%, rgba(9, 18, 13, 0.46) 100%);
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      background: linear-gradient(155deg, rgba(16, 36, 25, 0.44) 0%, rgba(7, 17, 12, 0.36) 100%);
+      backdrop-filter: blur(18px) saturate(185%);
+      -webkit-backdrop-filter: blur(18px) saturate(185%);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 28px rgba(0, 0, 0, 0.42);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 26px rgba(0, 0, 0, 0.36);
     }
 
     .tg-glass-strong {
       position: relative;
-      background: linear-gradient(160deg, rgba(18, 34, 25, 0.92) 0%, rgba(8, 16, 12, 0.95) 100%);
-      backdrop-filter: blur(36px) saturate(205%);
-      -webkit-backdrop-filter: blur(36px) saturate(205%);
+      background: linear-gradient(160deg, rgba(14, 31, 22, 0.92) 0%, rgba(6, 15, 10, 0.95) 100%);
+      backdrop-filter: blur(34px) saturate(205%);
+      -webkit-backdrop-filter: blur(34px) saturate(205%);
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 22px 50px rgba(0, 0, 0, 0.85);
     }
 
     .tg-pill {
       position: relative;
-      background: linear-gradient(165deg, rgba(26, 48, 36, 0.64) 0%, rgba(12, 22, 17, 0.58) 100%);
-      backdrop-filter: blur(22px) saturate(190%);
-      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      background: linear-gradient(165deg, rgba(18, 40, 28, 0.56) 0%, rgba(9, 20, 14, 0.48) 100%);
+      backdrop-filter: blur(18px) saturate(190%);
+      -webkit-backdrop-filter: blur(18px) saturate(190%);
       border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 6px 18px rgba(0, 0, 0, 0.38);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20), 0 6px 18px rgba(0, 0, 0, 0.34);
     }
 
     .tg-dock {
-      background: linear-gradient(180deg, rgba(22, 40, 30, 0.74) 0%, rgba(10, 19, 14, 0.80) 100%);
-      backdrop-filter: blur(30px) saturate(210%);
-      -webkit-backdrop-filter: blur(30px) saturate(210%);
+      background: linear-gradient(180deg, rgba(16, 35, 25, 0.68) 0%, rgba(8, 17, 12, 0.76) 100%);
+      backdrop-filter: blur(26px) saturate(210%);
+      -webkit-backdrop-filter: blur(26px) saturate(210%);
       border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 16px 38px rgba(0, 0, 0, 0.75);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 16px 38px rgba(0, 0, 0, 0.72);
     }
 
     /* Kilau Cahaya Diagonal Halus Ala iOS Liquid Glass */
@@ -176,7 +180,7 @@
         115deg,
         transparent 20%,
         rgba(255, 255, 255, 0.02) 42%,
-        rgba(110, 231, 183, 0.10) 50%,
+        rgba(110, 231, 183, 0.11) 50%,
         rgba(255, 255, 255, 0.02) 58%,
         transparent 80%
       );
@@ -244,16 +248,16 @@
     }
 
     .tg-inline-btn {
-      background: rgba(18, 32, 24, 0.92);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
+      background: rgba(14, 28, 20, 0.90);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 20px rgba(0, 0, 0, 0.55);
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
     }
     .tg-inline-btn:active {
       transform: scale(0.97);
-      background: rgba(28, 48, 37, 0.96);
+      background: rgba(22, 42, 31, 0.96);
     }
 
     .safe-top {
@@ -533,7 +537,7 @@
             <div id="profileAvatarBox" class="w-20 h-20 rounded-full bg-[#0A6836] border-2 border-white/15 text-white flex items-center justify-center text-2xl font-semibold overflow-hidden shadow-lg">
               FM
             </div>
-            <span class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#16A34A] border-2 border-[#030906] text-white flex items-center justify-center">
+            <span class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#16A34A] border-2 border-[#03120B] text-white flex items-center justify-center">
               <i data-lucide="camera" class="w-3.5 h-3.5"></i>
             </span>
           </div>
@@ -654,7 +658,7 @@
     <!-- ========================================== -->
     <!-- HALAMAN PERTAMA: SIGN IN & LOG IN SCREEN    -->
     <!-- ========================================== -->
-    <div id="authModal" class="fixed inset-0 w-full max-w-[480px] mx-auto bg-[#030906] z-50 hidden flex-col justify-between p-6 safe-top safe-bottom overflow-y-auto">
+    <div id="authModal" class="fixed inset-0 w-full max-w-[480px] mx-auto bg-[#03120B] z-50 hidden flex-col justify-between p-6 safe-top safe-bottom overflow-y-auto">
       <div class="live-emerald-bg"></div>
 
       <div class="relative z-10">
@@ -690,16 +694,16 @@
           <div class="px-4 py-3">
             <label class="block text-[10px] font-semibold text-zinc-300/80 uppercase tracking-wider mb-1">Kelas</label>
             <select id="authKelas" class="w-full bg-transparent text-[14px] font-medium text-white focus:outline-none">
-              <option value="II A" class="bg-[#0C1712]">Kelas II A</option>
-              <option value="II B" class="bg-[#0C1712]">Kelas II B</option>
-              <option value="II C" class="bg-[#0C1712]">Kelas II C</option>
-              <option value="II D" class="bg-[#0C1712]">Kelas II D</option>
-              <option value="IV A" selected class="bg-[#0C1712]">Kelas IV A</option>
-              <option value="IV B" class="bg-[#0C1712]">Kelas IV B</option>
-              <option value="IV C" class="bg-[#0C1712]">Kelas IV C</option>
-              <option value="VI A" class="bg-[#0C1712]">Kelas VI A</option>
-              <option value="VI B" class="bg-[#0C1712]">Kelas VI B</option>
-              <option value="VI C" class="bg-[#0C1712]">Kelas VI C</option>
+              <option value="II A" class="bg-[#0A1E14]">Kelas II A</option>
+              <option value="II B" class="bg-[#0A1E14]">Kelas II B</option>
+              <option value="II C" class="bg-[#0A1E14]">Kelas II C</option>
+              <option value="II D" class="bg-[#0A1E14]">Kelas II D</option>
+              <option value="IV A" selected class="bg-[#0A1E14]">Kelas IV A</option>
+              <option value="IV B" class="bg-[#0A1E14]">Kelas IV B</option>
+              <option value="IV C" class="bg-[#0A1E14]">Kelas IV C</option>
+              <option value="VI A" class="bg-[#0A1E14]">Kelas VI A</option>
+              <option value="VI B" class="bg-[#0A1E14]">Kelas VI B</option>
+              <option value="VI C" class="bg-[#0A1E14]">Kelas VI C</option>
             </select>
           </div>
 
@@ -754,7 +758,7 @@
     <!-- ========================================== -->
     <!-- MODAL STRAVA-STYLE STORY OVERLAY & MATTE   -->
     <!-- ========================================== -->
-    <div id="wrappedModal" class="fixed inset-0 max-w-[480px] mx-auto bg-[#030906]/95 backdrop-blur-xl z-50 hidden flex-col justify-between p-5 safe-top safe-bottom overflow-y-auto">
+    <div id="wrappedModal" class="fixed inset-0 max-w-[480px] mx-auto bg-[#03120B]/95 backdrop-blur-xl z-50 hidden flex-col justify-between p-5 safe-top safe-bottom overflow-y-auto">
       
       <div>
         <div class="flex items-center justify-between mb-4">
@@ -962,7 +966,7 @@
     <!-- ========================================== -->
     <!-- MODAL UPLOAD PRESENTASI (TARGET TERTENTU)  -->
     <!-- ========================================== -->
-    <div id="addPresModal" class="fixed inset-0 max-w-[480px] mx-auto bg-[#030906] z-50 hidden flex-col justify-between p-5 safe-top safe-bottom overflow-y-auto">
+    <div id="addPresModal" class="fixed inset-0 max-w-[480px] mx-auto bg-[#03120B] z-50 hidden flex-col justify-between p-5 safe-top safe-bottom overflow-y-auto">
       <div class="live-emerald-bg"></div>
 
       <div class="relative z-10">
@@ -1947,7 +1951,7 @@
       } else {
         btnMatte.className = "py-1.5 rounded-lg text-[11px] font-semibold transition bg-white/15 text-white";
         btnTrans.className = "py-1.5 rounded-lg text-[11px] font-medium transition text-zinc-400";
-        container.className = "bg-[#030906] rounded-2xl p-5 border border-white/15 transition-all";
+        container.className = "bg-[#03120B] rounded-2xl p-5 border border-white/15 transition-all";
         inner.className = "text-white";
         hint.textContent = "Kartu hitam matte kontras tinggi — siap langsung upload ke Story.";
       }
@@ -2017,7 +2021,7 @@
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 4;
       } else {
-        ctx.fillStyle = "#030906";
+        ctx.fillStyle = "#03120B";
         ctx.fillRect(0, 0, 1080, 1920);
 
         ctx.strokeStyle = "#18261E";
@@ -2545,7 +2549,7 @@
       });
       if (allMakul.size > 0) {
         select.innerHTML = Array.from(allMakul)
-          .map(m => `<option value="${m}" class="bg-[#0C1712]">${m}</option>`)
+          .map(m => `<option value="${m}" class="bg-[#0A1E14]">${m}</option>`)
           .join("");
       }
     }
