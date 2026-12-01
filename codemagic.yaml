@@ -16,10 +16,12 @@ workflows:
         - push
         - tag
       branch_patterns:
-        - branch: main
+        - pattern: main
           include: true
-        - branch: master
+          source: true
+        - pattern: master
           include: true
+          source: true
     scripts:
       - name: Install dependencies & Capacitor iOS plugins
         script: |
