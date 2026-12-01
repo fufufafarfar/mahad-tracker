@@ -52,7 +52,7 @@
       background-color: var(--bg-obsidian);
     }
 
-    /* Live Emerald Mesh Background (Diperkuat Biar Mirip Background Icon) */
+    /* Live Emerald Mesh Background (Ala Background Logo Tanpa Ikon) */
     .live-emerald-bg {
       position: fixed;
       inset: 0;
@@ -128,7 +128,7 @@
       }
     }
 
-    /* Liquid Glass Surfaces (Lebih Bening Biar Hijau Icon Terlihat Tembus) */
+    /* Liquid Glass Surfaces (Jernih + Kilau Tepi) */
     .tg-glass {
       position: relative;
       background: linear-gradient(155deg, rgba(16, 36, 25, 0.44) 0%, rgba(7, 17, 12, 0.36) 100%);
@@ -309,7 +309,7 @@
 
   <div id="app" class="max-w-[480px] mx-auto min-h-screen relative overflow-x-hidden shadow-2xl flex flex-col justify-between pb-28">
     
-    <!-- Live Emerald Mesh Background (Ala Icon APK) -->
+    <!-- Live Emerald Mesh Background (Ala Background Logo Tanpa Ikon) -->
     <div class="live-emerald-bg"></div>
 
     <!-- Main Content Wrapper -->
@@ -326,7 +326,7 @@
               <span id="greetingName" class="text-[13px] font-semibold text-white truncate">Farouq</span>
               <span id="ketuaTopBadge" class="hidden text-[9px] font-semibold text-emerald-300 bg-emerald-500/20 px-1.5 py-0.5 rounded-full">Ketua</span>
             </div>
-            <p id="userRankBadge" class="text-[11px] text-zinc-300/80 truncate leading-tight">LVL 01 • 0 Streak</p>
+            <p id="userRankBadge" class="text-[11px] text-zinc-200/80 truncate leading-tight">LVL 01 • 0 Streak</p>
           </div>
         </button>
 
@@ -350,9 +350,9 @@
         <div id="classNoticeBanner" class="hidden tg-glass glass-sheen rounded-2xl px-3.5 py-3 border-l-2 border-l-emerald-400">
           <div class="flex items-center justify-between gap-2.5">
             <div class="min-w-0">
-              <p class="text-[11px] font-semibold text-emerald-400 flex items-center gap-1.5">
+              <p class="text-[11px] font-semibold text-emerald-300 flex items-center gap-1.5">
                 <i data-lucide="pin" class="w-3 h-3"></i>
-                <span>Pengumuman Kelas <span id="classNoticeAuthor" class="font-normal text-zinc-300/80"></span></span>
+                <span>Pengumuman Kelas <span id="classNoticeAuthor" class="font-normal text-zinc-200/80"></span></span>
               </p>
               <p id="classNoticeText" class="text-[13px] text-zinc-100 mt-0.5 leading-snug">Belum ada pengumuman aktif.</p>
             </div>
@@ -367,9 +367,9 @@
             <div class="text-left">
               <div class="flex items-center gap-2">
                 <span id="homePercentBig" class="text-[17px] font-bold text-white">100%</span>
-                <span class="text-[11px] font-medium text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded-full" id="homeQuotaSummary">Nyawa 4/4</span>
+                <span class="text-[11px] font-medium text-emerald-200 bg-emerald-500/20 px-2 py-0.5 rounded-full" id="homeQuotaSummary">Nyawa 4/4</span>
               </div>
-              <p class="text-[12px] text-zinc-300/80 mt-0.5" id="homeTodaySummary">Ma'had Aly Al-Iman Bulus</p>
+              <p class="text-[12px] text-zinc-200/80 mt-0.5" id="homeTodaySummary">Ma'had Aly Al-Iman Bulus</p>
             </div>
           </div>
           <button onclick="openWrappedModal()" class="inline-flex items-center gap-1.5 text-[12px] font-semibold text-white bg-[#16A34A]/90 hover:bg-[#15803D] px-3.5 py-2 rounded-full transition active:scale-95">
@@ -381,32 +381,32 @@
         <section>
           <div class="flex items-center justify-between px-1 mb-2">
             <div class="flex items-center gap-2">
-              <h3 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-300/80">Presentasi</h3>
-              <span id="presCountBadge" class="text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">0</span>
+              <h3 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-200/80">Presentasi</h3>
+              <span id="presCountBadge" class="text-[11px] font-semibold bg-emerald-500/20 text-emerald-200 px-2 py-0.5 rounded-full">0</span>
             </div>
             <div class="flex items-center gap-1.5">
-              <button id="btnKetuaAddPres" onclick="openAddPresentationModal(true)" class="hidden items-center gap-1 text-[11px] font-semibold text-emerald-300 tg-pill px-2.5 py-1 rounded-full transition active:scale-95">
+              <button id="btnKetuaAddPres" onclick="openAddPresentationModal(true)" class="hidden items-center gap-1 text-[11px] font-semibold text-emerald-200 tg-pill px-2.5 py-1 rounded-full transition active:scale-95">
                 <i data-lucide="user-plus" class="w-3 h-3"></i>
                 Tugaskan
               </button>
               <button onclick="openAddPresentationModal(false)" class="inline-flex items-center gap-1 text-[11px] font-semibold text-white tg-pill px-3 py-1 rounded-full transition active:scale-95">
-                <i data-lucide="plus" class="w-3 h-3 text-emerald-400"></i>
+                <i data-lucide="plus" class="w-3 h-3 text-emerald-300"></i>
                 Tambah
               </button>
             </div>
           </div>
 
-          <div id="presentationContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.09]"></div>
+          <div id="presentationContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.11]"></div>
         </section>
 
         <section>
           <div class="flex items-center justify-between px-1 mb-2">
-            <h3 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-300/80">Jadwal Kuliah</h3>
-            <span id="activeDayLabel" class="text-[11px] font-medium text-emerald-400">Hari Ini</span>
+            <h3 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-200/80">Jadwal Kuliah</h3>
+            <span id="activeDayLabel" class="text-[11px] font-medium text-emerald-300">Hari Ini</span>
           </div>
 
           <div id="dayTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2.5"></div>
-          <div id="scheduleContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.09]"></div>
+          <div id="scheduleContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.11]"></div>
         </section>
 
       </main>
@@ -420,9 +420,9 @@
           <div class="flex items-center justify-between mb-3">
             <div>
               <h2 class="text-[16px] font-semibold text-white">Santri Terajin</h2>
-              <p class="text-[12px] text-zinc-300/80">Urutan streak kehadiran beruntun</p>
+              <p class="text-[12px] text-zinc-200/80">Urutan streak kehadiran beruntun</p>
             </div>
-            <i data-lucide="trophy" class="w-5 h-5 text-emerald-400 ios-icon-pop"></i>
+            <i data-lucide="trophy" class="w-5 h-5 text-emerald-300 ios-icon-pop"></i>
           </div>
 
           <div class="grid grid-cols-2 gap-1 bg-black/35 p-1 rounded-xl">
@@ -431,14 +431,14 @@
               Kelas IV A
             </button>
             <button type="button" id="lbTabAll" onclick="switchLeaderboardScope('all')"
-              class="py-1.5 rounded-lg text-[12px] font-medium transition text-zinc-400">
+              class="py-1.5 rounded-lg text-[12px] font-medium transition text-zinc-300/75">
               Semua Kelas
             </button>
           </div>
         </div>
 
         <div id="leaderboardPodium" class="grid grid-cols-3 gap-2 items-end"></div>
-        <div id="leaderboardList" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.09]"></div>
+        <div id="leaderboardList" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.11]"></div>
 
       </main>
 
@@ -450,12 +450,12 @@
         <section class="tg-glass glass-sheen rounded-2xl p-4">
           <div class="flex items-center justify-between mb-3.5">
             <div>
-              <p class="text-[12px] font-medium text-emerald-400 flex items-center gap-1">
-                <i data-lucide="flame" class="w-3.5 h-3.5 text-emerald-400 ios-flame-pulse"></i>
+              <p class="text-[12px] font-medium text-emerald-300 flex items-center gap-1">
+                <i data-lucide="flame" class="w-3.5 h-3.5 text-emerald-300 ios-flame-pulse"></i>
                 <span id="rekapStreakText">0 Sesi Beruntun</span>
               </p>
               <h2 class="text-2xl font-bold text-white mt-0.5">
-                <span id="statPercent">100%</span> <span class="text-[12px] font-normal text-zinc-300/80">Kehadiran</span>
+                <span id="statPercent">100%</span> <span class="text-[12px] font-normal text-zinc-200/80">Kehadiran</span>
               </h2>
             </div>
 
@@ -465,28 +465,28 @@
             </button>
           </div>
 
-          <div class="bg-black/30 rounded-xl p-3 mb-3.5 border border-white/[0.08]">
+          <div class="bg-black/30 rounded-xl p-3 mb-3.5 border border-white/[0.10]">
             <div class="flex items-center justify-between text-[11px] mb-1.5">
-              <span class="font-medium text-zinc-200">Kuota Nyawa Bolos</span>
-              <span id="quotaText" class="font-semibold text-emerald-400">Sisa 4 dari 4x</span>
+              <span class="font-medium text-zinc-100">Kuota Nyawa Bolos</span>
+              <span id="quotaText" class="font-semibold text-emerald-300">Sisa 4 dari 4x</span>
             </div>
             <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-              <div id="quotaBar" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 100%"></div>
+              <div id="quotaBar" class="h-full bg-emerald-400 rounded-full transition-all duration-500" style="width: 100%"></div>
             </div>
           </div>
 
-          <div class="grid grid-cols-3 divide-x divide-white/[0.09] bg-black/25 rounded-xl py-2.5 text-center border border-white/[0.08]">
+          <div class="grid grid-cols-3 divide-x divide-white/[0.11] bg-black/25 rounded-xl py-2.5 text-center border border-white/[0.10]">
             <div>
-              <p class="text-[11px] text-zinc-400">Hadir</p>
-              <p id="statHadir" class="text-base font-semibold text-emerald-400 mt-0.5">0</p>
+              <p class="text-[11px] text-zinc-300/75">Hadir</p>
+              <p id="statHadir" class="text-base font-semibold text-emerald-300 mt-0.5">0</p>
             </div>
             <div>
-              <p class="text-[11px] text-zinc-400">Izin</p>
-              <p id="statIzin" class="text-base font-semibold text-amber-400 mt-0.5">0</p>
+              <p class="text-[11px] text-zinc-300/75">Izin</p>
+              <p id="statIzin" class="text-base font-semibold text-amber-300 mt-0.5">0</p>
             </div>
             <div>
-              <p class="text-[11px] text-zinc-400">Bolos</p>
-              <p id="statAlpa" class="text-base font-semibold text-rose-400 mt-0.5">0</p>
+              <p class="text-[11px] text-zinc-300/75">Bolos</p>
+              <p id="statAlpa" class="text-base font-semibold text-rose-300 mt-0.5">0</p>
             </div>
           </div>
         </section>
@@ -495,32 +495,32 @@
           <div class="flex items-center justify-between mb-3">
             <div>
               <h3 class="text-[14px] font-semibold text-white">Grafik Kehadiran</h3>
-              <p class="text-[11px] text-zinc-400">10 hari kuliah terakhir</p>
+              <p class="text-[11px] text-zinc-300/75">10 hari kuliah terakhir</p>
             </div>
-            <div class="flex items-center gap-2.5 text-[10px] font-medium text-zinc-400">
-              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Hadir</span>
+            <div class="flex items-center gap-2.5 text-[10px] font-medium text-zinc-300/80">
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Hadir</span>
               <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Izin</span>
-              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Bolos</span>
+              <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span>Bolos</span>
             </div>
           </div>
 
-          <div id="attendanceBarChart" class="h-32 flex items-end justify-between gap-1.5 pt-3 pb-1 px-1 border-b border-white/[0.09]"></div>
+          <div id="attendanceBarChart" class="h-32 flex items-end justify-between gap-1.5 pt-3 pb-1 px-1 border-b border-white/[0.11]"></div>
 
           <div class="mt-4">
-            <p class="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider mb-2.5">Per Mata Kuliah</p>
+            <p class="text-[11px] font-semibold text-zinc-300/80 uppercase tracking-wider mb-2.5">Per Mata Kuliah</p>
             <div id="subjectChartList" class="space-y-2.5"></div>
           </div>
         </section>
 
         <section>
           <div class="flex items-center justify-between px-1 mb-2">
-            <h3 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-300/80">Riwayat & Catatan Materi</h3>
-            <button onclick="copyRecapToClipboard()" class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-400 hover:underline">
+            <h3 class="text-[12px] font-semibold uppercase tracking-wider text-zinc-200/80">Riwayat & Catatan Materi</h3>
+            <button onclick="copyRecapToClipboard()" class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-300 hover:underline">
               <i data-lucide="copy" class="w-3 h-3"></i>
               Salin Rekap
             </button>
           </div>
-          <div id="historyListContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.09]"></div>
+          <div id="historyListContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.11]"></div>
         </section>
 
       </main>
@@ -534,7 +534,7 @@
 
         <div class="flex flex-col items-center text-center pt-2 pb-1">
           <div onclick="triggerAvatarPicker()" class="cursor-pointer relative mb-3">
-            <div id="profileAvatarBox" class="w-20 h-20 rounded-full bg-[#0A6836] border-2 border-white/15 text-white flex items-center justify-center text-2xl font-semibold overflow-hidden shadow-lg">
+            <div id="profileAvatarBox" class="w-20 h-20 rounded-full bg-[#0A6836] border-2 border-white/20 text-white flex items-center justify-center text-2xl font-semibold overflow-hidden shadow-lg">
               FM
             </div>
             <span class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#16A34A] border-2 border-[#03120B] text-white flex items-center justify-center">
@@ -543,41 +543,41 @@
           </div>
 
           <h2 id="settingsUserName" class="text-lg font-semibold text-white">Farouq Maulana</h2>
-          <p id="settingsUserKelas" class="text-[12px] text-zinc-300/80 mt-0.5">Kelas IV A • Ma'had Aly Al-Iman Bulus</p>
+          <p id="settingsUserKelas" class="text-[12px] text-zinc-200/80 mt-0.5">Kelas IV A • Ma'had Aly Al-Iman Bulus</p>
 
           <div class="flex items-center gap-2 mt-2">
-            <span id="settingsRolePill" class="text-[11px] font-medium bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full">Santri</span>
-            <span id="profileRankFull" class="text-[11px] font-medium tg-pill text-zinc-200 px-2.5 py-0.5 rounded-full">LVL 01 — Muqaddimah</span>
+            <span id="settingsRolePill" class="text-[11px] font-medium bg-emerald-500/20 text-emerald-200 px-2.5 py-0.5 rounded-full">Santri</span>
+            <span id="profileRankFull" class="text-[11px] font-medium tg-pill text-zinc-100 px-2.5 py-0.5 rounded-full">LVL 01 — Muqaddimah</span>
           </div>
 
           <div class="flex items-center gap-3 mt-2.5">
-            <button onclick="triggerAvatarPicker()" class="text-[12px] font-medium text-emerald-400">Ubah Foto Profil</button>
-            <button id="btnRemoveAvatar" onclick="removeAvatar()" class="hidden text-[12px] font-medium text-rose-400">Hapus Foto</button>
+            <button onclick="triggerAvatarPicker()" class="text-[12px] font-medium text-emerald-300">Ubah Foto Profil</button>
+            <button id="btnRemoveAvatar" onclick="removeAvatar()" class="hidden text-[12px] font-medium text-rose-300">Hapus Foto</button>
           </div>
         </div>
 
         <div id="ketuaControlCard" class="hidden tg-glass glass-sheen rounded-2xl p-4 border-l-2 border-l-emerald-400">
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">Kontrol Ketua Kelas</p>
-          <p class="text-[12px] text-zinc-300 mb-3">Kirim pengumuman ke kelas atau tugaskan jadwal presentasi ke santri tertentu.</p>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300 mb-1">Kontrol Ketua Kelas</p>
+          <p class="text-[12px] text-zinc-200/85 mb-3">Kirim pengumuman ke kelas atau tugaskan jadwal presentasi ke santri tertentu.</p>
           <div class="grid grid-cols-2 gap-2">
             <button onclick="openNoticeModal()" class="tg-inline-btn py-2.5 px-3 rounded-xl text-[12px] font-medium text-white flex items-center justify-center gap-1.5">
-              <i data-lucide="megaphone" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <i data-lucide="megaphone" class="w-3.5 h-3.5 text-emerald-300"></i>
               Info Kelas
             </button>
             <button onclick="openAddPresentationModal(true)" class="tg-inline-btn py-2.5 px-3 rounded-xl text-[12px] font-medium text-white flex items-center justify-center gap-1.5">
-              <i data-lucide="user-plus" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <i data-lucide="user-plus" class="w-3.5 h-3.5 text-emerald-300"></i>
               Tugas Presentasi
             </button>
           </div>
         </div>
 
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-300/80 px-1 mb-1.5">Pengaturan Presensi & Alarm</p>
-          <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.09]">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-200/80 px-1 mb-1.5">Pengaturan Presensi & Alarm</p>
+          <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.11]">
             <div class="px-4 py-3 flex items-center justify-between">
               <div>
                 <p class="text-[13px] font-medium text-white">Maksimal Kuota Bolos</p>
-                <p class="text-[11px] text-zinc-400">Batas bolos per bulan</p>
+                <p class="text-[11px] text-zinc-300/75">Batas bolos per bulan</p>
               </div>
               <input id="inputMaxBolos" type="number" min="1" max="15" value="4"
                 class="w-16 px-2.5 py-1.5 rounded-lg bg-black/35 border border-white/15 text-center text-[13px] font-semibold text-white focus:outline-none focus:border-emerald-400" />
@@ -586,7 +586,7 @@
             <div class="px-4 py-3 flex items-center justify-between">
               <div>
                 <p class="text-[13px] font-medium text-white">Alarm Cadangan (Menit)</p>
-                <p class="text-[11px] text-zinc-400">Default jika belum diatur pusat</p>
+                <p class="text-[11px] text-zinc-300/75">Default jika belum diatur pusat</p>
               </div>
               <input id="inputLeadMinutes" type="number" min="5" max="360" value="60"
                 class="w-16 px-2.5 py-1.5 rounded-lg bg-black/35 border border-white/15 text-center text-[13px] font-semibold text-white focus:outline-none focus:border-emerald-400" />
@@ -595,7 +595,7 @@
             <label class="px-4 py-3 flex items-center justify-between cursor-pointer">
               <div>
                 <p class="text-[13px] font-medium text-white">Double Alarm (Last Call)</p>
-                <p class="text-[11px] text-zinc-400">Bunyi kedua 10 menit sebelum masuk</p>
+                <p class="text-[11px] text-zinc-300/75">Bunyi kedua 10 menit sebelum masuk</p>
               </div>
               <input id="inputDoubleAlarm" type="checkbox" checked class="w-5 h-5 accent-emerald-500 rounded" />
             </label>
@@ -607,18 +607,18 @@
         </div>
 
         <div>
-          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-300/80 px-1 mb-1.5">12 Tingkatan Streak</p>
-          <div id="tiersListContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.09]"></div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-200/80 px-1 mb-1.5">12 Tingkatan Streak</p>
+          <div id="tiersListContainer" class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.11]"></div>
         </div>
 
-        <button onclick="logoutUser()" class="w-full py-3 tg-glass rounded-2xl text-rose-400 font-semibold text-[13px] flex items-center justify-center gap-1.5 active:scale-[0.99] transition">
+        <button onclick="logoutUser()" class="w-full py-3 tg-glass rounded-2xl text-rose-300 font-semibold text-[13px] flex items-center justify-center gap-1.5 active:scale-[0.99] transition">
           <i data-lucide="log-out" class="w-4 h-4"></i>
           Keluar Akun
         </button>
 
         <div class="flex flex-col items-center justify-center pt-2 pb-4 opacity-90">
           <img src="logo-mahad.png" onerror="this.style.display='none'" alt="Logo" class="w-9 h-9 rounded-full object-cover border border-white/20 mb-1.5" />
-          <p class="text-[11px] text-zinc-300/80">Ma'had Aly Al-Iman Bulus Purworejo</p>
+          <p class="text-[11px] text-zinc-200/80">Ma'had Aly Al-Iman Bulus Purworejo</p>
         </div>
       </main>
 
@@ -632,22 +632,22 @@
         <div id="dockTrack" class="relative grid grid-cols-4">
           <div id="dockGlassSlider" class="tg-dock-slider"></div>
 
-          <button onclick="switchMainTab('beranda')" id="nav-beranda" class="relative z-10 flex flex-col items-center justify-center py-1.5 rounded-full text-emerald-400 transition-colors">
+          <button onclick="switchMainTab('beranda')" id="nav-beranda" class="relative z-10 flex flex-col items-center justify-center py-1.5 rounded-full text-emerald-300 transition-colors">
             <i data-lucide="message-circle" class="w-5 h-5"></i>
             <span class="text-[10px] font-semibold mt-0.5">Beranda</span>
           </button>
 
-          <button onclick="switchMainTab('terajin')" id="nav-terajin" class="relative z-10 flex flex-col items-center justify-center py-1.5 rounded-full text-zinc-400 transition-colors">
+          <button onclick="switchMainTab('terajin')" id="nav-terajin" class="relative z-10 flex flex-col items-center justify-center py-1.5 rounded-full text-zinc-300/75 transition-colors">
             <i data-lucide="trophy" class="w-5 h-5"></i>
             <span class="text-[10px] font-medium mt-0.5">Terajin</span>
           </button>
 
-          <button onclick="switchMainTab('rekap')" id="nav-rekap" class="relative z-10 flex flex-col items-center justify-center py-1.5 rounded-full text-zinc-400 transition-colors">
+          <button onclick="switchMainTab('rekap')" id="nav-rekap" class="relative z-10 flex flex-col items-center justify-center py-1.5 rounded-full text-zinc-300/75 transition-colors">
             <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
             <span class="text-[10px] font-medium mt-0.5">Rekap</span>
           </button>
 
-          <button onclick="switchMainTab('akun')" id="nav-akun" class="relative z-10 flex flex-col items-center justify-center py-1.5 rounded-full text-zinc-400 transition-colors">
+          <button onclick="switchMainTab('akun')" id="nav-akun" class="relative z-10 flex flex-col items-center justify-center py-1.5 rounded-full text-zinc-300/75 transition-colors">
             <i data-lucide="settings" class="w-5 h-5"></i>
             <span class="text-[10px] font-medium mt-0.5">Akun</span>
           </button>
@@ -670,7 +670,7 @@
             </div>
           </div>
           <h1 class="text-xl font-semibold text-white">Ma'had Tracker</h1>
-          <p class="text-[12px] text-emerald-400 mt-0.5">Ma'had Aly Al-Iman Bulus Purworejo</p>
+          <p class="text-[12px] text-emerald-300 mt-0.5">Ma'had Aly Al-Iman Bulus Purworejo</p>
         </div>
 
         <div class="grid grid-cols-2 gap-1 tg-glass p-1 rounded-xl mb-6">
@@ -679,46 +679,46 @@
             Masuk
           </button>
           <button type="button" id="tabRegisterBtn" onclick="switchAuthMode('register')"
-            class="py-2 rounded-lg text-[12px] font-medium transition text-zinc-400">
+            class="py-2 rounded-lg text-[12px] font-medium transition text-zinc-300/75">
             Daftar Baru
           </button>
         </div>
 
-        <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.09]">
+        <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.11]">
           <div class="px-4 py-3">
-            <label class="block text-[10px] font-semibold text-zinc-300/80 uppercase tracking-wider mb-1">Nama Lengkap</label>
+            <label class="block text-[10px] font-semibold text-zinc-200/80 uppercase tracking-wider mb-1">Nama Lengkap</label>
             <input id="authNama" type="text" placeholder="Contoh: Farouq Maulana"
-              class="w-full bg-transparent text-[14px] text-white placeholder-zinc-500 focus:outline-none" />
+              class="w-full bg-transparent text-[14px] text-white placeholder-zinc-400/60 focus:outline-none" />
           </div>
 
           <div class="px-4 py-3">
-            <label class="block text-[10px] font-semibold text-zinc-300/80 uppercase tracking-wider mb-1">Kelas</label>
+            <label class="block text-[10px] font-semibold text-zinc-200/80 uppercase tracking-wider mb-1">Kelas</label>
             <select id="authKelas" class="w-full bg-transparent text-[14px] font-medium text-white focus:outline-none">
-              <option value="II A" class="bg-[#0A1E14]">Kelas II A</option>
-              <option value="II B" class="bg-[#0A1E14]">Kelas II B</option>
-              <option value="II C" class="bg-[#0A1E14]">Kelas II C</option>
-              <option value="II D" class="bg-[#0A1E14]">Kelas II D</option>
-              <option value="IV A" selected class="bg-[#0A1E14]">Kelas IV A</option>
-              <option value="IV B" class="bg-[#0A1E14]">Kelas IV B</option>
-              <option value="IV C" class="bg-[#0A1E14]">Kelas IV C</option>
-              <option value="VI A" class="bg-[#0A1E14]">Kelas VI A</option>
-              <option value="VI B" class="bg-[#0A1E14]">Kelas VI B</option>
-              <option value="VI C" class="bg-[#0A1E14]">Kelas VI C</option>
+              <option value="II A" class="bg-[#062616]">Kelas II A</option>
+              <option value="II B" class="bg-[#062616]">Kelas II B</option>
+              <option value="II C" class="bg-[#062616]">Kelas II C</option>
+              <option value="II D" class="bg-[#062616]">Kelas II D</option>
+              <option value="IV A" selected class="bg-[#062616]">Kelas IV A</option>
+              <option value="IV B" class="bg-[#062616]">Kelas IV B</option>
+              <option value="IV C" class="bg-[#062616]">Kelas IV C</option>
+              <option value="VI A" class="bg-[#062616]">Kelas VI A</option>
+              <option value="VI B" class="bg-[#062616]">Kelas VI B</option>
+              <option value="VI C" class="bg-[#062616]">Kelas VI C</option>
             </select>
           </div>
 
           <div class="px-4 py-3">
-            <label class="block text-[10px] font-semibold text-zinc-300/80 uppercase tracking-wider mb-1">Password</label>
+            <label class="block text-[10px] font-semibold text-zinc-200/80 uppercase tracking-wider mb-1">Password</label>
             <div class="flex items-center">
               <input id="authPassword" type="password" placeholder="Masukkan password..."
-                class="w-full bg-transparent text-[14px] text-white placeholder-zinc-500 focus:outline-none" />
-              <button type="button" onclick="toggleAuthPassword()" class="text-zinc-400 hover:text-zinc-200 p-1">
+                class="w-full bg-transparent text-[14px] text-white placeholder-zinc-400/60 focus:outline-none" />
+              <button type="button" onclick="toggleAuthPassword()" class="text-zinc-300/80 hover:text-white p-1">
                 <i id="authEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
               </button>
             </div>
           </div>
         </div>
-        <p id="authSubtitle" class="text-[11px] text-zinc-300/80 mt-2.5 px-1">Masuk dengan nama, kelas, dan password untuk memuat rekap presensi.</p>
+        <p id="authSubtitle" class="text-[11px] text-zinc-200/80 mt-2.5 px-1">Masuk dengan nama, kelas, dan password untuk memuat rekap presensi.</p>
       </div>
 
       <div class="mt-8 relative z-10">
@@ -732,7 +732,7 @@
     <!-- ========================================== -->
     <!-- MODAL PENGUMUMAN KELAS (KHUSUS KETUA)      -->
     <!-- ========================================== -->
-    <div id="noticeModal" class="fixed inset-0 max-w-[480px] mx-auto bg-black/75 backdrop-blur-md z-50 hidden flex-col justify-center p-5">
+    <div id="noticeModal" class="fixed inset-0 max-w-[480px] mx-auto bg-black/70 backdrop-blur-md z-50 hidden flex-col justify-center p-5">
       <div class="tg-glass-strong rounded-3xl p-5">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-[15px] font-semibold text-white">Pengumuman Kelas</h3>
@@ -742,10 +742,10 @@
         </div>
 
         <textarea id="inputClassNotice" rows="3" placeholder="Tulis pesan untuk disematkan di beranda kelas..."
-          class="w-full px-3.5 py-2.5 rounded-2xl bg-black/45 border border-white/15 text-[13px] text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-400 mb-3.5"></textarea>
+          class="w-full px-3.5 py-2.5 rounded-2xl bg-black/40 border border-white/15 text-[13px] text-white placeholder-zinc-400/60 focus:outline-none focus:border-emerald-400 mb-3.5"></textarea>
 
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="saveClassNotice(true)" class="tg-inline-btn py-2.5 rounded-xl text-[12px] font-medium text-rose-400">
+          <button onclick="saveClassNotice(true)" class="tg-inline-btn py-2.5 rounded-xl text-[12px] font-medium text-rose-300">
             Hapus Info
           </button>
           <button onclick="saveClassNotice(false)" class="py-2.5 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-[12px] rounded-xl transition">
@@ -758,12 +758,12 @@
     <!-- ========================================== -->
     <!-- MODAL STRAVA-STYLE STORY OVERLAY & MATTE   -->
     <!-- ========================================== -->
-    <div id="wrappedModal" class="fixed inset-0 max-w-[480px] mx-auto bg-[#03120B]/95 backdrop-blur-xl z-50 hidden flex-col justify-between p-5 safe-top safe-bottom overflow-y-auto">
+    <div id="wrappedModal" class="fixed inset-0 max-w-[480px] mx-auto bg-[#021A0E]/95 backdrop-blur-xl z-50 hidden flex-col justify-between p-5 safe-top safe-bottom overflow-y-auto">
       
       <div>
         <div class="flex items-center justify-between mb-4">
           <div>
-            <p class="text-[11px] font-medium text-emerald-400">Story Telemetry</p>
+            <p class="text-[11px] font-medium text-emerald-300">Story Telemetry</p>
             <h3 class="text-[16px] font-semibold text-white">Kartu Rekap Kehadiran</h3>
           </div>
           <button onclick="closeWrappedModal()" class="w-8 h-8 rounded-full bg-white/10 text-zinc-300 flex items-center justify-center">
@@ -777,7 +777,7 @@
             Overlay Transparan (PNG)
           </button>
           <button type="button" id="btnStoryMatte" onclick="setStoryTheme('matte')"
-            class="py-1.5 rounded-lg text-[11px] font-medium transition text-zinc-400">
+            class="py-1.5 rounded-lg text-[11px] font-medium transition text-zinc-300/75">
             Hitam Matte
           </button>
         </div>
@@ -787,57 +787,57 @@
             
             <div class="flex items-center justify-between border-b border-white/25 pb-2.5 mb-3.5">
               <div class="flex items-center gap-2">
-                <span class="w-1.5 h-3.5 bg-emerald-500 inline-block"></span>
+                <span class="w-1.5 h-3.5 bg-emerald-400 inline-block"></span>
                 <span class="text-[11px] font-bold tracking-[0.16em] uppercase">MA'HAD TRACKER</span>
               </div>
-              <span id="wrappedMonthLabel" class="text-[11px] font-semibold tracking-wider uppercase text-zinc-300">DES 2026</span>
+              <span id="wrappedMonthLabel" class="text-[11px] font-semibold tracking-wider uppercase text-zinc-200">DES 2026</span>
             </div>
 
             <div class="mb-4">
               <h4 id="wrappedUserName" class="text-xl font-bold uppercase tracking-tight leading-tight">FAROUQ MAULANA</h4>
-              <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mt-1">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-300 mt-1">
                 <span id="wrappedUserKelas">KELAS IV A</span> • <span id="wrappedUserRank">LVL 01 — MUQADDIMAH</span>
               </p>
             </div>
 
             <div class="grid grid-cols-2 gap-4 border-y border-white/25 py-3.5 mb-3.5">
               <div>
-                <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-300">STREAK BERUNTUN</p>
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-200/80">STREAK BERUNTUN</p>
                 <p id="wrappedStreak" class="text-3xl font-bold tracking-tight leading-none mt-1">0 SESI</p>
               </div>
               <div class="border-l border-white/25 pl-4">
-                <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-300">KEHADIRAN</p>
-                <p id="wrappedPercent" class="text-3xl font-bold tracking-tight leading-none mt-1 text-emerald-400">100%</p>
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-200/80">KEHADIRAN</p>
+                <p id="wrappedPercent" class="text-3xl font-bold tracking-tight leading-none mt-1 text-emerald-300">100%</p>
               </div>
             </div>
 
             <div class="grid grid-cols-4 gap-2 text-left mb-3.5">
               <div>
-                <p class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">HADIR</p>
+                <p class="text-[9px] font-semibold uppercase tracking-wider text-zinc-300/75">HADIR</p>
                 <p id="wrappedHadir" class="text-lg font-bold mt-0.5">0</p>
               </div>
               <div>
-                <p class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">IZIN</p>
+                <p class="text-[9px] font-semibold uppercase tracking-wider text-zinc-300/75">IZIN</p>
                 <p id="wrappedIzin" class="text-lg font-bold mt-0.5">0</p>
               </div>
               <div>
-                <p class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">BOLOS</p>
+                <p class="text-[9px] font-semibold uppercase tracking-wider text-zinc-300/75">BOLOS</p>
                 <p id="wrappedBolos" class="text-lg font-bold mt-0.5">0</p>
               </div>
               <div>
-                <p class="text-[9px] font-semibold uppercase tracking-wider text-zinc-400">NYAWA</p>
-                <p id="wrappedQuota" class="text-lg font-bold mt-0.5 text-emerald-400">4/4</p>
+                <p class="text-[9px] font-semibold uppercase tracking-wider text-zinc-300/75">NYAWA</p>
+                <p id="wrappedQuota" class="text-lg font-bold mt-0.5 text-emerald-300">4/4</p>
               </div>
             </div>
 
-            <div class="pt-2.5 border-t border-white/20 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-zinc-300">
+            <div class="pt-2.5 border-t border-white/20 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-zinc-200/80">
               <span>MA'HAD ALY AL-IMAN BULUS</span>
               <span id="wrappedNextTierLabel">NEXT: LVL 02</span>
             </div>
 
           </div>
         </div>
-        <p id="storyHelperHint" class="text-[11px] text-zinc-400 mt-2 text-center">
+        <p id="storyHelperHint" class="text-[11px] text-zinc-300/75 mt-2 text-center">
           File PNG transparan tanpa latar — tempel langsung di atas foto Story WA / IG.
         </p>
       </div>
@@ -848,7 +848,7 @@
           Bagikan / Unduh PNG Story
         </button>
 
-        <button onclick="copyRecapToClipboard()" class="w-full py-3 px-4 tg-inline-btn text-zinc-200 font-medium text-[12px] rounded-2xl flex items-center justify-center gap-1.5">
+        <button onclick="copyRecapToClipboard()" class="w-full py-3 px-4 tg-inline-btn text-zinc-100 font-medium text-[12px] rounded-2xl flex items-center justify-center gap-1.5">
           <i data-lucide="copy" class="w-3.5 h-3.5"></i>
           Salin Teks Rekap
         </button>
@@ -858,36 +858,36 @@
     <!-- ========================================== -->
     <!-- TELEGRAM BOT INLINE-STYLE PRESENSI SHEET   -->
     <!-- ========================================== -->
-    <div id="bottomSheetBackdrop" onclick="closeBottomSheet()" class="fixed inset-0 bg-black/75 backdrop-blur-md z-40 hidden transition-opacity"></div>
+    <div id="bottomSheetBackdrop" onclick="closeBottomSheet()" class="fixed inset-0 bg-black/70 backdrop-blur-md z-40 hidden transition-opacity"></div>
     
     <div id="bottomSheet" class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto z-50 hidden px-3 pb-4">
       <div class="animate-slide-up space-y-2">
         
         <div class="tg-glass-strong rounded-3xl p-4">
           <div class="flex items-center justify-between mb-2">
-            <span id="sheetStatusPill" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-400">
+            <span id="sheetStatusPill" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-300">
               <i data-lucide="clock" class="w-3.5 h-3.5"></i>
               <span id="sheetCountdown">Sesi Sedang Berlangsung</span>
             </span>
-            <button onclick="closeBottomSheet()" class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-zinc-400">
+            <button onclick="closeBottomSheet()" class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-zinc-300">
               <i data-lucide="x" class="w-3.5 h-3.5"></i>
             </button>
           </div>
 
           <h3 id="sheetMakul" class="text-[17px] font-semibold text-white">Presensi Kelas</h3>
-          <p id="sheetDosen" class="text-[12px] text-zinc-400 mt-0.5 mb-3">-</p>
+          <p id="sheetDosen" class="text-[12px] text-zinc-300/80 mt-0.5 mb-3">-</p>
 
           <div id="ringkasanBox">
             <textarea id="inputRingkasan" rows="2" placeholder="Tulis ringkasan materi hari ini (min. 10 karakter)..."
-              class="w-full px-3.5 py-2.5 rounded-2xl bg-black/45 border border-white/15 text-[13px] text-white placeholder-zinc-500 focus:outline-none focus:border-emerald-400 transition"></textarea>
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-black/40 border border-white/15 text-[13px] text-white placeholder-zinc-400/60 focus:outline-none focus:border-emerald-400 transition"></textarea>
           </div>
 
-          <div id="lockNoticeBox" class="hidden bg-white/[0.05] border border-white/10 rounded-2xl p-3 mt-1">
+          <div id="lockNoticeBox" class="hidden bg-white/[0.06] border border-white/12 rounded-2xl p-3 mt-1">
             <div class="flex items-start gap-2.5">
-              <i data-lucide="lock" class="w-4 h-4 text-zinc-400 shrink-0 mt-0.5"></i>
+              <i data-lucide="lock" class="w-4 h-4 text-zinc-300 shrink-0 mt-0.5"></i>
               <div>
-                <p id="lockTitleText" class="text-[12px] font-semibold text-zinc-200">Presensi Hadir Terkunci</p>
-                <p id="lockReasonText" class="text-[11px] text-zinc-400 mt-0.5 leading-relaxed">Hanya dapat diisi saat jadwal mata kuliah sedang berlangsung.</p>
+                <p id="lockTitleText" class="text-[12px] font-semibold text-zinc-100">Presensi Hadir Terkunci</p>
+                <p id="lockReasonText" class="text-[11px] text-zinc-300/80 mt-0.5 leading-relaxed">Hanya dapat diisi saat jadwal mata kuliah sedang berlangsung.</p>
               </div>
             </div>
           </div>
@@ -905,7 +905,7 @@
               <span>Izin</span>
             </button>
 
-            <button id="btnAlpa" onclick="recordAttendance('Alpa')" class="tg-inline-btn py-3 px-3 rounded-2xl text-[12px] font-medium text-rose-400 flex items-center justify-center gap-1.5">
+            <button id="btnAlpa" onclick="recordAttendance('Alpa')" class="tg-inline-btn py-3 px-3 rounded-2xl text-[12px] font-medium text-rose-300 flex items-center justify-center gap-1.5">
               <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
               <span>Bolos</span>
             </button>
@@ -918,33 +918,33 @@
     <!-- ========================================== -->
     <!-- BOTTOM SHEET DETAIL & CHECKLIST PRESENTASI -->
     <!-- ========================================== -->
-    <div id="presDetailBackdrop" onclick="closePresDetail()" class="fixed inset-0 bg-black/75 backdrop-blur-md z-40 hidden"></div>
+    <div id="presDetailBackdrop" onclick="closePresDetail()" class="fixed inset-0 bg-black/70 backdrop-blur-md z-40 hidden"></div>
 
     <div id="presDetailSheet" class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto z-50 hidden px-3 pb-4">
       <div class="animate-slide-up space-y-2">
         <div class="tg-glass-strong rounded-3xl p-4 max-h-[75vh] overflow-y-auto">
           <div class="flex items-center justify-between mb-2">
-            <span id="presDetailScopeBadge" class="text-[11px] font-medium text-emerald-400 flex items-center gap-1">
+            <span id="presDetailScopeBadge" class="text-[11px] font-medium text-emerald-300 flex items-center gap-1">
               <i data-lucide="presentation" class="w-3.5 h-3.5"></i>
               Agenda Presentasi
             </span>
-            <button onclick="closePresDetail()" class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-zinc-400">
+            <button onclick="closePresDetail()" class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-zinc-300">
               <i data-lucide="x" class="w-3.5 h-3.5"></i>
             </button>
           </div>
 
-          <p id="presDetailMakul" class="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider">Makul</p>
+          <p id="presDetailMakul" class="text-[11px] font-semibold text-zinc-300/80 uppercase tracking-wider">Makul</p>
           <h3 id="presDetailJudul" class="text-[16px] font-semibold text-white mt-0.5">Judul Makalah</h3>
-          <p id="presDetailMeta" class="text-[12px] text-zinc-400 mt-0.5">-</p>
-          <p id="presDetailReminder" class="text-[11px] text-emerald-400 mt-1">Alarm Aktif</p>
+          <p id="presDetailMeta" class="text-[12px] text-zinc-300/80 mt-0.5">-</p>
+          <p id="presDetailReminder" class="text-[11px] text-emerald-300 mt-1">Alarm Aktif</p>
 
-          <div id="presDetailTargetsBox" class="hidden mt-3 bg-white/[0.05] border border-white/10 rounded-xl p-2.5">
-            <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">Pemakalah</p>
+          <div id="presDetailTargetsBox" class="hidden mt-3 bg-white/[0.06] border border-white/12 rounded-xl p-2.5">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-300/80">Pemakalah</p>
             <p id="presDetailTargetsText" class="text-[12px] font-medium text-white mt-0.5">-</p>
           </div>
 
           <div class="mt-4">
-            <p class="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider mb-2">Checklist Persiapan</p>
+            <p class="text-[11px] font-semibold text-zinc-300/80 uppercase tracking-wider mb-2">Checklist Persiapan</p>
             <div id="presChecklistContainer" class="space-y-1.5"></div>
           </div>
         </div>
@@ -955,7 +955,7 @@
             Tandai Sudah Presentasi
           </button>
 
-          <button id="btnPresDelete" onclick="deletePresentation()" class="w-full py-3 px-4 tg-inline-btn text-rose-400 font-medium text-[12px] rounded-2xl flex items-center justify-center gap-1.5">
+          <button id="btnPresDelete" onclick="deletePresentation()" class="w-full py-3 px-4 tg-inline-btn text-rose-300 font-medium text-[12px] rounded-2xl flex items-center justify-center gap-1.5">
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
             Hapus Pengingat
           </button>
@@ -966,13 +966,13 @@
     <!-- ========================================== -->
     <!-- MODAL UPLOAD PRESENTASI (TARGET TERTENTU)  -->
     <!-- ========================================== -->
-    <div id="addPresModal" class="fixed inset-0 max-w-[480px] mx-auto bg-[#03120B] z-50 hidden flex-col justify-between p-5 safe-top safe-bottom overflow-y-auto">
+    <div id="addPresModal" class="fixed inset-0 max-w-[480px] mx-auto bg-[#021A0E] z-50 hidden flex-col justify-between p-5 safe-top safe-bottom overflow-y-auto">
       <div class="live-emerald-bg"></div>
 
       <div class="relative z-10">
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-[17px] font-semibold text-white">Tambah Presentasi</h2>
-          <button onclick="closeAddPresentationModal()" class="tg-pill w-8 h-8 rounded-full flex items-center justify-center text-zinc-300">
+          <button onclick="closeAddPresentationModal()" class="tg-pill w-8 h-8 rounded-full flex items-center justify-center text-zinc-200">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
@@ -982,76 +982,76 @@
             <label class="flex items-center justify-between cursor-pointer">
               <div>
                 <p class="text-[13px] font-medium text-white">Tugaskan ke Santri Tertentu</p>
-                <p class="text-[11px] text-zinc-400">Hanya muncul di HP santri yang dipilih</p>
+                <p class="text-[11px] text-zinc-300/80">Hanya muncul di HP santri yang dipilih</p>
               </div>
               <input id="presEnableAssign" type="checkbox" onchange="toggleAssignMembersList()" class="w-5 h-5 accent-emerald-500 rounded" />
             </label>
 
-            <div id="presMembersPickerWrapper" class="hidden pt-2 border-t border-white/[0.09]">
-              <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-2">
+            <div id="presMembersPickerWrapper" class="hidden pt-2 border-t border-white/[0.11]">
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-300/80 mb-2">
                 Anggota Kelas <span id="presPickerKelasLabel">IV A</span>:
               </p>
               <div id="presClassMembersList" class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto"></div>
             </div>
           </div>
 
-          <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.09]">
+          <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.11]">
             <div class="px-4 py-3">
-              <label class="block text-[10px] font-semibold text-zinc-300/80 uppercase tracking-wider mb-1">Mata Kuliah</label>
+              <label class="block text-[10px] font-semibold text-zinc-200/80 uppercase tracking-wider mb-1">Mata Kuliah</label>
               <select id="presMakul" class="w-full bg-transparent text-[14px] text-white focus:outline-none"></select>
             </div>
 
             <div class="px-4 py-3">
-              <label class="block text-[10px] font-semibold text-zinc-300/80 uppercase tracking-wider mb-1">Judul Makalah</label>
+              <label class="block text-[10px] font-semibold text-zinc-200/80 uppercase tracking-wider mb-1">Judul Makalah</label>
               <input id="presJudul" type="text" placeholder="Misal: Kaidah Tafsir Bil Ma'tsur"
-                class="w-full bg-transparent text-[14px] text-white placeholder-zinc-500 focus:outline-none" />
+                class="w-full bg-transparent text-[14px] text-white placeholder-zinc-400/60 focus:outline-none" />
             </div>
 
-            <div class="grid grid-cols-2 divide-x divide-white/[0.09]">
+            <div class="grid grid-cols-2 divide-x divide-white/[0.11]">
               <div class="px-4 py-3">
-                <label class="block text-[10px] font-semibold text-zinc-300/80 uppercase tracking-wider mb-1">Tanggal</label>
+                <label class="block text-[10px] font-semibold text-zinc-200/80 uppercase tracking-wider mb-1">Tanggal</label>
                 <input id="presTanggal" type="date" class="w-full bg-transparent text-[13px] text-white focus:outline-none" />
               </div>
               <div class="px-4 py-3">
-                <label class="block text-[10px] font-semibold text-zinc-300/80 uppercase tracking-wider mb-1">Jam Alarm</label>
+                <label class="block text-[10px] font-semibold text-zinc-200/80 uppercase tracking-wider mb-1">Jam Alarm</label>
                 <input id="presJamAlarm" type="time" value="21:00" class="w-full bg-transparent text-[13px] text-white focus:outline-none" />
               </div>
             </div>
           </div>
 
           <div>
-            <label class="block text-[11px] font-semibold text-zinc-300/80 uppercase tracking-wider px-1 mb-1.5">Hari Pengingat</label>
+            <label class="block text-[11px] font-semibold text-zinc-200/80 uppercase tracking-wider px-1 mb-1.5">Hari Pengingat</label>
             <div class="grid grid-cols-4 gap-1.5" id="presDaysGroup">
               <label class="cursor-pointer">
                 <input type="checkbox" value="3" class="peer sr-only" checked>
-                <div class="text-center py-2 rounded-xl text-[12px] font-medium tg-glass text-zinc-300 peer-checked:bg-[#16A34A] peer-checked:text-white transition">H-3</div>
+                <div class="text-center py-2 rounded-xl text-[12px] font-medium tg-glass text-zinc-200/85 peer-checked:bg-[#16A34A] peer-checked:text-white transition">H-3</div>
               </label>
               <label class="cursor-pointer">
                 <input type="checkbox" value="2" class="peer sr-only">
-                <div class="text-center py-2 rounded-xl text-[12px] font-medium tg-glass text-zinc-300 peer-checked:bg-[#16A34A] peer-checked:text-white transition">H-2</div>
+                <div class="text-center py-2 rounded-xl text-[12px] font-medium tg-glass text-zinc-200/85 peer-checked:bg-[#16A34A] peer-checked:text-white transition">H-2</div>
               </label>
               <label class="cursor-pointer">
                 <input type="checkbox" value="1" class="peer sr-only" checked>
-                <div class="text-center py-2 rounded-xl text-[12px] font-medium tg-glass text-zinc-300 peer-checked:bg-[#16A34A] peer-checked:text-white transition">H-1</div>
+                <div class="text-center py-2 rounded-xl text-[12px] font-medium tg-glass text-zinc-200/85 peer-checked:bg-[#16A34A] peer-checked:text-white transition">H-1</div>
               </label>
               <label class="cursor-pointer">
                 <input type="checkbox" value="0" class="peer sr-only" checked>
-                <div class="text-center py-2 rounded-xl text-[12px] font-medium tg-glass text-zinc-300 peer-checked:bg-[#16A34A] peer-checked:text-white transition">Hari-H</div>
+                <div class="text-center py-2 rounded-xl text-[12px] font-medium tg-glass text-zinc-200/85 peer-checked:bg-[#16A34A] peer-checked:text-white transition">Hari-H</div>
               </label>
             </div>
           </div>
 
-          <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.09]">
+          <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.11]">
             <div class="px-4 py-3">
-              <label class="block text-[10px] font-semibold text-zinc-300/80 uppercase tracking-wider mb-1">Checklist Persiapan</label>
+              <label class="block text-[10px] font-semibold text-zinc-200/80 uppercase tracking-wider mb-1">Checklist Persiapan</label>
               <input id="presChecklistInput" type="text" value="Susun makalah, Print 2 rangkap, Kirim PDF ke grup"
                 class="w-full bg-transparent text-[13px] text-white focus:outline-none" />
             </div>
 
             <div class="px-4 py-3">
-              <label class="block text-[10px] font-semibold text-zinc-300/80 uppercase tracking-wider mb-1">Catatan (Opsional)</label>
+              <label class="block text-[10px] font-semibold text-zinc-200/80 uppercase tracking-wider mb-1">Catatan (Opsional)</label>
               <input id="presCatatan" type="text" placeholder="Misal: Kelompok 2 • Moderator: Ahmad"
-                class="w-full bg-transparent text-[13px] text-white placeholder-zinc-500 focus:outline-none" />
+                class="w-full bg-transparent text-[13px] text-white placeholder-zinc-400/60 focus:outline-none" />
             </div>
           </div>
         </div>
@@ -1064,7 +1064,7 @@
 
     <!-- Telegram Floating Pill Toast -->
     <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[60] tg-pill text-white text-[12px] font-medium px-4 py-2.5 rounded-full flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 max-w-[90%]">
-      <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+      <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-300 shrink-0"></i>
       <span id="toastMsg">Tersimpan</span>
     </div>
 
@@ -1249,7 +1249,7 @@
         if (!navEl) return;
         const isSelected = idx === tabIndex;
         navEl.className = `relative z-10 flex flex-col items-center justify-center py-1.5 rounded-full transition-colors ${
-          isSelected ? "text-emerald-400" : "text-zinc-400"
+          isSelected ? "text-emerald-300" : "text-zinc-300/75"
         }`;
         const label = navEl.querySelector("span");
         if (label) {
@@ -1416,12 +1416,12 @@
 
       if (mode === "login") {
         tabLogin.className = "py-2 rounded-lg text-[12px] font-semibold transition bg-white/15 text-white";
-        tabReg.className = "py-2 rounded-lg text-[12px] font-medium transition text-zinc-400";
+        tabReg.className = "py-2 rounded-lg text-[12px] font-medium transition text-zinc-300/75";
         subtitle.textContent = "Masuk dengan nama, kelas, dan password untuk memuat rekap presensi.";
         btnText.textContent = "Masuk";
       } else {
         tabReg.className = "py-2 rounded-lg text-[12px] font-semibold transition bg-white/15 text-white";
-        tabLogin.className = "py-2 rounded-lg text-[12px] font-medium transition text-zinc-400";
+        tabLogin.className = "py-2 rounded-lg text-[12px] font-medium transition text-zinc-300/75";
         subtitle.textContent = "Daftarkan nama, kelas, dan password baru untuk mulai tracking.";
         btnText.textContent = "Daftar & Masuk";
       }
@@ -1646,10 +1646,10 @@
       const btnAll = document.getElementById("lbTabAll");
       if (scope === "class") {
         btnClass.className = "py-1.5 rounded-lg text-[12px] font-semibold transition bg-white/15 text-white";
-        btnAll.className = "py-1.5 rounded-lg text-[12px] font-medium transition text-zinc-400";
+        btnAll.className = "py-1.5 rounded-lg text-[12px] font-medium transition text-zinc-300/75";
       } else {
         btnAll.className = "py-1.5 rounded-lg text-[12px] font-semibold transition bg-white/15 text-white";
-        btnClass.className = "py-1.5 rounded-lg text-[12px] font-medium transition text-zinc-400";
+        btnClass.className = "py-1.5 rounded-lg text-[12px] font-medium transition text-zinc-300/75";
       }
       renderLeaderboard();
     }
@@ -1667,8 +1667,8 @@
         podiumEl.innerHTML = "";
         listEl.innerHTML = `
           <div class="p-6 text-center">
-            <p class="text-[13px] font-medium text-zinc-300">Belum Ada Data Peringkat</p>
-            <p class="text-[11px] text-zinc-500 mt-1">Tekan tombol Sync di pojok kanan atas.</p>
+            <p class="text-[13px] font-medium text-zinc-200">Belum Ada Data Peringkat</p>
+            <p class="text-[11px] text-zinc-300/70 mt-1">Tekan tombol Sync di pojok kanan atas.</p>
           </div>
         `;
         return;
@@ -1682,20 +1682,20 @@
         if (!user) return `<div></div>`;
         const isFirst = rank === 1;
         const padClass = isFirst ? "pt-4 pb-3.5 border-emerald-400/40" : "pt-3 pb-3";
-        const badgeBg = rank === 1 ? "bg-emerald-500 text-zinc-950" : "bg-white/15 text-zinc-200";
+        const badgeBg = rank === 1 ? "bg-emerald-400 text-zinc-950" : "bg-white/15 text-zinc-100";
         const firstName = user.nama.split(" ")[0];
 
         return `
           <div class="tg-glass glass-sheen rounded-2xl px-2 text-center flex flex-col items-center ${padClass}">
             <div class="relative mb-2">
-              <div class="${isFirst ? 'w-12 h-12' : 'w-10 h-10'} rounded-full bg-[#0A6836] text-white flex items-center justify-center text-sm font-semibold overflow-hidden border border-white/15">
+              <div class="${isFirst ? 'w-12 h-12' : 'w-10 h-10'} rounded-full bg-[#0A6836] text-white flex items-center justify-center text-sm font-semibold overflow-hidden border border-white/20">
                 ${renderAvatarContent(user.avatar, user.nama)}
               </div>
               <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center ${badgeBg}">${rank}</span>
             </div>
             <p class="text-[12px] font-semibold text-white truncate w-full">${firstName}</p>
-            <p class="text-[10px] text-zinc-400">${user.kelas}</p>
-            <span class="mt-2 text-[11px] font-semibold text-emerald-300 bg-emerald-500/20 px-2.5 py-0.5 rounded-full">
+            <p class="text-[10px] text-zinc-300/75">${user.kelas}</p>
+            <span class="mt-2 text-[11px] font-semibold text-emerald-200 bg-emerald-500/25 px-2.5 py-0.5 rounded-full">
               ${user.streak} Sesi
             </span>
           </div>
@@ -1710,27 +1710,27 @@
         const tierObj = getTierByStreak(u.streak);
 
         return `
-          <div class="px-3.5 py-3 flex items-center justify-between ${isMe ? 'bg-emerald-500/12' : ''}">
+          <div class="px-3.5 py-3 flex items-center justify-between ${isMe ? 'bg-emerald-500/15' : ''}">
             <div class="flex items-center gap-3 min-w-0">
-              <span class="w-5 text-center text-[12px] font-semibold shrink-0 ${rank === 1 ? 'text-emerald-400' : 'text-zinc-500'}">
+              <span class="w-5 text-center text-[12px] font-semibold shrink-0 ${rank === 1 ? 'text-emerald-300' : 'text-zinc-300/70'}">
                 ${rank}
               </span>
-              <div class="w-10 h-10 rounded-full bg-[#0A6836]/60 text-white flex items-center justify-center text-xs font-semibold overflow-hidden shrink-0 border border-white/15">
+              <div class="w-10 h-10 rounded-full bg-[#0A6836]/70 text-white flex items-center justify-center text-xs font-semibold overflow-hidden shrink-0 border border-white/15">
                 ${renderAvatarContent(u.avatar, u.nama)}
               </div>
               <div class="min-w-0">
                 <p class="text-[13px] font-semibold text-white truncate">
-                  ${u.nama} ${isMe ? '<span class="text-[11px] font-normal text-emerald-400">(Kamu)</span>' : ''}
+                  ${u.nama} ${isMe ? '<span class="text-[11px] font-normal text-emerald-300">(Kamu)</span>' : ''}
                 </p>
-                <p class="text-[11px] text-zinc-400 truncate">
+                <p class="text-[11px] text-zinc-300/75 truncate">
                   ${u.kelas} • ${tierObj.label}
                 </p>
               </div>
             </div>
 
             <div class="text-right shrink-0 ml-2">
-              <p class="text-[13px] font-semibold text-emerald-400">${u.streak} Sesi</p>
-              <p class="text-[10px] text-zinc-500">${u.hadir} Hadir • ${u.alpa} Bolos</p>
+              <p class="text-[13px] font-semibold text-emerald-300">${u.streak} Sesi</p>
+              <p class="text-[10px] text-zinc-300/70">${u.hadir} Hadir • ${u.alpa} Bolos</p>
             </div>
           </div>
         `;
@@ -1775,14 +1775,14 @@
 
         return `
           <div class="flex-1 flex flex-col items-center h-full justify-end">
-            <span class="text-[9px] text-zinc-500 mb-1">${totalDay > 0 ? totalDay : ''}</span>
-            <div class="w-full max-w-[18px] h-20 bg-white/[0.07] rounded-md overflow-hidden flex flex-col-reverse">
-              ${hPct > 0 ? `<div style="height:${hPct}%" class="bg-emerald-500 w-full transition-all duration-500"></div>` : ''}
+            <span class="text-[9px] text-zinc-300/75 mb-1">${totalDay > 0 ? totalDay : ''}</span>
+            <div class="w-full max-w-[18px] h-20 bg-white/[0.08] rounded-md overflow-hidden flex flex-col-reverse">
+              ${hPct > 0 ? `<div style="height:${hPct}%" class="bg-emerald-400 w-full transition-all duration-500"></div>` : ''}
               ${iPct > 0 ? `<div style="height:${iPct}%" class="bg-amber-400 w-full transition-all duration-500"></div>` : ''}
-              ${aPct > 0 ? `<div style="height:${aPct}%" class="bg-rose-500 w-full transition-all duration-500"></div>` : ''}
+              ${aPct > 0 ? `<div style="height:${aPct}%" class="bg-rose-400 w-full transition-all duration-500"></div>` : ''}
             </div>
-            <span class="text-[9px] font-medium text-zinc-300 mt-1.5 leading-none">${dayNum}</span>
-            <span class="text-[8px] text-zinc-500 mt-0.5 leading-none">${dayShort}</span>
+            <span class="text-[9px] font-medium text-zinc-100 mt-1.5 leading-none">${dayNum}</span>
+            <span class="text-[8px] text-zinc-300/70 mt-0.5 leading-none">${dayShort}</span>
           </div>
         `;
       }).join("");
@@ -1805,20 +1805,20 @@
       const subjListEl = document.getElementById("subjectChartList");
       const subjEntries = Object.entries(subjectMap);
       if (subjEntries.length === 0) {
-        subjListEl.innerHTML = `<p class="text-[12px] text-zinc-500">Belum ada data mata kuliah.</p>`;
+        subjListEl.innerHTML = `<p class="text-[12px] text-zinc-300/75">Belum ada data mata kuliah.</p>`;
       } else {
         subjListEl.innerHTML = subjEntries.map(([makul, val]) => {
           const pct = val.total > 0 ? Math.round((val.hadir / val.total) * 100) : 100;
-          const barColor = val.total === 0 ? "bg-zinc-700" : pct >= 80 ? "bg-emerald-500" : pct >= 50 ? "bg-amber-400" : "bg-rose-500";
+          const barColor = val.total === 0 ? "bg-white/15" : pct >= 80 ? "bg-emerald-400" : pct >= 50 ? "bg-amber-400" : "bg-rose-400";
           return `
             <div>
               <div class="flex justify-between text-[12px] mb-1">
-                <span class="font-medium text-zinc-200 truncate pr-2">${makul}</span>
-                <span class="text-zinc-400 shrink-0">
+                <span class="font-medium text-zinc-100 truncate pr-2">${makul}</span>
+                <span class="text-zinc-300/80 shrink-0">
                   ${val.total > 0 ? `${val.hadir}/${val.total} (${pct}%)` : 'Belum mulai'}
                 </span>
               </div>
-              <div class="w-full h-1.5 bg-white/[0.08] rounded-full overflow-hidden">
+              <div class="w-full h-1.5 bg-white/[0.09] rounded-full overflow-hidden">
                 <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${val.total > 0 ? pct : 0}%"></div>
               </div>
             </div>
@@ -1830,17 +1830,17 @@
       if (history.length === 0) {
         histContainer.innerHTML = `
           <div class="p-6 text-center">
-            <p class="text-[13px] font-medium text-zinc-300">Belum Ada Riwayat Bulan Ini</p>
-            <p class="text-[11px] text-zinc-500 mt-1">Catatan presensi dan ringkasan materimu tampil di sini.</p>
+            <p class="text-[13px] font-medium text-zinc-200">Belum Ada Riwayat Bulan Ini</p>
+            <p class="text-[11px] text-zinc-300/70 mt-1">Catatan presensi dan ringkasan materimu tampil di sini.</p>
           </div>
         `;
       } else {
         histContainer.innerHTML = history.map(h => {
           const badgeColor = h.status === "Hadir"
-            ? "text-emerald-300 bg-emerald-500/20"
+            ? "text-emerald-200 bg-emerald-500/25"
             : h.status === "Izin"
-              ? "text-amber-300 bg-amber-500/20"
-              : "text-rose-300 bg-rose-500/20";
+              ? "text-amber-200 bg-amber-500/25"
+              : "text-rose-200 bg-rose-500/25";
 
           return `
             <div class="px-4 py-3">
@@ -1848,8 +1848,8 @@
                 <h4 class="text-[13px] font-semibold text-white">${h.makul}</h4>
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${badgeColor}">${h.status}</span>
               </div>
-              <p class="text-[11px] text-zinc-400">${formatIndoDate(h.tanggal)}</p>
-              ${h.ringkasan ? `<p class="text-[12px] text-zinc-200 mt-1 leading-snug">${h.ringkasan}</p>` : ""}
+              <p class="text-[11px] text-zinc-300/75">${formatIndoDate(h.tanggal)}</p>
+              ${h.ringkasan ? `<p class="text-[12px] text-zinc-100 mt-1 leading-snug">${h.ringkasan}</p>` : ""}
             </div>
           `;
         }).join("");
@@ -1894,15 +1894,15 @@
           <div class="px-4 py-3 ${isCurrent ? 'bg-emerald-500/15' : ''}">
             <div class="flex items-center justify-between mb-0.5">
               <span class="text-[13px] font-semibold text-white">
-                <span class="text-emerald-400 mr-1.5">LVL ${lvlPad}</span>${t.title}
+                <span class="text-emerald-300 mr-1.5">LVL ${lvlPad}</span>${t.title}
               </span>
               <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${
-                isCurrent ? 'bg-emerald-500 text-zinc-950' : 'bg-white/[0.08] text-zinc-400'
+                isCurrent ? 'bg-emerald-400 text-zinc-950' : 'bg-white/[0.10] text-zinc-300/80'
               }">
                 ${isCurrent ? 'Aktif (' + rangeLabel + ')' : rangeLabel}
               </span>
             </div>
-            <p class="text-[11px] text-zinc-400">${t.desc}</p>
+            <p class="text-[11px] text-zinc-300/75">${t.desc}</p>
           </div>
         `;
       }).join("");
@@ -1944,14 +1944,14 @@
 
       if (theme === "transparent") {
         btnTrans.className = "py-1.5 rounded-lg text-[11px] font-semibold transition bg-white/15 text-white";
-        btnMatte.className = "py-1.5 rounded-lg text-[11px] font-medium transition text-zinc-400";
+        btnMatte.className = "py-1.5 rounded-lg text-[11px] font-medium transition text-zinc-300/75";
         container.className = "checkerboard-bg rounded-2xl p-5 border border-white/15 transition-all";
         inner.className = "text-white strava-shadow";
         hint.textContent = "File PNG transparan tanpa latar — tempel langsung di atas foto Story WA / IG.";
       } else {
         btnMatte.className = "py-1.5 rounded-lg text-[11px] font-semibold transition bg-white/15 text-white";
-        btnTrans.className = "py-1.5 rounded-lg text-[11px] font-medium transition text-zinc-400";
-        container.className = "bg-[#03120B] rounded-2xl p-5 border border-white/15 transition-all";
+        btnTrans.className = "py-1.5 rounded-lg text-[11px] font-medium transition text-zinc-300/75";
+        container.className = "bg-[#021A0E] rounded-2xl p-5 border border-white/15 transition-all";
         inner.className = "text-white";
         hint.textContent = "Kartu hitam matte kontras tinggi — siap langsung upload ke Story.";
       }
@@ -2021,7 +2021,7 @@
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 4;
       } else {
-        ctx.fillStyle = "#03120B";
+        ctx.fillStyle = "#021A0E";
         ctx.fillRect(0, 0, 1080, 1920);
 
         ctx.strokeStyle = "#18261E";
@@ -2197,8 +2197,8 @@
     function setSyncing(isLoading) {
       const icon = document.getElementById("syncIcon");
       if (icon) {
-        if (isLoading) icon.classList.add("animate-spin", "text-emerald-400");
-        else icon.classList.remove("animate-spin", "text-emerald-400");
+        if (isLoading) icon.classList.add("animate-spin", "text-emerald-300");
+        else icon.classList.remove("animate-spin", "text-emerald-300");
       }
     }
 
@@ -2536,9 +2536,9 @@
       quotaBar.style.width = `${pctSisa}%`;
 
       quotaBar.className = "h-full rounded-full transition-all duration-500 " +
-        (sisa <= 1 ? "bg-rose-500" : sisa === 2 ? "bg-amber-400" : "bg-emerald-500");
+        (sisa <= 1 ? "bg-rose-400" : sisa === 2 ? "bg-amber-400" : "bg-emerald-400");
       quotaText.className = "font-semibold " +
-        (sisa <= 1 ? "text-rose-400" : sisa === 2 ? "text-amber-300" : "text-emerald-400");
+        (sisa <= 1 ? "text-rose-300" : sisa === 2 ? "text-amber-200" : "text-emerald-300");
     }
 
     function updatePresMakulDropdown() {
@@ -2549,7 +2549,7 @@
       });
       if (allMakul.size > 0) {
         select.innerHTML = Array.from(allMakul)
-          .map(m => `<option value="${m}" class="bg-[#0A1E14]">${m}</option>`)
+          .map(m => `<option value="${m}" class="bg-[#062616]">${m}</option>`)
           .join("");
       }
     }
@@ -2563,10 +2563,10 @@
       const target = new Date(dateStr + "T00:00:00");
       const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
 
-      if (diffDays < 0) return { label: "Lewat", badgeClass: "bg-white/10 text-zinc-400" };
+      if (diffDays < 0) return { label: "Lewat", badgeClass: "bg-white/10 text-zinc-300/75" };
       if (diffDays === 0) return { label: "Hari Ini", badgeClass: "bg-rose-500 text-white" };
       if (diffDays === 1) return { label: "Besok", badgeClass: "bg-amber-400 text-zinc-950" };
-      return { label: `H-${diffDays}`, badgeClass: "bg-emerald-500/20 text-emerald-300" };
+      return { label: `H-${diffDays}`, badgeClass: "bg-emerald-500/25 text-emerald-200" };
     }
 
     function formatIndoDate(dateStr) {
@@ -2584,17 +2584,17 @@
 
       if (activeList.length === 0) {
         container.innerHTML = `
-          <div onclick="openAddPresentationModal(false)" class="cursor-pointer px-4 py-3.5 flex items-center justify-between hover:bg-white/[0.04] transition">
+          <div onclick="openAddPresentationModal(false)" class="cursor-pointer px-4 py-3.5 flex items-center justify-between hover:bg-white/[0.05] transition">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-white/[0.08] text-zinc-300 flex items-center justify-center shrink-0">
+              <div class="w-10 h-10 rounded-full bg-white/[0.08] text-zinc-200 flex items-center justify-center shrink-0">
                 <i data-lucide="presentation" class="w-4 h-4"></i>
               </div>
               <div>
-                <p class="text-[13px] font-medium text-zinc-200">Belum ada jadwal presentasi</p>
-                <p class="text-[11px] text-zinc-400">Ketuk untuk menambah pengingat</p>
+                <p class="text-[13px] font-medium text-zinc-100">Belum ada jadwal presentasi</p>
+                <p class="text-[11px] text-zinc-300/75">Ketuk untuk menambah pengingat</p>
               </div>
             </div>
-            <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-400"></i>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-300/75"></i>
           </div>
         `;
         lucide.createIcons();
@@ -2610,21 +2610,21 @@
           : "";
 
         return `
-          <div onclick="openPresDetail('${p.id}')" class="cursor-pointer px-3.5 py-3 flex items-center justify-between hover:bg-white/[0.04] active:bg-white/[0.06] transition">
+          <div onclick="openPresDetail('${p.id}')" class="cursor-pointer px-3.5 py-3 flex items-center justify-between hover:bg-white/[0.05] active:bg-white/[0.08] transition">
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-400/25 text-emerald-300 flex items-center justify-center shrink-0">
+              <div class="w-10 h-10 rounded-full bg-emerald-500/20 border border-emerald-300/25 text-emerald-200 flex items-center justify-center shrink-0">
                 <i data-lucide="presentation" class="w-4 h-4"></i>
               </div>
               <div class="min-w-0">
                 <p class="text-[13px] font-semibold text-white truncate">${p.judul}</p>
-                <p class="text-[11px] text-zinc-300/80 truncate mt-0.5">${p.makul}${targetInfo}</p>
-                <p class="text-[10px] text-zinc-400 mt-0.5">${formatIndoDate(p.tanggal)} • ${doneCount}/${list.length} tugas</p>
+                <p class="text-[11px] text-zinc-200/80 truncate mt-0.5">${p.makul}${targetInfo}</p>
+                <p class="text-[10px] text-zinc-300/75 mt-0.5">${formatIndoDate(p.tanggal)} • ${doneCount}/${list.length} tugas</p>
               </div>
             </div>
 
             <div class="text-right shrink-0 ml-2 flex flex-col items-end gap-1">
               <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${info.badgeClass}">${info.label}</span>
-              <span class="text-[10px] text-zinc-400">${p.alarmTime || "21:00"}</span>
+              <span class="text-[10px] text-zinc-300/75">${p.alarmTime || "21:00"}</span>
             </div>
           </div>
         `;
@@ -2657,12 +2657,12 @@
 
         const members = state.classMembers || [];
         if (members.length === 0) {
-          membersListEl.innerHTML = `<p class="text-[11px] text-zinc-400">Belum ada anggota kelas yang mendaftar.</p>`;
+          membersListEl.innerHTML = `<p class="text-[11px] text-zinc-300/75">Belum ada anggota kelas yang mendaftar.</p>`;
         } else {
           membersListEl.innerHTML = members.map(m => `
             <label class="cursor-pointer">
               <input type="checkbox" value="${m.nama}" class="peer sr-only pres-target-member">
-              <div class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/[0.07] border border-white/15 text-zinc-300 peer-checked:bg-[#16A34A] peer-checked:text-white peer-checked:border-emerald-400 transition">
+              <div class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/[0.08] border border-white/15 text-zinc-200 peer-checked:bg-[#16A34A] peer-checked:text-white peer-checked:border-emerald-400 transition">
                 ${m.nama}
               </div>
             </label>
@@ -2808,7 +2808,7 @@
       const container = document.getElementById("presChecklistContainer");
       const list = item.checklist || [];
       if (list.length === 0) {
-        container.innerHTML = `<p class="text-[12px] text-zinc-500">Tidak ada sub-tugas.</p>`;
+        container.innerHTML = `<p class="text-[12px] text-zinc-300/75">Tidak ada sub-tugas.</p>`;
         return;
       }
       container.innerHTML = list.map((chk, idx) => `
@@ -2816,12 +2816,12 @@
           class="cursor-pointer flex items-center gap-3 px-3 py-2.5 rounded-xl border transition ${
             chk.done
             ? "bg-emerald-500/15 border-emerald-400/30"
-            : "bg-white/[0.05] border-white/[0.10]"
+            : "bg-white/[0.05] border-white/[0.12]"
           }">
-          <div class="w-4 h-4 rounded flex items-center justify-center ${chk.done ? "bg-emerald-500 text-zinc-950" : "border border-zinc-500"}">
+          <div class="w-4 h-4 rounded flex items-center justify-center ${chk.done ? "bg-emerald-400 text-zinc-950" : "border border-zinc-400/60"}">
             ${chk.done ? '<i data-lucide="check" class="w-3 h-3 ios-icon-pop"></i>' : ''}
           </div>
-          <span class="text-[12px] font-medium ${chk.done ? "line-through text-zinc-500" : "text-zinc-200"}">${chk.text}</span>
+          <span class="text-[12px] font-medium ${chk.done ? "line-through text-zinc-400" : "text-zinc-100"}">${chk.text}</span>
         </div>
       `).join("");
       lucide.createIcons();
@@ -2899,10 +2899,10 @@
             class="px-3.5 py-1.5 rounded-full text-[12px] font-medium whitespace-nowrap transition flex items-center gap-1.5 ${
               isActive 
               ? 'bg-[#16A34A] text-white font-semibold' 
-              : 'tg-pill text-zinc-300/80 hover:text-white'
+              : 'tg-pill text-zinc-200/85 hover:text-white'
             }">
             ${hari}
-            ${isToday ? `<span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-white' : 'bg-emerald-400'}"></span>` : ''}
+            ${isToday ? `<span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-white' : 'bg-emerald-300'}"></span>` : ''}
           </button>
         `;
       }).join("");
@@ -2941,8 +2941,8 @@
       if (courses.length === 0) {
         container.innerHTML = `
           <div class="p-6 text-center">
-            <p class="text-[13px] font-medium text-zinc-300">Tidak Ada Jadwal</p>
-            <p class="text-[11px] text-zinc-500 mt-1">Kelas ${state.kelas} libur pada hari ${activeDay}.</p>
+            <p class="text-[13px] font-medium text-zinc-200">Tidak Ada Jadwal</p>
+            <p class="text-[11px] text-zinc-300/75 mt-1">Kelas ${state.kelas} libur pada hari ${activeDay}.</p>
           </div>
         `;
         return;
@@ -2958,58 +2958,58 @@
         const alarmBadgeText = alarmMins >= 60 && alarmMins % 60 === 0 ? `H-${alarmMins / 60}j` : `H-${alarmMins}m`;
         const startHour = item.jam.split("-")[0].trim();
 
-        let avatarCircle = `<div class="w-11 h-11 rounded-full bg-white/[0.08] border border-white/10 text-zinc-200 flex items-center justify-center text-[13px] font-semibold shrink-0">${index + 1}</div>`;
+        let avatarCircle = `<div class="w-11 h-11 rounded-full bg-white/[0.10] border border-white/15 text-zinc-100 flex items-center justify-center text-[13px] font-semibold shrink-0">${index + 1}</div>`;
         if (isLibur) {
-          avatarCircle = `<div class="w-11 h-11 rounded-full bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0"><i data-lucide="calendar-off" class="w-4 h-4"></i></div>`;
+          avatarCircle = `<div class="w-11 h-11 rounded-full bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0"><i data-lucide="calendar-off" class="w-4 h-4"></i></div>`;
         } else if (loggedStatus === "Hadir") {
-          avatarCircle = `<div class="w-11 h-11 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0"><i data-lucide="check" class="w-5 h-5 ios-icon-pop"></i></div>`;
+          avatarCircle = `<div class="w-11 h-11 rounded-full bg-emerald-500/25 text-emerald-300 flex items-center justify-center shrink-0"><i data-lucide="check" class="w-5 h-5 ios-icon-pop"></i></div>`;
         } else if (loggedStatus === "Izin") {
-          avatarCircle = `<div class="w-11 h-11 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0"><i data-lucide="file-text" class="w-4 h-4"></i></div>`;
+          avatarCircle = `<div class="w-11 h-11 rounded-full bg-amber-500/25 text-amber-300 flex items-center justify-center shrink-0"><i data-lucide="file-text" class="w-4 h-4"></i></div>`;
         } else if (loggedStatus === "Alpa") {
-          avatarCircle = `<div class="w-11 h-11 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0"><i data-lucide="x" class="w-5 h-5"></i></div>`;
+          avatarCircle = `<div class="w-11 h-11 rounded-full bg-rose-500/25 text-rose-300 flex items-center justify-center shrink-0"><i data-lucide="x" class="w-5 h-5"></i></div>`;
         } else if (eligibility.allowed) {
           avatarCircle = `<div class="w-11 h-11 rounded-full bg-[#16A34A] text-white flex items-center justify-center shrink-0 shadow-sm"><i data-lucide="radio" class="w-4 h-4"></i></div>`;
         }
 
-        let rightStatus = `<span class="text-[11px] text-zinc-400">${alarmBadgeText}</span>`;
+        let rightStatus = `<span class="text-[11px] text-zinc-300/75">${alarmBadgeText}</span>`;
         if (isLibur) {
-          rightStatus = `<span class="text-[10px] font-semibold bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded-full">Libur</span>`;
+          rightStatus = `<span class="text-[10px] font-semibold bg-sky-500/25 text-sky-200 px-2 py-0.5 rounded-full">Libur</span>`;
         } else if (loggedStatus === "Hadir") {
-          rightStatus = `<span class="text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full">Hadir</span>`;
+          rightStatus = `<span class="text-[10px] font-semibold bg-emerald-500/25 text-emerald-200 px-2 py-0.5 rounded-full">Hadir</span>`;
         } else if (loggedStatus === "Izin") {
-          rightStatus = `<span class="text-[10px] font-semibold bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded-full">Izin</span>`;
+          rightStatus = `<span class="text-[10px] font-semibold bg-amber-500/25 text-amber-200 px-2 py-0.5 rounded-full">Izin</span>`;
         } else if (loggedStatus === "Alpa") {
-          rightStatus = `<span class="text-[10px] font-semibold bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded-full">Bolos</span>`;
+          rightStatus = `<span class="text-[10px] font-semibold bg-rose-500/25 text-rose-200 px-2 py-0.5 rounded-full">Bolos</span>`;
         } else if (eligibility.allowed) {
           rightStatus = `<span class="text-[10px] font-semibold bg-[#16A34A] text-white px-2.5 py-0.5 rounded-full">Absen</span>`;
         }
 
         const subPreview = (loggedStatus === "Hadir" && logged?.ringkasan)
-          ? `<p class="text-[12px] text-emerald-300/90 truncate mt-0.5">"${logged.ringkasan}"</p>`
-          : `<p class="text-[12px] text-zinc-300/80 truncate mt-0.5">${item.dosen}</p>`;
+          ? `<p class="text-[12px] text-emerald-200 truncate mt-0.5">"${logged.ringkasan}"</p>`
+          : `<p class="text-[12px] text-zinc-200/80 truncate mt-0.5">${item.dosen}</p>`;
 
         return `
           <div onclick="openBottomSheetById('${activeDay}', '${item.id}')"
-            class="cursor-pointer px-3.5 py-3 flex items-center justify-between hover:bg-white/[0.04] active:bg-white/[0.06] transition ${isMuted || isLibur ? 'opacity-60' : ''}">
+            class="cursor-pointer px-3.5 py-3 flex items-center justify-between hover:bg-white/[0.05] active:bg-white/[0.08] transition ${isMuted || isLibur ? 'opacity-60' : ''}">
             
             <div class="flex items-center gap-3 min-w-0">
               ${avatarCircle}
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
                   <h4 class="text-[14px] font-semibold text-white truncate">${item.makul}</h4>
-                  <span class="text-[10px] text-zinc-400 shrink-0">${item.kode || ""}</span>
+                  <span class="text-[10px] text-zinc-300/75 shrink-0">${item.kode || ""}</span>
                 </div>
                 ${subPreview}
-                <p class="text-[11px] text-zinc-400 mt-0.5">${item.jam}</p>
+                <p class="text-[11px] text-zinc-300/75 mt-0.5">${item.jam}</p>
               </div>
             </div>
 
             <div class="flex flex-col items-end gap-1.5 shrink-0 ml-2">
               <div class="flex items-center gap-1.5">
-                <span class="text-[11px] text-zinc-300/80">${startHour}</span>
+                <span class="text-[11px] text-zinc-200/85">${startHour}</span>
                 <button onclick="toggleCourseMute(event, '${item.id}', '${item.makul}')" title="Alarm"
-                  class="text-zinc-400 hover:text-white p-0.5 active:scale-90 transition">
-                  <i data-lucide="${isMuted ? 'bell-off' : 'bell'}" class="w-3.5 h-3.5 ${isMuted ? 'text-zinc-600' : 'text-emerald-400'}"></i>
+                  class="text-zinc-300 hover:text-white p-0.5 active:scale-90 transition">
+                  <i data-lucide="${isMuted ? 'bell-off' : 'bell'}" class="w-3.5 h-3.5 ${isMuted ? 'text-zinc-500' : 'text-emerald-300'}"></i>
                 </button>
               </div>
               ${rightStatus}
@@ -3045,7 +3045,7 @@
         lockNoticeBox.classList.remove("hidden");
         document.getElementById("lockTitleText").textContent = "Sesi Kuliah Diliburkan";
         document.getElementById("lockReasonText").textContent = eligibility.reason;
-        statusPill.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-sky-400";
+        statusPill.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-sky-300";
         document.getElementById("sheetCountdown").textContent = "Dosen Berhalangan";
       } else if (eligibility.allowed) {
         actionBtns.classList.remove("hidden");
@@ -3053,7 +3053,7 @@
         btnHadir.classList.remove("opacity-40", "cursor-not-allowed");
         ringkasanBox.classList.remove("hidden");
         lockNoticeBox.classList.add("hidden");
-        statusPill.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-400";
+        statusPill.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-300";
         document.getElementById("sheetCountdown").textContent = "Sesi Aktif • Presensi Terbuka";
       } else {
         actionBtns.classList.remove("hidden");
@@ -3063,7 +3063,7 @@
         lockNoticeBox.classList.remove("hidden");
         document.getElementById("lockTitleText").textContent = "Presensi Hadir Terkunci";
         document.getElementById("lockReasonText").textContent = eligibility.reason;
-        statusPill.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-400";
+        statusPill.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-300/80";
         document.getElementById("sheetCountdown").textContent = "Di Luar Jam Kuliah";
       }
 
