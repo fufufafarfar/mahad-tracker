@@ -36,9 +36,11 @@ jobs:
             cp "www/logo-mahad.png" "assets/icon-only.png"
             cp "www/logo-mahad.png" "assets/splash.png"
           fi
+          rm -f android/app/src/main/res/mipmap-anydpi*/*.png
           npx capacitor-assets generate --android --iconBackgroundColor '#03140C' --iconBackgroundColorDark '#03140C'
+          rm -f android/app/src/main/res/mipmap-anydpi*/*.png
           if [ -f "assets/icon-only.png" ]; then
-            for d in android/app/src/main/res/mipmap-*; do
+            for d in android/app/src/main/res/mipmap-*dpi; do
               [ -d "$d" ] || continue
               cp "assets/icon-only.png" "$d/ic_launcher.png"
               cp "assets/icon-only.png" "$d/ic_launcher_round.png"
