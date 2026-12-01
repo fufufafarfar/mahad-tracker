@@ -1,0 +1,38 @@
+workflows:
+  ios-unsigned-workflow:
+    name: Build Mahad Tracker IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      node: 24
+    scripts:
+      - name: Generate Custom App Icon & Splash Screen
+        script: |
+          pip3 install pillow
+          python3 -c "import os; from PIL import Image, ImageDraw; os.makedirs('assets', exist_ok=True); icon = Image.new('RGB', (1024, 1024), '#0F172A'); d = ImageDraw.Draw(icon); d.rounded_rectangle([160, 160, 864, 864], radius=180, fill='#1E293B', outline='#10B981', width=24); d.rounded_rectangle([320, 310, 704, 714], radius=50, fill='#10B981'); d.rectangle([496, 310, 528, 714], fill='#0F172A'); icon.save('assets/icon-only.png'); splash = Image.new('RGB', (2732, 2732), '#0F172A'); ds = ImageDraw.Draw(splash); ds.rounded_rectangle([1180, 1180, 1552, 1552], radius=80, fill='#10B981'); ds.rectangle([1356, 1180, 1376, 1552], fill='#0F172A'); splash.save('assets/splash.png')"
+      - name: Install Capacitor iOS, Assets & Sync
+        script: |
+          npm install
+          npm install @capacitor/ios @capacitor/assets @capacitor/splash-screen @capacitor/status-bar
+          if [ ! -d "ios" ]; then
+            npx cap add ios
+          fi
+          npx capacitor-assets generate --ios
+          npx cap sync ios
+      - name: Build Unsigned iOS App
+        script: |
+          xcodebuild -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+      - name: Bungkus Jadi File .ipa
+        script: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -r Mahad-Tracker-v2.ipa Payload
+    artifacts:
+      - Mahad-Tracker-v2.ipa
