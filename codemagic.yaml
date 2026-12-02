@@ -24,28 +24,28 @@ workflows:
           include: true
           source: true
     scripts:
-      - name: Install dependencies & Capacitor iOS plugins
+      - name: Install dependencies & Capacitor iOS packages
         script: |
           npm install
-          npm install @capacitor/assets @capacitor/splash-screen @capacitor/status-bar @capacitor/local-notifications
-      - name: Ensure iOS platform & sync Capacitor
+          npm install @capacitor/ios @capacitor/assets @capacitor/splash-screen @capacitor/status-bar @capacitor/local-notifications
+      - name: Add & sync iOS platform and Pods
         script: |
-          if [ ! -d "ios" ]; then
+          if [ ! -d "ios/App" ]; then
             npx cap add ios
           fi
-          npx cap sync ios
-          if [ -d "ios/App" ]; then
-            cd ios/App && pod install --repo-update
+          if [ ! -d "ios/App" ]; then
+            echo "Gagal membuat direktori ios/App."
+            exit 1
           fi
+          npx cap sync ios
+          cd ios/App && pod install --repo-update
       - name: Prepare iOS icon & splash assets
         script: |
           mkdir -p assets
           if [ -f "www/logo-mahad.png" ]; then
             cp "www/logo-mahad.png" "assets/icon-only.png"
             cp "www/logo-mahad.png" "assets/splash.png"
-          fi
-          if [ -f "assets/icon-only.png" ]; then
-            npx capacitor-assets generate --ios --iconBackgroundColor '#02120A' --iconBackgroundColorDark '#02120A' || true
+            npx capacitor-assets generate --ios --iconBackgroundColor "#02120A" --iconBackgroundColorDark "#02120A"
             npx cap sync ios
           fi
       - name: Build IPA
