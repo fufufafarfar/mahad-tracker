@@ -1,4 +1,33 @@
-- name: Add & sync iOS platform
+workflows:
+  mahad-tracker-ios-ipa:
+    name: Ma'had Tracker iOS (IPA)
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      vars:
+        CI: "true"
+        XCODE_WORKSPACE: "ios/App/App.xcworkspace"
+        XCODE_SCHEME: "App"
+        BUNDLE_ID: "com.mahad.tracker"
+      node: latest
+      xcode: latest
+    triggering:
+      events:
+        - push
+        - tag
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+        - pattern: master
+          include: true
+          source: true
+    scripts:
+      - name: Install dependencies & Capacitor iOS packages
+        script: |
+          npm install
+          npm install @capacitor/ios @capacitor/assets @capacitor/splash-screen @capacitor/status-bar @capacitor/local-notifications
+      - name: Add & sync iOS platform
         script: |
           mkdir -p www
           if [ ! -d "ios/App" ]; then
@@ -9,4 +38,50 @@
             exit 1
           fi
           npx cap sync ios
-          # Baris 'pod install' udah dihapus dari sini
+      - name: Prepare iOS icon & splash assets
+        script: |
+          mkdir -p assets
+          if [ -f "www/logo-mahad.png" ]; then
+            cp "www/logo-mahad.png" "assets/icon-only.png"
+            cp "www/logo-mahad.png" "assets/splash.png"
+            npx capacitor-assets generate --ios --iconBackgroundColor "#02120A" --iconBackgroundColorDark "#02120A"
+            npx cap sync ios
+          fi
+      - name: Build IPA
+        script: |
+          if [ -n "${CM_CERTIFICATE:-}" ] || [ -n "${APP_STORE_CONNECT_ISSUER_ID:-}" ]; then
+            xcode-project build-ipa \
+              --workspace "$XCODE_WORKSPACE" \
+              --scheme "$XCODE_SCHEME"
+          else
+            mkdir -p build/ipa/Payload
+            xcodebuild \
+              -workspace "$XCODE_WORKSPACE" \
+              -scheme "$XCODE_SCHEME" \
+              -configuration Release \
+              -sdk iphoneos \
+              -derivedDataPath build/DerivedData \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              CODE_SIGN_IDENTITY="" \
+              AD_HOC_CODE_SIGNING_ALLOWED=NO \
+              build
+            APP_PATH=$(find build/DerivedData/Build/Products/Release-iphoneos -name "*.app" -maxdepth 1 | head -n 1)
+            if [ -z "$APP_PATH" ]; then
+              echo "File .app tidak ditemukan setelah xcodebuild."
+              exit 1
+            fi
+            cp -R "$APP_PATH" build/ipa/Payload/
+            cd build/ipa && zip -r -y "../Mahad-Tracker-unsigned.ipa" Payload
+          fi
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - build/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      email:
+        recipients:
+          - farouqmaulana0303@gmail.com
+        notify:
+          success: true
+          failure: true
