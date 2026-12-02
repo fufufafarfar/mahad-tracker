@@ -30,6 +30,7 @@ workflows:
           npm install @capacitor/ios @capacitor/assets @capacitor/splash-screen @capacitor/status-bar @capacitor/local-notifications
       - name: Add & sync iOS platform and Pods
         script: |
+          mkdir -p www
           if [ ! -d "ios/App" ]; then
             npx cap add ios
           fi
@@ -82,7 +83,7 @@ workflows:
     publishing:
       email:
         recipients:
-          - farouqmaulana0303@gmail.com
+          - fufufafarfar@gmail.com
         notify:
           success: true
           failure: true
