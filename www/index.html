@@ -930,6 +930,60 @@
     </div>
 
     <!-- ========================================== -->
+    <!-- PRESENSI SHEET (POP-UP MAKUL)              -->
+    <!-- ========================================== -->
+    <div id="bottomSheetBackdrop" onclick="closeBottomSheet()" class="fixed inset-0 bg-black/70 backdrop-blur-md z-40 hidden transition-opacity duration-300"></div>
+    
+    <div id="bottomSheet" class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto z-50 hidden px-3 pb-6">
+      <div class="animate-slide-up space-y-2">
+        
+        <div class="tg-glass-strong rounded-3xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span id="sheetStatusPill" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-300">
+              <span class="w-2 h-2 rounded-full bg-current"></span>
+              <span id="sheetCountdown">Sesi Sedang Berlangsung</span>
+            </span>
+            <button type="button" onclick="closeBottomSheet()" aria-label="Tutup" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white text-xs font-bold widget-interactive">
+              ✕
+            </button>
+          </div>
+
+          <h3 id="sheetMakul" class="text-[17px] font-semibold text-white">Presensi Kelas</h3>
+          <p id="sheetDosen" class="text-[12px] text-zinc-300/80 mt-0.5 mb-3">-</p>
+
+          <div id="ringkasanBox">
+            <textarea id="inputRingkasan" rows="2" placeholder="Tulis catatan materi (min. 5 huruf)..."
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-black/40 border border-white/15 text-[13px] text-white placeholder-zinc-400/60 focus:outline-none focus:border-emerald-300 transition"></textarea>
+          </div>
+
+          <div id="lockNoticeBox" class="hidden bg-white/[0.06] border border-white/12 rounded-2xl p-3 mt-1">
+            <div>
+              <p id="lockTitleText" class="text-[12px] font-semibold text-zinc-100">Presensi Hadir Terkunci</p>
+              <p id="lockReasonText" class="text-[11px] text-zinc-300/80 mt-0.5 leading-relaxed">Hanya dapat diisi saat jadwal mata kuliah sedang berlangsung.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="attendanceActionButtons" class="space-y-1.5">
+          <button id="btnHadir" onclick="recordAttendance('Hadir')" class="w-full py-3.5 px-4 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-[13px] rounded-2xl flex items-center justify-center gap-2 widget-interactive">
+            <span>✓ Hadir & Simpan Materi</span>
+          </button>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="btnIzin" onclick="recordAttendance('Izin')" class="tg-inline-btn py-3 px-3 rounded-2xl text-[12px] font-medium text-amber-300 flex items-center justify-center gap-1.5">
+              <span>Izin</span>
+            </button>
+
+            <button id="btnAlpa" onclick="recordAttendance('Alpa')" class="tg-inline-btn py-3 px-3 rounded-2xl text-[12px] font-medium text-rose-300 flex items-center justify-center gap-1.5">
+              <span>Bolos</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================== -->
     <!-- DETAIL & CHECKLIST PRESENTASI              -->
     <!-- ========================================== -->
     <div id="presDetailBackdrop" onclick="closePresDetail()" class="fixed inset-0 bg-black/70 backdrop-blur-md z-40 hidden transition-opacity duration-300"></div>
@@ -2483,11 +2537,30 @@
       }
     }
 
+    function parseJamRange(jamStr) {
+      const cleaned = String(jamStr || "")
+        .replace(/[–—]/g, "-")
+        .replace(/\bs\.?d\.?\b/gi, "-")
+        .replace(/\./g, ":");
+      const matches = cleaned.match(/(\d{1,2}):(\d{2})/g);
+      if (!matches || matches.length < 2) return null;
+      const [sh, sm] = matches[0].split(":").map(Number);
+      const [eh, em] = matches[1].split(":").map(Number);
+      if ([sh, sm, eh, em].some(isNaN)) return null;
+      return {
+        startMins: sh * 60 + sm,
+        endMins: eh * 60 + em,
+        endLabel: `${String(eh).padStart(2, "0")}:${String(em).padStart(2, "0")}`
+      };
+    }
+
     function checkHadirEligibility(course, dayName) {
       if (course.statusSesi && course.statusSesi.toLowerCase() === "libur") {
         return {
           allowed: false,
           isLibur: true,
+          statusHeader: "Dosen Berhalangan",
+          lockTitle: "Sesi Kuliah Diliburkan",
           reason: "Dosen berhalangan / sesi diliburkan. Kuota bolosmu aman."
         };
       }
@@ -2497,45 +2570,103 @@
         return {
           allowed: false,
           isLibur: false,
-          reason: `Sekarang hari ${realToday}, bukan jadwal hari ${dayName}.`
+          statusHeader: `Jadwal Hari ${dayName}`,
+          lockTitle: "Bukan Jadwal Hari Ini",
+          reason: `Sekarang hari ${realToday}, presensi hanya bisa diisi pada hari ${dayName}.`
         };
       }
 
-      try {
-        const [startStr, endStr] = course.jam.split("-").map(s => s.trim());
-        const now = new Date();
-        const nowMins = now.getHours() * 60 + now.getMinutes();
-
-        const [sh, sm] = startStr.split(":").map(Number);
-        const [eh, em] = endStr.split(":").map(Number);
-        const startMins = sh * 60 + sm;
-        const endMins = eh * 60 + em;
-
-        if (nowMins < startMins - 15) {
-          return {
-            allowed: false,
-            isLibur: false,
-            reason: `Kelas belum dimulai. Presensi Hadir terbuka pukul ${formatMinsToTime(startMins - 15)} WIB.`
-          };
-        }
-        if (nowMins > endMins) {
-          return {
-            allowed: false,
-            isLibur: false,
-            reason: `Waktu kuliah (${course.jam}) sudah berakhir.`
-          };
-        }
-
-        return { allowed: true, isLibur: false, reason: "Sesi aktif" };
-      } catch {
-        return { allowed: false, isLibur: false, reason: "Format jam tidak valid." };
+      const parsed = parseJamRange(course.jam);
+      if (!parsed) {
+        return {
+          allowed: false,
+          isLibur: false,
+          statusHeader: "Format Jam Tidak Valid",
+          lockTitle: "Presensi Terkunci",
+          reason: `Format jam "${course.jam}" tidak dikenali sistem.`
+        };
       }
+
+      const now = new Date();
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+
+      if (nowMins < parsed.startMins - 15) {
+        return {
+          allowed: false,
+          isLibur: false,
+          statusHeader: "Belum Waktunya Absen",
+          lockTitle: "Kelas Belum Dimulai",
+          reason: `Presensi Hadir baru dibuka pukul ${formatMinsToTime(parsed.startMins - 15)} WIB.`
+        };
+      }
+
+      if (nowMins > parsed.endMins) {
+        return {
+          allowed: false,
+          isLibur: false,
+          statusHeader: "Waktu Kuliah Berakhir",
+          lockTitle: "Batas Waktu Hadir Habis",
+          reason: `Sesi kuliah telah selesai pukul ${parsed.endLabel} WIB. Kamu terlambat mengisi presensi Hadir.`
+        };
+      }
+
+      return {
+        allowed: true,
+        isLibur: false,
+        statusHeader: "Sesi Aktif • Presensi Terbuka",
+        lockTitle: "",
+        reason: "Sesi aktif"
+      };
     }
 
-    function formatMinsToTime(totalMins) {
-      const h = String(Math.floor(totalMins / 60)).padStart(2, "0");
-      const m = String(totalMins % 60).padStart(2, "0");
-      return `${h}:${m}`;
+    function openBottomSheetById(day, id) {
+      const course = (state.jadwalByDay[day] || []).find(c => c.id === id);
+      if (!course) return;
+      selectedCourse = course;
+
+      const eligibility = checkHadirEligibility(course, day);
+      const existing = day === DAY_INDEX_TO_NAME[new Date().getDay()] ? state.todayLog[course.id] : null;
+
+      document.getElementById("sheetMakul").textContent = course.makul;
+      document.getElementById("sheetDosen").textContent = `${day} • ${course.jam} • ${course.dosen || ""}`;
+      document.getElementById("inputRingkasan").value = existing?.ringkasan || "";
+
+      const btnHadir = document.getElementById("btnHadir");
+      const ringkasanBox = document.getElementById("ringkasanBox");
+      const lockNoticeBox = document.getElementById("lockNoticeBox");
+      const actionBtns = document.getElementById("attendanceActionButtons");
+      const statusPill = document.getElementById("sheetStatusPill");
+      const countdownEl = document.getElementById("sheetCountdown");
+
+      countdownEl.textContent = eligibility.statusHeader;
+
+      if (eligibility.isLibur) {
+        actionBtns.classList.add("hidden");
+        ringkasanBox.classList.add("hidden");
+        lockNoticeBox.classList.remove("hidden");
+        document.getElementById("lockTitleText").textContent = eligibility.lockTitle;
+        document.getElementById("lockReasonText").textContent = eligibility.reason;
+        statusPill.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-sky-300";
+      } else if (eligibility.allowed) {
+        actionBtns.classList.remove("hidden");
+        btnHadir.disabled = false;
+        btnHadir.classList.remove("opacity-40", "cursor-not-allowed");
+        ringkasanBox.classList.remove("hidden");
+        lockNoticeBox.classList.add("hidden");
+        statusPill.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-300";
+      } else {
+        actionBtns.classList.remove("hidden");
+        btnHadir.disabled = true;
+        btnHadir.classList.add("opacity-40", "cursor-not-allowed");
+        ringkasanBox.classList.add("hidden");
+        lockNoticeBox.classList.remove("hidden");
+        document.getElementById("lockTitleText").textContent = eligibility.lockTitle;
+        document.getElementById("lockReasonText").textContent = eligibility.reason;
+        statusPill.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-rose-300";
+      }
+
+      document.getElementById("bottomSheetBackdrop").classList.remove("hidden");
+      document.getElementById("bottomSheet").classList.remove("hidden");
     }
 
     // ==========================================
