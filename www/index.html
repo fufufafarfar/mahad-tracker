@@ -2537,6 +2537,12 @@
       }
     }
 
+    function formatMinsToTime(totalMins) {
+      const h = String(Math.floor(totalMins / 60)).padStart(2, "0");
+      const m = String(totalMins % 60).padStart(2, "0");
+      return `${h}:${m}`;
+    }
+
     function parseJamRange(jamStr) {
       const cleaned = String(jamStr || "")
         .replace(/[–—]/g, "-")
@@ -2618,6 +2624,7 @@
         reason: "Sesi aktif"
       };
     }
+
 
     function openBottomSheetById(day, id) {
       const course = (state.jadwalByDay[day] || []).find(c => c.id === id);
