@@ -271,7 +271,7 @@
       top: 0;
       bottom: 0;
       left: 0;
-      width: 25%;
+      width: 20%;
       border-radius: 9999px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(52, 211, 153, 0.09) 100%);
       border: 1px solid rgba(255, 255, 255, 0.26);
@@ -595,6 +595,53 @@
       </main>
 
       <!-- ========================================================= -->
+      <!-- VIEW 5: MA'HAD FESS                                       -->
+      <!-- ========================================================= -->
+      <main id="view-fess" class="hidden space-y-4 page-enter widget-stagger">
+        <div class="tg-glass widget-interactive glass-sheen rounded-2xl p-4">
+          <h2 class="text-[16px] font-semibold text-white mb-1">Ma'had-Fess</h2>
+          <p class="text-[12px] text-zinc-200/80 mb-3">Timeline curhatan dan pesan global.</p>
+          
+          <div class="grid grid-cols-2 gap-1 bg-black/25 p-1 rounded-xl border border-white/10 mb-4">
+            <button id="tabFessUmum" onclick="switchFessTab('umum')" class="py-1.5 rounded-lg text-[12px] font-semibold bg-white/15 text-white">Umum</button>
+            <button id="tabFessRiwayat" onclick="switchFessTab('riwayat')" class="py-1.5 rounded-lg text-[12px] font-medium text-zinc-300/75">Riwayatku</button>
+          </div>
+          
+          <!-- Form Kirim (Sembunyi di tab Riwayat) -->
+          <div id="fessInputContainer" class="mb-4">
+             <textarea id="inputFess" rows="2" placeholder="Tulis sesuatu (min. 5 karakter)..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/15 text-[13px] text-white focus:outline-none focus:border-emerald-300 mb-2.5"></textarea>
+             
+             <div class="flex justify-between items-center">
+                <div class="flex gap-4">
+                  <!-- Toggle Kirim Anonim -->
+                  <label class="flex items-center gap-2 cursor-pointer widget-interactive">
+                    <div class="relative">
+                      <input type="checkbox" id="checkAnonim" class="sr-only peer" />
+                      <div class="w-10 h-5 bg-white/10 border border-white/20 rounded-full peer-checked:bg-emerald-500/80 peer-checked:border-emerald-400 transition-all duration-300"></div>
+                      <div class="absolute left-1 top-1 w-3 h-3 bg-white rounded-full transition-all duration-300 peer-checked:translate-x-5 shadow-sm"></div>
+                    </div>
+                    <span class="text-[11px] font-medium text-zinc-300">Anonim</span>
+                  </label>
+
+                  <!-- Toggle Usulkan Kalam -->
+                  <label class="flex items-center gap-2 cursor-pointer widget-interactive">
+                    <div class="relative">
+                      <input type="checkbox" id="checkKalam" class="sr-only peer" onchange="toggleKalamMode()" />
+                      <div class="w-10 h-5 bg-white/10 border border-white/20 rounded-full peer-checked:bg-emerald-500/80 peer-checked:border-emerald-400 transition-all duration-300"></div>
+                      <div class="absolute left-1 top-1 w-3 h-3 bg-white rounded-full transition-all duration-300 peer-checked:translate-x-5 shadow-sm"></div>
+                    </div>
+                    <span class="text-[11px] font-medium text-zinc-300">Kalam</span>
+                  </label>
+                </div>
+                
+                <button id="btnKirimFess" onclick="kirimFess()" class="bg-[#16A34A] hover:bg-[#15803D] text-white px-5 py-2 rounded-xl text-[12px] font-semibold widget-interactive shadow-lg transition-colors">Kirim</button>
+             </div>
+          </div>
+
+        <div id="fessFeedContainer" class="space-y-2.5"></div>
+      </main>
+
+      <!-- ========================================================= -->
       <!-- VIEW 4: AKUN & PENGATURAN                                 -->
       <!-- ========================================================= -->
       <main id="view-akun" class="hidden space-y-4 page-enter widget-stagger">
@@ -661,12 +708,17 @@
                 class="w-16 px-2.5 py-1.5 rounded-lg bg-black/30 border border-white/15 text-center text-[13px] font-semibold text-white focus:outline-none focus:border-emerald-300" />
             </div>
 
+
             <label class="px-4 py-3 flex items-center justify-between cursor-pointer widget-row">
               <div>
                 <p class="text-[13px] font-medium text-white">Double Alarm (Last Call)</p>
                 <p class="text-[11px] text-zinc-300/75">Bunyi kedua 10 menit sebelum masuk</p>
               </div>
-              <input id="inputDoubleAlarm" type="checkbox" checked class="w-5 h-5 accent-emerald-500 rounded" />
+              <div class="relative flex items-center">
+                <input id="inputDoubleAlarm" type="checkbox" checked class="sr-only peer" />
+                <div class="w-11 h-6 bg-white/10 border border-white/20 rounded-full peer-checked:bg-emerald-500/80 peer-checked:border-emerald-400 transition-all duration-300"></div>
+                <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-all duration-300 peer-checked:translate-x-5 shadow-sm"></div>
+              </div>
             </label>
           </div>
 
@@ -698,7 +750,7 @@
     <!-- ========================================================= -->
     <div id="bottomNavWrapper" class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto z-30 px-5 pb-6 pointer-events-none">
       <nav id="bottomNavBar" class="tg-dock rounded-full p-1.5 pointer-events-auto select-none touch-pan-y">
-        <div id="dockTrack" class="relative grid grid-cols-4">
+        <div id="dockTrack" class="relative grid grid-cols-5">
           <div id="dockGlassSlider" class="tg-dock-slider"></div>
 
           <button onclick="switchMainTab('beranda')" id="nav-beranda" class="relative z-10 flex flex-col items-center justify-center py-1.5 rounded-full text-emerald-300 transition-colors duration-200">
@@ -711,6 +763,12 @@
             <span class="text-[10px] font-medium mt-0.5">Terajin</span>
           </button>
 
+          <!-- MENU BARU: MA'HAD FESS -->
+          <button onclick="switchMainTab('fess')" id="nav-fess" class="relative z-10 flex flex-col items-center justify-center py-1.5 rounded-full text-zinc-300/75 transition-colors duration-200">
+            <i data-lucide="inbox" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium mt-0.5">Fess</span>
+          </button>
+
           <button onclick="switchMainTab('rekap')" id="nav-rekap" class="relative z-10 flex flex-col items-center justify-center py-1.5 rounded-full text-zinc-300/75 transition-colors duration-200">
             <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
             <span class="text-[10px] font-medium mt-0.5">Rekap</span>
@@ -721,8 +779,8 @@
             <span class="text-[10px] font-medium mt-0.5">Akun</span>
           </button>
         </div>
-      </nav>
-    </div>
+      </nav>   <!-- TAMBAHKAN PENUTUP NAV INI -->
+    </div>     <!-- TAMBAHKAN PENUTUP DIV INI -->
 
     <!-- ========================================== -->
     <!-- SIGN IN & LOG IN SCREEN                    -->
@@ -762,18 +820,23 @@
 
           <div class="px-4 py-3">
             <label class="block text-[10px] font-semibold text-zinc-200/80 uppercase tracking-wider mb-1">Kelas</label>
-            <select id="authKelas" class="w-full bg-transparent text-[14px] font-medium text-white focus:outline-none">
-              <option value="II A" class="bg-[#061D12]">Kelas II A</option>
-              <option value="II B" class="bg-[#061D12]">Kelas II B</option>
-              <option value="II C" class="bg-[#061D12]">Kelas II C</option>
-              <option value="II D" class="bg-[#061D12]">Kelas II D</option>
-              <option value="IV A" selected class="bg-[#061D12]">Kelas IV A</option>
-              <option value="IV B" class="bg-[#061D12]">Kelas IV B</option>
-              <option value="IV C" class="bg-[#061D12]">Kelas IV C</option>
-              <option value="VI A" class="bg-[#061D12]">Kelas VI A</option>
-              <option value="VI B" class="bg-[#061D12]">Kelas VI B</option>
-              <option value="VI C" class="bg-[#061D12]">Kelas VI C</option>
-            </select>
+            <div class="relative">
+              <select id="authKelas" class="w-full bg-transparent text-[14px] font-medium text-white appearance-none focus:outline-none z-10 relative">
+                <option value="II A" class="bg-[#061D12]">Kelas II A</option>
+                <option value="II B" class="bg-[#061D12]">Kelas II B</option>
+                <option value="II C" class="bg-[#061D12]">Kelas II C</option>
+                <option value="II D" class="bg-[#061D12]">Kelas II D</option>
+                <option value="IV A" selected class="bg-[#061D12]">Kelas IV A</option>
+                <option value="IV B" class="bg-[#061D12]">Kelas IV B</option>
+                <option value="IV C" class="bg-[#061D12]">Kelas IV C</option>
+                <option value="VI A" class="bg-[#061D12]">Kelas VI A</option>
+                <option value="VI B" class="bg-[#061D12]">Kelas VI B</option>
+                <option value="VI C" class="bg-[#061D12]">Kelas VI C</option>
+              </select>
+              <div class="absolute inset-y-0 right-0 flex items-center pointer-events-none">
+                <i data-lucide="chevron-down" class="w-4 h-4 text-zinc-400"></i>
+              </div>
+            </div>
           </div>
 
           <div class="px-4 py-3">
@@ -1053,7 +1116,11 @@
                 <p class="text-[13px] font-medium text-white">Tugaskan ke Santri Tertentu</p>
                 <p class="text-[11px] text-zinc-300/80">Hanya muncul di HP santri yang dipilih</p>
               </div>
-              <input id="presEnableAssign" type="checkbox" onchange="toggleAssignMembersList()" class="w-5 h-5 accent-emerald-500 rounded" />
+              <div class="relative flex items-center">
+                <input id="presEnableAssign" type="checkbox" onchange="toggleAssignMembersList()" class="sr-only peer" />
+                <div class="w-11 h-6 bg-white/10 border border-white/20 rounded-full peer-checked:bg-emerald-500/80 peer-checked:border-emerald-400 transition-all duration-300"></div>
+                <div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition-all duration-300 peer-checked:translate-x-5 shadow-sm"></div>
+              </div>
             </label>
 
             <div id="presMembersPickerWrapper" class="hidden pt-2 border-t border-white/[0.10]">
@@ -1067,7 +1134,12 @@
           <div class="tg-glass rounded-2xl overflow-hidden divide-y divide-white/[0.10]">
             <div class="px-4 py-3">
               <label class="block text-[10px] font-semibold text-zinc-200/80 uppercase tracking-wider mb-1">Mata Kuliah</label>
-              <select id="presMakul" class="w-full bg-transparent text-[14px] text-white focus:outline-none"></select>
+              <div class="relative">
+                <select id="presMakul" class="w-full bg-transparent text-[14px] text-white appearance-none focus:outline-none z-10 relative"></select>
+                <div class="absolute inset-y-0 right-0 flex items-center pointer-events-none">
+                  <i data-lucide="chevron-down" class="w-4 h-4 text-zinc-400"></i>
+                </div>
+              </div>
             </div>
 
             <div class="px-4 py-3">
@@ -1129,15 +1201,13 @@
       <button onclick="saveNewPresentation()" class="relative z-10 w-full py-3.5 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-[14px] rounded-2xl mt-6 widget-interactive">
         Simpan & Jadwalkan
       </button>
-    </div>
 
-    <!-- Floating Pill Toast -->
+    <!-- Floating Pill Toast (HARUS ADA BIAR JS NGGAK ERROR) -->
     <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[60] tg-pill text-white text-[12px] font-medium px-4 py-2.5 rounded-full flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 max-w-[90%]">
       <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-300 shrink-0"></i>
       <span id="toastMsg">Tersimpan</span>
     </div>
-
-  </div>
+    </div>
 
   <!-- ========================================== -->
   <!-- JAVASCRIPT LOGIC                           -->
@@ -1194,7 +1264,9 @@
     const HARI_LIST = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Sabtu"];
     const DAY_INDEX_TO_NAME = ["Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
     const HARI_TO_CAPACITOR_WEEKDAY = { "Ahad": 1, "Senin": 2, "Selasa": 3, "Rabu": 4, "Kamis": 5, "Jumat": 6, "Sabtu": 7 };
-    const MAIN_TABS = ["beranda", "terajin", "rekap", "akun"];
+    
+    // Grid 5 kolom dengan Fess
+    const MAIN_TABS = ["beranda", "terajin", "fess", "rekap", "akun"];
 
     function getTodayDayName() {
       const today = DAY_INDEX_TO_NAME[new Date().getDay()];
@@ -1221,6 +1293,7 @@
     let authMode = "login";
     let storyTheme = "transparent";
     let leaderboardScope = "class";
+    let currentFessTab = 'umum';
 
     let state = JSON.parse(localStorage.getItem("mahad_tracker_v3_complete")) || {
       isLoggedIn: false,
@@ -1245,7 +1318,10 @@
       history: [],
       leaderboardClass: [],
       leaderboardAll: [],
-      presentations: []
+      presentations: [],
+      menfess: [],
+      kalam: [],
+      gelar: ""
     };
 
     if (state.todayLogDate !== getTodayISO()) {
@@ -1279,6 +1355,7 @@
       renderRekapChartsAndHistory();
       renderAccountTab();
       updatePresMakulDropdown();
+      if (activeMainTab === 'fess') renderFess();
     }
 
     function getTierByStreak(streakVal, isDanger = false) {
@@ -1301,9 +1378,6 @@
       return getTierByStreak(state.streak, isDanger);
     }
 
-    // ==========================================
-    // FLOATING DOCK & SWIPE GESTURES
-    // ==========================================
     function animateTabIcon(tabName) {
       const iconEl = document.querySelector(`#nav-${tabName} svg`);
       if (!iconEl) return;
@@ -1366,6 +1440,8 @@
       if (tabName === "terajin") renderLeaderboard();
       if (tabName === "rekap") renderRekapChartsAndHistory();
       if (tabName === "akun") renderAccountTab();
+      if (tabName === "fess") renderFess();
+      
       window.scrollTo({ top: 0, behavior: "smooth" });
       lucide.createIcons();
       animateTabIcon(tabName);
@@ -1381,10 +1457,10 @@
 
         const handleDockMove = (clientX) => {
           const rect = dockTrack.getBoundingClientRect();
-          const slotWidth = rect.width / 4;
+          const slotWidth = rect.width / 5;
           const relX = Math.max(0, Math.min(rect.width - slotWidth, clientX - rect.left - slotWidth / 2));
           const percent = (relX / slotWidth) * 100;
-          const nearestIdx = Math.max(0, Math.min(3, Math.round(relX / slotWidth)));
+          const nearestIdx = Math.max(0, Math.min(4, Math.round(relX / slotWidth)));
           updateDockVisuals(nearestIdx, percent);
           return nearestIdx;
         };
@@ -1444,9 +1520,6 @@
       }
     }
 
-    // ==========================================
-    // INITIALIZATION
-    // ==========================================
     async function init() {
       setupTelegramSwipeGestures();
       updateDockVisuals(Math.max(0, MAIN_TABS.indexOf(activeMainTab)));
@@ -1467,9 +1540,11 @@
       renderLeaderboard();
       renderRekapChartsAndHistory();
       renderAccountTab();
+      renderFess();
 
       renderSkeletons();
       await syncWithServer(false);
+      checkDailyKalam();
       await checkAutoBolos();
 
       renderPresentations();
@@ -1477,9 +1552,6 @@
       lucide.createIcons();
     }
 
-    // ==========================================
-    // AUTHENTICATION: SIGN IN & LOG IN
-    // ==========================================
     function openAuthModal() {
       document.getElementById("mainContentWrapper")?.classList.add("hidden");
       document.getElementById("bottomNavWrapper")?.classList.add("hidden");
@@ -1614,9 +1686,6 @@
       showToast("Keluar dari akun.");
     }
 
-    // ==========================================
-    // ATUR FOTO PROFIL
-    // ==========================================
     function triggerAvatarPicker() {
       document.getElementById("avatarFileInput").click();
     }
@@ -1692,9 +1761,6 @@
       });
     }
 
-    // ==========================================
-    // KETUA KELAS: PENGUMUMAN
-    // ==========================================
     function openNoticeModal() {
       document.getElementById("inputClassNotice").value = state.classNotice || "";
       const modal = document.getElementById("noticeModal");
@@ -1728,9 +1794,6 @@
       }
     }
 
-    // ==========================================
-    // VIEW 2: LEADERBOARD SANTRI TERAJIN
-    // ==========================================
     function switchLeaderboardScope(scope) {
       leaderboardScope = scope;
       const btnClass = document.getElementById("lbTabClass");
@@ -1811,7 +1874,8 @@
               </div>
               <div class="min-w-0">
                 <p class="text-[13px] font-semibold text-white truncate">
-                  ${u.nama} ${isMe ? '<span class="text-[11px] font-normal text-emerald-300">(Kamu)</span>' : ''}
+                  ${u.nama} ${u.gelar ? `<span class="ml-1 text-[9px] bg-emerald-500/80 text-white px-1.5 py-0.5 rounded">${u.gelar}</span>` : ''} 
+                  ${isMe ? '<span class="text-[11px] font-normal text-emerald-300">(Kamu)</span>' : ''}
                 </p>
                 <p class="text-[11px] text-zinc-300/75 truncate">
                   ${u.kelas} • ${tierObj.label}
@@ -1830,9 +1894,6 @@
       lucide.createIcons();
     }
 
-    // ==========================================
-    // VIEW 3: GRAFIK KEHADIRAN & RIWAYAT
-    // ==========================================
     function renderRekapChartsAndHistory() {
       const history = state.history || [];
 
@@ -1947,9 +2008,6 @@
       }
     }
 
-    // ==========================================
-    // VIEW 4: AKUN, FOTO PROFIL & 12 TINGKATAN
-    // ==========================================
     function renderAccountTab() {
       document.getElementById("profileAvatarBox").innerHTML = renderAvatarContent(state.avatar, state.nama);
       const removeBtn = document.getElementById("btnRemoveAvatar");
@@ -1967,6 +2025,18 @@
       document.getElementById("inputMaxBolos").value = state.maxBolos || 4;
       document.getElementById("inputLeadMinutes").value = state.leadMinutes || 60;
       document.getElementById("inputDoubleAlarm").checked = state.doubleAlarm !== false;
+
+      const selGelar = document.getElementById("selectGelar");
+      if (selGelar) selGelar.value = state.gelar || "";
+      const badgeGelar = document.getElementById("profileGelarBadge");
+      if (badgeGelar) {
+        if (state.gelar) {
+          badgeGelar.textContent = state.gelar;
+          badgeGelar.classList.remove("hidden");
+        } else {
+          badgeGelar.classList.add("hidden");
+        }
+      }
 
       const ketuaCard = document.getElementById("ketuaControlCard");
       if (isKetuaKelas()) {
@@ -2022,9 +2092,6 @@
       });
     }
 
-    // ==========================================
-    // STRAVA-STYLE STORY OVERLAY & PNG EXPORT
-    // ==========================================
     function getTelemetrySeries() {
       const hist = Array.isArray(state.history) ? state.history.slice().reverse() : [];
       const points = [];
@@ -2054,7 +2121,6 @@
         const delta = st === "hadir" ? 0.14 : (st === "izin" ? -0.08 : -0.28);
         runningScore = Math.max(0.12, Math.min(0.95, runningScore + delta));
 
-        // Bikin puncak & lembah bergerigi rapat ala telemetry garis
         const microWave = Math.sin(idx * 2.3) * 0.14 + Math.cos(idx * 4.1) * 0.08;
         const val = Math.max(0.08, Math.min(0.98, runningScore + microWave));
         points.push(val);
@@ -2091,7 +2157,6 @@
         const y = Number((padTop + (1 - val) * usableH).toFixed(1));
         coords.push(`${x},${y}`);
 
-        // Tambah titik transisi halus antar sampel biar garisnya bergerigi natural
         if (i < points.length - 1) {
           const nextVal = points[i + 1];
           const midX = Number(((i + 0.5) * stepX).toFixed(1));
@@ -2188,14 +2253,12 @@
       canvas.height = 1920;
       const ctx = canvas.getContext("2d");
 
-      // Selalu mulai dari kanvas 100% transparan agar hasil PNG tanpa background
       ctx.clearRect(0, 0, 1080, 1920);
 
       const sysFont = "'Inter', -apple-system, sans-serif";
       const isGlass = storyTheme === "glass";
 
       if (isGlass) {
-        // Panel Liquid Glass transparan dengan bingkai tipis & specular highlight
         const gx = 76;
         const gy = 210;
         const gw = 928;
@@ -2215,7 +2278,6 @@
         ctx.strokeStyle = "rgba(255, 255, 255, 0.34)";
         ctx.stroke();
 
-        // Specular highlight tipis di bagian atas panel
         ctx.clip();
         const topShine = ctx.createLinearGradient(gx, gy, gx, gy + 260);
         topShine.addColorStop(0, "rgba(255, 255, 255, 0.22)");
@@ -2224,11 +2286,24 @@
         ctx.fillRect(gx, gy, gw, 260);
         ctx.restore();
       } else {
-        // Opsi 1: Tanpa BG sama sekali, cukup shadow lembut agar teks & garis jelas di foto
         ctx.shadowColor = "rgba(0, 0, 0, 0.78)";
         ctx.shadowBlur = 16;
         ctx.shadowOffsetX = 0;
         ctx.shadowOffsetY = 3;
+      }
+
+      function drawRoundRect(ctx, x, y, width, height, radius) {
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + width - radius, y);
+        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+        ctx.lineTo(x + width, y + height - radius);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        ctx.lineTo(x + radius, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
       }
 
       const leftX = 128;
@@ -2285,7 +2360,6 @@
       ctx.fillStyle = "#FB7185";
       ctx.fillText(String(alpa || 0), leftX + spanW * 0.68, statYVal);
 
-      // Grafik garis telemetry bergerigi ala IMG_0111_2
       const graphTop = 1170;
       const graphHeight = 250;
       const stepX = points.length > 1 ? spanW / (points.length - 1) : 0;
@@ -2312,7 +2386,6 @@
       ctx.lineCap = "round";
       ctx.stroke();
 
-      // Garis sumbu & 3 label tanggal: awal, tengah, akhir
       const axisY = graphTop + graphHeight + 28;
       ctx.save();
       ctx.shadowColor = "transparent";
@@ -2394,9 +2467,6 @@
       }
     }
 
-    // ==========================================
-    // SKELETON & SINKRONISASI SERVER
-    // ==========================================
     function renderSkeletons() {
       document.getElementById("presentationContainer").innerHTML = `<div class="h-16 skeleton"></div>`;
       document.getElementById("scheduleContainer").innerHTML = `
@@ -2447,6 +2517,37 @@
           state.leaderboardClass = data.leaderboardClass || [];
           state.leaderboardAll = data.leaderboardAll || [];
           state.presentations = data.presentations || [];
+          
+          if (data.menfess) {
+            const oldMenfess = state.menfess || [];
+            state.menfess = data.menfess.map(m => {
+              const isAnon = m.tema === "anonim";
+              // Tarik sender dari tema, jika kosong/default jadikan Santri
+              const senderName = isAnon ? "Anonim" : (m.tema && m.tema !== "default" ? m.tema : "Santri");
+              
+              // Format ulang waktu dari ISO string
+              let fTime = m.waktu;
+              try {
+                const d = new Date(m.waktu);
+                fTime = d.toLocaleDateString('id-ID', {day:'2-digit', month:'short'}) + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+              } catch(e) {}
+              
+              // Pertahankan jumlah like & dislike dari state lokal lama
+              const exist = oldMenfess.find(old => old.pesan === m.pesan && old.waktu === fTime);
+              
+              return {
+                sender: senderName,
+                anonim: isAnon,
+                waktu: fTime,
+                pesan: m.pesan,
+                likes: exist ? exist.likes : 0,
+                dislikes: exist ? exist.dislikes : 0,
+                votedBy: exist ? exist.votedBy : {}
+              };
+            });
+          }
+          state.kalam = data.kalam || [];
+          state.gelar = data.gelar || "";
 
           saveLocalState();
           scheduleNativeAlarms();
@@ -2462,6 +2563,7 @@
         renderLeaderboard();
         renderRekapChartsAndHistory();
         renderAccountTab();
+        if (activeMainTab === 'fess') renderFess();
       }
     }
 
@@ -2480,9 +2582,6 @@
       }
     }
 
-    // ==========================================
-    // AUTO-BOLOS & KUNCI JADWAL ANTI-CHEAT
-    // ==========================================
     async function checkAutoBolos() {
       if (!state.isLoggedIn) return;
       const todayName = DAY_INDEX_TO_NAME[new Date().getDay()];
@@ -2626,71 +2725,6 @@
       };
     }
 
-
-    function openBottomSheetById(day, id) {
-      const course = (state.jadwalByDay[day] || []).find(c => c.id === id);
-      if (!course) return;
-      selectedCourse = course;
-
-      const eligibility = checkHadirEligibility(course, day);
-      const existing = day === DAY_INDEX_TO_NAME[new Date().getDay()] ? state.todayLog[course.id] : null;
-
-      document.getElementById("sheetMakul").textContent = course.makul;
-      document.getElementById("sheetDosen").textContent = `${day} • ${course.jam} • ${course.dosen || ""}`;
-      document.getElementById("inputRingkasan").value = existing?.ringkasan || "";
-
-      const btnHadir = document.getElementById("btnHadir");
-      const ringkasanBox = document.getElementById("ringkasanBox");
-      const lockNoticeBox = document.getElementById("lockNoticeBox");
-      const actionBtns = document.getElementById("attendanceActionButtons");
-      const statusPill = document.getElementById("sheetStatusPill");
-      const countdownEl = document.getElementById("sheetCountdown");
-
-      countdownEl.textContent = eligibility.statusHeader;
-
-      if (eligibility.isLibur) {
-        actionBtns.classList.add("hidden");
-        ringkasanBox.classList.add("hidden");
-        lockNoticeBox.classList.remove("hidden");
-        document.getElementById("lockTitleText").textContent = eligibility.lockTitle;
-        document.getElementById("lockReasonText").textContent = eligibility.reason;
-        statusPill.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-sky-300";
-      } else if (eligibility.allowed) {
-        actionBtns.classList.remove("hidden");
-        btnHadir.disabled = false;
-        btnHadir.classList.remove("opacity-40", "cursor-not-allowed");
-        ringkasanBox.classList.remove("hidden");
-        lockNoticeBox.classList.add("hidden");
-        statusPill.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-300";
-      } else {
-        actionBtns.classList.remove("hidden");
-        btnHadir.disabled = true;
-        btnHadir.classList.add("opacity-40", "cursor-not-allowed");
-        ringkasanBox.classList.add("hidden");
-        lockNoticeBox.classList.remove("hidden");
-        document.getElementById("lockTitleText").textContent = eligibility.lockTitle;
-        document.getElementById("lockReasonText").textContent = eligibility.reason;
-        statusPill.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-rose-300";
-      }
-
-      const sheet = document.getElementById("bottomSheet");
-      document.getElementById("bottomSheetBackdrop").classList.remove("hidden");
-      sheet.classList.remove("hidden");
-      sheet.classList.add("flex");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closeBottomSheet() {
-      const sheet = document.getElementById("bottomSheet");
-      document.getElementById("bottomSheetBackdrop").classList.add("hidden");
-      sheet.classList.add("hidden");
-      sheet.classList.remove("flex");
-      document.body.style.overflow = "";
-    }
-
-    // ==========================================
-    // CUSTOM NATIVE ALARMS
-    // ==========================================
     async function scheduleNativeAlarms() {
       try {
         const LocalNotifications = window.Capacitor?.Plugins?.LocalNotifications;
@@ -2775,9 +2809,6 @@
       }
     }
 
-    // ==========================================
-    // UI RENDERERS (HEADER, STATS, BERANDA)
-    // ==========================================
     function updateHeaderUI() {
       const firstName = state.nama ? state.nama.split(" ")[0] : "Santri";
       document.getElementById("headerAvatarBox").innerHTML = renderAvatarContent(state.avatar, state.nama);
@@ -2850,6 +2881,7 @@
 
     function updatePresMakulDropdown() {
       const select = document.getElementById("presMakul");
+      if (!select) return;
       const allMakul = new Set();
       Object.values(state.jadwalByDay).forEach(list => {
         list.forEach(item => allMakul.add(item.makul));
@@ -2861,9 +2893,6 @@
       }
     }
 
-    // ==========================================
-    // PRESENTASI LOGIC
-    // ==========================================
     function getCountdownInfo(dateStr) {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
@@ -3191,9 +3220,6 @@
       });
     }
 
-    // ==========================================
-    // JADWAL KULIAH & PRESENSI
-    // ==========================================
     function renderDayTabs() {
       const todayName = getTodayDayName();
       document.getElementById("activeDayLabel").textContent = activeDay === todayName ? "Hari Ini" : activeDay;
@@ -3401,8 +3427,8 @@
           return;
         }
         ringkasan = document.getElementById("inputRingkasan").value.trim();
-        if (ringkasan.length < 10) {
-          showToast("Isi ringkasan materi minimal 10 karakter");
+        if (ringkasan.length < 5) {
+          showToast("Isi ringkasan materi minimal 5 karakter");
           document.getElementById("inputRingkasan").focus();
           return;
         }
@@ -3458,6 +3484,197 @@
         toast.classList.remove("opacity-100", "translate-y-0");
         toast.classList.add("opacity-0", "-translate-y-2");
       }, 2800);
+    }
+
+    // ==========================================
+    // FITUR BARU: FESS, KALAM, & GELAR
+    // ==========================================
+    function switchFessTab(tab) {
+      currentFessTab = tab;
+      document.getElementById('tabFessUmum').className = tab === 'umum' ? "py-1.5 rounded-lg text-[12px] font-semibold bg-white/15 text-white" : "py-1.5 rounded-lg text-[12px] font-medium text-zinc-300/75";
+      document.getElementById('tabFessRiwayat').className = tab === 'riwayat' ? "py-1.5 rounded-lg text-[12px] font-semibold bg-white/15 text-white" : "py-1.5 rounded-lg text-[12px] font-medium text-zinc-300/75";
+      
+      const inputForm = document.getElementById("fessInputContainer");
+      if (tab === 'riwayat') inputForm.classList.add("hidden");
+      else inputForm.classList.remove("hidden");
+      
+      renderFess();
+    }
+
+    function renderFess() {
+      const container = document.getElementById("fessFeedContainer");
+      if (!container) return;
+      const list = currentFessTab === 'umum' ? state.menfess : state.menfess.filter(m => m.sender === state.nama);
+      
+      if (!list || list.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-[12px] text-zinc-300/70">Belum ada fess.</div>`;
+        return;
+      }
+      
+      container.innerHTML = list.map(m => {
+        const realIdx = state.menfess.indexOf(m); // Ambil index asli dari state
+        const isMyPost = m.sender === state.nama;
+        const myVote = m.votedBy ? m.votedBy[state.nama] : null;
+        
+        return `
+        <div class="tg-glass rounded-2xl p-4 widget-row">
+          <div class="flex justify-between items-start mb-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-emerald-700/50 border border-white/20 flex items-center justify-center text-[10px] font-bold text-white">${m.anonim ? '?' : getInitials(m.sender)}</div>
+              <div>
+                <p class="text-[13px] font-semibold text-white">${m.anonim ? 'Anonim' : m.sender}</p>
+                <p class="text-[10px] text-zinc-300/70">${m.waktu}</p>
+              </div>
+            </div>
+            ${isMyPost ? `<button onclick="hapusFess(${realIdx})" class="text-zinc-400 hover:text-rose-400 widget-interactive p-1" title="Hapus"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
+          </div>
+          <p class="text-[13px] text-zinc-100 mb-3 leading-relaxed">${m.pesan}</p>
+          <div class="flex gap-4 border-t border-white/10 pt-2.5 mt-1">
+            <button onclick="voteFess(${realIdx}, 'like')" class="flex items-center gap-1.5 text-[11px] font-medium transition ${myVote === 'like' ? 'text-emerald-300' : 'text-zinc-400 hover:text-emerald-200'} widget-interactive">
+              <i data-lucide="thumbs-up" class="w-4 h-4 ${myVote === 'like' ? 'fill-emerald-400/20' : ''}"></i> ${m.likes || 0}
+            </button>
+            <button onclick="voteFess(${realIdx}, 'dislike')" class="flex items-center gap-1.5 text-[11px] font-medium transition ${myVote === 'dislike' ? 'text-rose-300' : 'text-zinc-400 hover:text-rose-200'} widget-interactive">
+              <i data-lucide="thumbs-down" class="w-4 h-4 ${myVote === 'dislike' ? 'fill-rose-400/20' : ''}"></i> ${m.dislikes || 0}
+            </button>
+          </div>
+        </div>
+      `}).join("");
+      lucide.createIcons();
+    }
+
+    function toggleKalamMode() {
+      const isKalam = document.getElementById("checkKalam").checked;
+      const input = document.getElementById("inputFess");
+      const btnKirim = document.getElementById("btnKirimFess");
+      const checkAnon = document.getElementById("checkAnonim");
+      
+      if (isKalam) {
+        input.placeholder = "Tulis quotes/kalam mutiara...";
+        btnKirim.textContent = "Usulkan Kalam";
+        btnKirim.classList.replace("bg-[#16A34A]", "bg-emerald-600");
+        checkAnon.checked = true; // Otomatis anonim kalau ngirim kalam
+        checkAnon.disabled = true;
+      } else {
+        input.placeholder = "Tulis sesuatu (min. 5 karakter)...";
+        btnKirim.textContent = "Kirim";
+        btnKirim.classList.replace("bg-emerald-600", "bg-[#16A34A]");
+        checkAnon.disabled = false;
+      }
+    }
+
+    async function kirimFess() {
+      const input = document.getElementById("inputFess");
+      if (!input) return;
+      const pesan = input.value.trim();
+      const checkAnon = document.getElementById("checkAnonim");
+      const isAnon = checkAnon ? checkAnon.checked : false;
+      const isKalam = document.getElementById("checkKalam").checked;
+      
+      if (pesan.length < 5) {
+        showToast("Minimal 5 karakter!");
+        return;
+      }
+      
+      input.value = "";
+      
+      // JIKA MODE KALAM AKTIF:
+      if (isKalam) {
+        // Simpan langsung ke state lokal buat ngetes
+        state.kalam.push({ teks: pesan, tokoh: isAnon ? "Anonim" : state.nama });
+        saveLocalState();
+        showToast("Usulan Kalam terkirim!");
+        
+        // Kirim ke server
+        await postToServer({ action: "send_kalam", teks: pesan, tokoh: isAnon ? "Anonim" : state.nama });
+        return;
+      }
+      
+      // JIKA FESS BIASA:
+      const now = new Date();
+      const formatWaktu = now.toLocaleDateString('id-ID', {day:'2-digit', month:'short'}) + ' ' + String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+      
+      const newMsg = { sender: state.nama, anonim: isAnon, waktu: formatWaktu, pesan: pesan, likes: 0, dislikes: 0, votedBy: {} };
+      state.menfess.unshift(newMsg);
+      renderFess();
+      saveLocalState();
+      
+      showToast("Fess terkirim!");
+      await postToServer({ action: "send_menfess", kelas: state.kelas, pesan: pesan, tema: isAnon ? "anonim" : state.nama });
+    }
+
+    function voteFess(index, type) {
+      const msg = state.menfess[index];
+      if (!msg.votedBy) msg.votedBy = {};
+      
+      if (msg.votedBy[state.nama] === type) {
+        // Kalau ditekan lagi (Batal vote)
+        msg.votedBy[state.nama] = null;
+        if (type === 'like') msg.likes = Math.max(0, (msg.likes || 0) - 1);
+        else msg.dislikes = Math.max(0, (msg.dislikes || 0) - 1);
+      } else {
+        // Hapus vote sebelumnya kalau ganti haluan
+        if (msg.votedBy[state.nama] === 'like') msg.likes = Math.max(0, (msg.likes || 0) - 1);
+        if (msg.votedBy[state.nama] === 'dislike') msg.dislikes = Math.max(0, (msg.dislikes || 0) - 1);
+        
+        msg.votedBy[state.nama] = type;
+        if (type === 'like') msg.likes = (msg.likes || 0) + 1;
+        else msg.dislikes = (msg.dislikes || 0) + 1;
+      }
+      
+      renderFess();
+      saveLocalState();
+    }
+
+    async function hapusFess(index) {
+       const msg = state.menfess[index];
+       
+       // 1. Hapus dari tampilan lokal biar instan
+       state.menfess.splice(index, 1);
+       renderFess();
+       saveLocalState();
+       showToast("Postingan dihapus");
+       
+       // 2. Lapor ke server buat hapus permanen di Google Sheets
+       await postToServer({ 
+         action: "delete_menfess", 
+         kelas: state.kelas, 
+         pesan: msg.pesan 
+       });
+    }
+    function checkDailyKalam() {
+      // 1. Pastikan data kalam ada
+      if (!state.kalam || !Array.isArray(state.kalam)) return;
+      
+      // 2. Filter baris kosong yang suka kebawa dari Google Sheets
+      const validKalam = state.kalam.filter(k => k && k.teks && k.teks.trim() !== "");
+      if (validKalam.length === 0) return;
+
+      const todayDate = getTodayISO();
+      
+      // 3. BYPASS TESTING: Langsung gacha tiap dibuka (sistem 1x sehari gue nonaktifin dulu)
+      const randomKalam = validKalam[Math.floor(Math.random() * validKalam.length)];
+      const teksEl = document.getElementById("kalamTeks");
+      const tokohEl = document.getElementById("kalamTokoh");
+      
+      if (teksEl && tokohEl) {
+        teksEl.textContent = `"${randomKalam.teks}"`;
+        tokohEl.textContent = `- ${randomKalam.tokoh} -`;
+      }
+      
+      const modal = document.getElementById("kalamModal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        localStorage.setItem("kalamLastShown", todayDate);
+        lucide.createIcons();
+      }
+    }
+
+    async function equipGelar(gelarBaru) {
+      state.gelar = gelarBaru;
+      saveLocalState();
+      showToast(gelarBaru ? `Gelar ${gelarBaru} dipasang` : 'Gelar dilepas');
+      await postToServer({ action: "update_gelar", nama: state.nama, kelas: state.kelas, gelar: gelarBaru });
     }
 
     window.addEventListener("DOMContentLoaded", init);
