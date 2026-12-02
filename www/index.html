@@ -930,20 +930,21 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- PRESENSI SHEET (POP-UP MAKUL)              -->
+    <!-- PRESENSI SHEET (ANTI-TENGGELAM DI iOS)     -->
     <!-- ========================================== -->
-    <div id="bottomSheetBackdrop" onclick="closeBottomSheet()" class="fixed inset-0 bg-black/70 backdrop-blur-md z-40 hidden transition-opacity duration-300"></div>
+    <div id="bottomSheetBackdrop" onclick="closeBottomSheet()" class="fixed inset-0 bg-black/75 backdrop-blur-md z-50 hidden transition-opacity duration-300"></div>
     
-    <div id="bottomSheet" class="fixed bottom-0 inset-x-0 max-w-[480px] mx-auto z-50 hidden px-3 pb-6">
-      <div class="animate-slide-up space-y-2">
+    <div id="bottomSheet" onclick="if(event.target===this) closeBottomSheet()" class="fixed inset-0 max-w-[480px] mx-auto z-[60] hidden flex-col justify-start sm:justify-center px-3 pt-12 pb-6 overflow-y-auto">
+      <div class="animate-slide-up space-y-2 w-full">
         
-        <div class="tg-glass-strong rounded-3xl p-4">
-          <div class="flex items-center justify-between mb-2">
+        <div class="tg-glass-strong rounded-3xl p-4 relative">
+          <div class="flex items-center justify-between gap-2 mb-2">
             <span id="sheetStatusPill" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-300">
               <span class="w-2 h-2 rounded-full bg-current"></span>
               <span id="sheetCountdown">Sesi Sedang Berlangsung</span>
             </span>
-            <button type="button" onclick="closeBottomSheet()" aria-label="Tutup" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white text-xs font-bold widget-interactive">
+            <button type="button" onclick="event.stopPropagation(); closeBottomSheet()" aria-label="Tutup"
+              class="relative z-20 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 active:scale-90 flex items-center justify-center text-white text-sm font-bold cursor-pointer shrink-0">
               ✕
             </button>
           </div>
@@ -953,28 +954,28 @@
 
           <div id="ringkasanBox">
             <textarea id="inputRingkasan" rows="2" placeholder="Tulis catatan materi (min. 5 huruf)..."
-              class="w-full px-3.5 py-2.5 rounded-2xl bg-black/40 border border-white/15 text-[13px] text-white placeholder-zinc-400/60 focus:outline-none focus:border-emerald-300 transition"></textarea>
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-black/40 border border-white/15 text-[16px] text-white placeholder-zinc-400/60 focus:outline-none focus:border-emerald-300 transition"></textarea>
           </div>
 
           <div id="lockNoticeBox" class="hidden bg-white/[0.06] border border-white/12 rounded-2xl p-3 mt-1">
             <div>
               <p id="lockTitleText" class="text-[12px] font-semibold text-zinc-100">Presensi Hadir Terkunci</p>
-              <p id="lockReasonText" class="text-[11px] text-zinc-300/80 mt-0.5 leading-relaxed">Hanya dapat diisi saat jadwal mata kuliah sedang berlangsung.</p>
+              <p id="lockReasonText" class="text-[11px] text-zinc-300/80 mt-0.5 leading-relaxed">-</p>
             </div>
           </div>
         </div>
 
         <div id="attendanceActionButtons" class="space-y-1.5">
-          <button id="btnHadir" onclick="recordAttendance('Hadir')" class="w-full py-3.5 px-4 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-[13px] rounded-2xl flex items-center justify-center gap-2 widget-interactive">
+          <button type="button" id="btnHadir" onclick="recordAttendance('Hadir')" class="w-full py-3.5 px-4 bg-[#16A34A] hover:bg-[#15803D] text-white font-semibold text-[13px] rounded-2xl flex items-center justify-center gap-2 widget-interactive cursor-pointer">
             <span>✓ Hadir & Simpan Materi</span>
           </button>
 
           <div class="grid grid-cols-2 gap-1.5">
-            <button id="btnIzin" onclick="recordAttendance('Izin')" class="tg-inline-btn py-3 px-3 rounded-2xl text-[12px] font-medium text-amber-300 flex items-center justify-center gap-1.5">
+            <button type="button" id="btnIzin" onclick="recordAttendance('Izin')" class="tg-inline-btn py-3 px-3 rounded-2xl text-[12px] font-medium text-amber-300 flex items-center justify-center gap-1.5 cursor-pointer">
               <span>Izin</span>
             </button>
 
-            <button id="btnAlpa" onclick="recordAttendance('Alpa')" class="tg-inline-btn py-3 px-3 rounded-2xl text-[12px] font-medium text-rose-300 flex items-center justify-center gap-1.5">
+            <button type="button" id="btnAlpa" onclick="recordAttendance('Alpa')" class="tg-inline-btn py-3 px-3 rounded-2xl text-[12px] font-medium text-rose-300 flex items-center justify-center gap-1.5 cursor-pointer">
               <span>Bolos</span>
             </button>
           </div>
@@ -2672,8 +2673,19 @@
         statusPill.className = "inline-flex items-center gap-1.5 text-[11px] font-medium text-rose-300";
       }
 
+      const sheet = document.getElementById("bottomSheet");
       document.getElementById("bottomSheetBackdrop").classList.remove("hidden");
-      document.getElementById("bottomSheet").classList.remove("hidden");
+      sheet.classList.remove("hidden");
+      sheet.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeBottomSheet() {
+      const sheet = document.getElementById("bottomSheet");
+      document.getElementById("bottomSheetBackdrop").classList.add("hidden");
+      sheet.classList.add("hidden");
+      sheet.classList.remove("flex");
+      document.body.style.overflow = "";
     }
 
     // ==========================================
