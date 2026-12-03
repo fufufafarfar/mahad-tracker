@@ -6,7 +6,7 @@ workflows:
     environment:
       vars:
         CI: "true"
-        XCODE_WORKSPACE: "ios/App/App.xcworkspace"
+        XCODE_PROJECT: "ios/App/App.xcodeproj"
         XCODE_SCHEME: "App"
         BUNDLE_ID: "com.mahad.tracker"
       node: latest
@@ -51,12 +51,12 @@ workflows:
         script: |
           if [ -n "${CM_CERTIFICATE:-}" ] || [ -n "${APP_STORE_CONNECT_ISSUER_ID:-}" ]; then
             xcode-project build-ipa \
-              --workspace "$XCODE_WORKSPACE" \
+              --project "$XCODE_PROJECT" \
               --scheme "$XCODE_SCHEME"
           else
             mkdir -p build/ipa/Payload
             xcodebuild \
-              -workspace "$XCODE_WORKSPACE" \
+              -project "$XCODE_PROJECT" \
               -scheme "$XCODE_SCHEME" \
               -configuration Release \
               -sdk iphoneos \
